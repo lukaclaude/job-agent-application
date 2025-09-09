@@ -39,3 +39,23 @@ variants:
     facets: [project_management]
     text: "Ensured timely delivery within deadlines, resources, and requirements. Advanced stakeholder management; adapted solutions to meet both technical and business needs."
     source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/AI Superhero - VEO/CV - AI implementation manager - Luka Claudewitz.txt
+
+  - context_role: "Visuel Kommunikatør (Københavns Kommune)"
+    lang: da
+    doc_type: resume
+    rhetorical_move: proof
+    register: balanced
+    facets: [project_management, implementation]
+    text: |
+      Projekter bliver eksekveret effektivt og i overensstemmelse med strategiske mål.
+    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/Dansk/Visuel Kommunikatør - Københavns Kommune/Visuel kommunikator - Luka Claudewitz.txt
+
+  - context_role: "NNIT (CV dansk)"
+    lang: da
+    doc_type: resume
+    rhetorical_move: proof
+    register: formal
+    facets: [project_management, implementation]
+    text: |
+      Ansvarlig for planlægning og implementering af ændringer på kundernes IT‑systemer.
+    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/Dansk/Visuel Kommunikatør - Københavns Kommune/CV - Luka Claudewitz - 2024 Dansk.txt

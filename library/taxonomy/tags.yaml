@@ -55,6 +55,20 @@ umbrella_families:
     name: "Bridging & Translation"
     facets: [translate_complexity, stakeholder_alignment, cross_disciplinary]
 
+tool_groups:
+  - id: llm_assistants
+    name: "LLM Assistants & CLIs"
+    members: ["Claude", "Claude Code", "Gemini CLI", "Codex"]
+    note: "Used across prototypes, portfolio, and utilities as assistants; not claiming specialization as developer/coder."
+  - id: generative_ai_media
+    name: "Generative AI (image/video)"
+    members: ["DALL·E", "Midjourney", "Runway"]
+    note: "Grouped as creative tools; fast-changing; non-specialist usage."
+  - id: automation_platforms
+    name: "Automation Platforms"
+    members: ["Zapier", "IFTTT"]
+    note: "Personal experimentation; basic familiarity."
+
 sources:
   - path: Data-inputs/Projects-and-work-experience/about.html
     note: "Function axes seed (business/technology/creative/pm/ai/prototype/cxcrm/uxui)."

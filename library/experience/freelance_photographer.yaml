@@ -8,10 +8,14 @@ summary: |
 functions: [creative]
 tools: ["Adobe Photoshop", "Adobe Lightroom"]
 bullets:
-  - text: "Delivered portrait, fashion, and street photography with post-production."
-  - text: "Consulted on branding, visual storytelling, and content creation."
-  - text: "Built portfolio and creative expertise across Adobe suite."
-  - text: "Matched visual identities to purpose and audience across projects."
+  - id: freelance-b1
+    text: "Delivered portrait, fashion, and street photography with post-production."
+  - id: freelance-b2
+    text: "Consulted on branding, visual storytelling, and content creation."
+  - id: freelance-b3
+    text: "Built portfolio and creative expertise across Adobe suite."
+  - id: freelance-b4
+    text: "Matched visual identities to purpose and audience across projects."
 project_refs: [damn-good-coffee]
 sources:
   - path: Data-inputs/Projects-and-work-experience/Experience skills and interests.rtf

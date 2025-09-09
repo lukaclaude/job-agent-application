@@ -21,3 +21,22 @@ variants:
       Strategic communication and impact; structured analysis and solutions where strategy, execution, and creative development intersect.
     source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Unsolicited application - VML Map/CV - Out-of-nowhere(unsolicited) application - Luka Claudewitz.txt
 
+  - context_role: "AI Product Owner (Københavns Kommune)"
+    lang: da
+    doc_type: cover_letter
+    rhetorical_move: claim
+    register: balanced
+    facets: [business_strategy, analysis]
+    text: |
+      Arbejdet gav mig en solid forståelse for, hvordan man navigerer i store organisationer og sikrer, at løsninger både lever op til tekniske krav og brugernes forventninger, samtidig med at opgaver prioriteres ud fra forretningsmål, ressourcer og deadlines.
+    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/Dansk/AI Product Owner - Københavns Kommune/Ansøgning - AI Product Owner - Luka Claudewitz.rtf
+
+  - context_role: "AI Product Owner (Københavns Kommune)"
+    lang: da
+    doc_type: cover_letter
+    rhetorical_move: claim
+    register: balanced
+    facets: [business_strategy]
+    text: |
+      Jeg har arbejdet med strategisk formidling og konceptudvikling, hvor budskaber omsættes til målrettede løsninger.
+    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/Dansk/Voice og Chatbot udviklingskonsulent - Københavns Kommune/Ansøgning - Voice- og chatbot udviklingskonsulent - Luka Claudewitz.txt

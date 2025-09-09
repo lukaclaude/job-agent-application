@@ -1,4 +1,4 @@
-version: 0.1.0
+version: 0.2.0
 owner: "Luka Claudewitz"
 language_support: [en, da]
 structure:
@@ -10,7 +10,7 @@ structure:
   personality: personality/personality.yaml
   writing_style: writing/style.yaml
   sources: sources/sources.yaml
-notes: "Initial canonical dataset seeded from existing materials."
+notes: "Umbrella taxonomy + skills mapping; bullet IDs; DA phrasing; achievements; tool_groups; wants; docs expanded."
 
 files:
   identity:
@@ -44,6 +44,8 @@ files:
     - personality/personality.yaml
   writing_style:
     - writing/style.yaml
+  wants:
+    - wants/wants.yaml
   phrasing:
     - phrasing/ai_and_automation.yaml
     - phrasing/project_management.yaml

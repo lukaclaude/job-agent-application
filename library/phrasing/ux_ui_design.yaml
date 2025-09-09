@@ -21,3 +21,12 @@ variants:
       Jeg har arbejdet med tværmediale løsninger, der fokuserer på brandidentitet og effektiv målgruppekommunikation.
     source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/Dansk/Visuel Kommunikatør - Københavns Kommune/CV - Luka Claudewitz - 2024 Dansk.txt
 
+  - context_role: "Voice/Chatbot udviklingskonsulent (Københavns Kommune)"
+    lang: da
+    doc_type: cover_letter
+    rhetorical_move: principle
+    register: balanced
+    facets: [content_design, ux_ui]
+    text: |
+      ... hvorfor det er vigtigt at placere brugeren i centrum af enhver løsning.
+    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/Dansk/Voice og Chatbot udviklingskonsulent - Københavns Kommune/Ansøgning - Voice- og chatbot udviklingskonsulent - Luka Claudewitz.txt

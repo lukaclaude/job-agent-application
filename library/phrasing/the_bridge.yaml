@@ -10,3 +10,13 @@ variants:
     text: |
       I consider myself a pragmatic dreamer - someone who seeks structure but thrives where progress, creativity, and systems thinking intersect. I enjoy working across disciplines, translating complexity into action, and building relationships grounded in trust and shared ownership.
     source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Associate Technical Program Manager - Lego/Cover Letter - Associate Technical Program Manager with LEGO - Luka Claudewitz.txt
+
+  - context_role: "AI Product Owner (Københavns Kommune)"
+    lang: da
+    doc_type: cover_letter
+    rhetorical_move: positioning
+    register: balanced
+    facets: [cross_disciplinary, translate_complexity]
+    text: |
+      Med en stærk baggrund inden for projektledelse, tværfaglig kommunikation og teknisk forståelse bringer jeg både erfaring og en passion for at udforske AI's potentiale.
+    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/Dansk/AI Product Owner - Københavns Kommune/Ansøgning - AI Product Owner - Luka Claudewitz.rtf

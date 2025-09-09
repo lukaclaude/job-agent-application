@@ -39,3 +39,13 @@ variants:
     facets: [llm_ai, automation]
     text: "Integrated generative Al tools to enhance ideation, streamline workflows, and alignment with the brand's vision."
     source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/AI Superhero - VEO/CV - AI implementation manager - Luka Claudewitz.txt
+
+  - context_role: "AI Product Owner (Københavns Kommune)"
+    lang: da
+    doc_type: cover_letter
+    rhetorical_move: proof
+    register: balanced
+    facets: [llm_ai, automation]
+    text: |
+      Jeg har eksempelvis udviklet en AI‑drevet vidensbank til vores boligejerforening, der kombinerede vedtægter, retningslinjer og tidligere beslutninger for at levere præcise, automatiserede svar og reducere manuelle fejl.
+    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/Dansk/AI Product Owner - Københavns Kommune/Ansøgning - AI Product Owner - Luka Claudewitz.rtf

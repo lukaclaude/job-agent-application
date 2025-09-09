@@ -21,6 +21,7 @@ Structure
 - phrasing/*.yaml — capability-specific variants (EN/DA) with context + metadata (move, register, umbrella/facets)
 - personality/personality.yaml — traits, interests, work style (as-is from source)
 - writing/style.yaml — tone, structure guidance, exemplars, novelty rules (rephrase over reuse)
+- wants/wants.yaml — basic preferences (locations, languages) to support tailoring
 - sources/sources.yaml — list of source files/globs used for extraction
 - index/manifest.yaml — dataset map and version metadata
 
@@ -39,6 +40,37 @@ Conventions
 - Provenance: Every record lists source path(s) and anchors/notes when applicable.
 - Language: Facts are neutral; EN/DA variants only where they exist. Style preferences live in writing/style.yaml.
 - Dates/Metrics: Use spans/years and exact/approx text as given (keep ~ when present).
+
+How To Add New Data (for humans or agents)
+- New role (experience):
+  - Create `experience/<org_or_role>.yaml` with: `org`, `title`, optional `role_aliases`, optional `location`, `period {start_year, end_year|end: present}`, `summary`, `functions` (legacy tags ok), `bullets` (each with unique `id` and `text`), optional `project_refs`, and `sources`.
+  - Bullet IDs: prefix with a stable key (e.g., `nnit-b1`), increment numerically.
+  - Do not invent metrics; copy only what’s present. Add new bullets only if supported by sources.
+  - If the role appears under a different title elsewhere (e.g., Service Manager vs Change Manager), add that to `role_aliases`.
+- New skill:
+  - Edit `skills/skills.yaml`: add entry with `id`, `name_en`, `summary_en` (from sources), `aliases_en`/`aliases_da`, `umbrella`, `facets`, `evidence_refs` (experience file names and project IDs), and `last_used_year`, `confidence`.
+  - Keep skills broad; avoid duplicating tools unless it’s meaningful for tailoring.
+- New project:
+  - Add `projects/<id>.yaml` with `id`, `title`, `description` or `problem/insight/solution` if present, `category`, `tags`, optional `your_role`, `sources`. Link from roles via `project_refs`.
+- New achievement:
+  - Add `achievements/<id>.yaml` with `title`, `period` or `year`, `context`, `impact`, `skills`, `evidence` (link to role or project), and `sources`.
+- New phrasing variant (directional, not templates):
+  - Add to existing capability file under `phrasing/*.yaml` or create a new one. Include: `context_role`, `lang`, `doc_type`, `rhetorical_move` (hook/claim/proof/close/positioning), `register`, `facets`, `text` (verbatim), and `source_path`.
+  - Do not reuse phrasing verbatim in outputs; see novelty rules in `writing/style.yaml`.
+- Preferences (wants):
+  - Edit `wants/wants.yaml` to update preferred locations/languages (and, if desired later, role/language defaults).
+
+Minimal Steps To Draft (manually)
+- Pick target role + language. Select relevant evidence from `experience/*` and `achievements/*`.
+- Skim `phrasing/*` for the right capability/context to sense tone; rephrase in your own words.
+- Apply tone/typography from `writing/style.yaml` (e.g., Danish dash).
+- Keep claims traceable by noting which bullet IDs support each paragraph.
+
+Ground Rules (to keep data useful)
+- Relevance: Add only items that help compose truthful, strong cover letters/resumes.
+- Provenance: Every fact must cite a source file; no invention.
+- Bilingual: Facts remain language-neutral; only add EN/DA text where it exists.
+- Non‑prescriptive: Guides are optional and non‑binding. Automated systems should use the dataset only.
 
 Phrasing Variants (How to use)
 - Purpose: Capture how Luka naturally writes about a capability in specific contexts (role, language, doc type).
@@ -67,3 +99,42 @@ Adding Data
 
 Notes
 - This dataset is intentionally model-agnostic. Future tools should retrieve evidence first, then apply style/phrasing patterns with required rephrasing and bilingual rules.
+
+Versioning
+- The manifest `version` tracks dataset milestones. See CHANGELOG.md for details.
+- Current: 0.2.0 — umbrellas/facets mapping, bullet IDs, DA phrasing, achievements, tool groups, wants, expanded docs.
+
+Phrasing Metadata (Semantics)
+- capability: underlying skill theme (e.g., ai_and_automation, project_management)
+- umbrella: high‑level family (e.g., automation_systems, delivery_operations)
+- facets: specific angles within the umbrella (e.g., llm_ai, stakeholder_alignment)
+- context_role: human‑readable role context (e.g., “Associate Technical Program Manager (LEGO)”) 
+- lang/doc_type: language (en/da) and document type (cover_letter/resume)
+- rhetorical_move: hook, claim, proof, close, positioning, principle
+- register: casual, balanced, formal
+- text: verbatim sentence(s) from real materials; do not reuse verbatim in outputs
+- source_path: path to the exact .txt/.rtf file in Data-inputs
+
+ID & Naming Conventions
+- Experience bullets: `<short-role-key>-b<number>` (e.g., `nnit-b3`, `pong-b2`). Keep stable once assigned.
+- Achievements/projects: short, kebab‑case IDs.
+- Phrasing files: one capability per file; group variants by context.
+
+Tool Groups & Exposure
+- `tool_groups` in taxonomy/tags.yaml capture assistants/CLIs and creative tools as groups to avoid overstating specialization.
+- Individual tool mentions should remain in phrasing with context notes (e.g., “personal experimentation; basic familiarity”).
+
+Optional Guides
+- The `guides/` folder contains non‑prescriptive, human‑oriented quick notes. They are not part of the dataset interface and can be removed entirely without loss.
+
+Agent Quickstart (compose without rules)
+- Inputs: job description + target language + desired umbrellas/facets.
+- Retrieve:
+  - Experience bullets whose text/aliases match job requirements (use bullet IDs to cite).
+  - Achievements relevant to the domain/impact.
+  - Phrasing variants matching capability + language to guide voice (never copy; rephrase).
+- Compose:
+  - Cover letter: craft a hook; align contributions to JD; weave 2–3 evidences; close confidently.
+  - Resume: order roles by relevance; select bullets with impact; map skills aliases to JD wording.
+- Style: apply writing/style.yaml (tone, novelty rules, Danish dash where relevant).
+- Output: keep a simple `evidence_map` (bullet IDs/achievement IDs) for traceability.

@@ -7,10 +7,14 @@ summary: |
   Worked as a floating technical and creative consultant for a local restaurant, tasked with helping improve several key areas like physical and digital menus, website and content flows for both web and social media presence, along with planning future pivots towards a more tech-friendly and automated flow for both waiters and staff.
 functions: [technology, creative]
 bullets:
-  - text: "Improved physical and digital menus, and website/content flows across web and social."
-  - text: "Planned pivots toward more tech-friendly and automated workflows for staff."
-  - text: "Implementing AI-driven content strategy."
-  - text: "Building technical infrastructure for digital presence."
+  - id: sofa1-b1
+    text: "Improved physical and digital menus, and website/content flows across web and social."
+  - id: sofa1-b2
+    text: "Planned pivots toward more tech-friendly and automated workflows for staff."
+  - id: sofa1-b3
+    text: "Implementing AI-driven content strategy."
+  - id: sofa1-b4
+    text: "Building technical infrastructure for digital presence."
 sources:
   - path: Data-inputs/Projects-and-work-experience/Experience skills and interests.rtf
     note: "Café Sofa1 entry paragraph."

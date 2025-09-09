@@ -1,5 +1,7 @@
 org: "Nord DDB Copenhagen"
 title: "Creative"
+role_aliases: ["Junior Creative", "Junior Kreativ"]
+location: "Copenhagen, Denmark"
 period:
   start_year: 2024
   end_year: 2024
@@ -7,9 +9,12 @@ summary: |
   Worked on creative campaign development, focusing on storytelling, brand messaging, and visual identity alignment. Collaborated with designers, art directors, and strategists to craft impactful marketing campaigns, including copywriting, content strategy, and concept development.
 functions: [creative]
 bullets:
-  - text: "Contributed to a national McDonald's campaign for a chili product launch; tagline 'Sæt ild til dine favoritter' used across media."
-  - text: "Collaborated cross-functionally on storytelling, brand messaging, and visual identity alignment."
-  - text: "Integrated generative AI tools to enhance ideation and streamline workflows in creative development."
+  - id: nordddb-b1
+    text: "Contributed to a national McDonald's campaign for a chili product launch; tagline 'Sæt ild til dine favoritter' used across media."
+  - id: nordddb-b2
+    text: "Collaborated cross-functionally on storytelling, brand messaging, and visual identity alignment."
+  - id: nordddb-b3
+    text: "Integrated generative AI tools to enhance ideation and streamline workflows in creative development."
 project_refs: [chili-med-ild]
 sources:
   - path: Data-inputs/Projects-and-work-experience/Experience skills and interests.rtf

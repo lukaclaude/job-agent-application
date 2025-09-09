@@ -7,6 +7,7 @@ variants:
     rhetorical_move: proof
     register: balanced
     facets: [service_quality, enablement]
+    context_note: "Personal experimentation; basic familiarity with platforms"
     text: |
       I’ve built personal automation solutions using tools like Zapier and structured communication rhythms weekly and monthly to monitor progress and align with business goals—supporting user success and satisfaction.
     source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Partner Operations Manager - Unity/Cover Letter - Partner Operations Manager - Luka Claudewitz.txt
@@ -20,4 +21,3 @@ variants:
     text: |
       Led customer service operations, optimizing workflows and team performance. Developed and maintained knowledge-sharing systems while ensuring high service standards.
     source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/AI Superhero - VEO/CV - AI implementation manager - Luka Claudewitz.txt
-

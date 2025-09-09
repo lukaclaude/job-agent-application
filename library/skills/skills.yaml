@@ -9,6 +9,8 @@ skills:
     facets: [business_strategy, roadmapping]
     evidence_refs:
       experience: [novo-nordisk-it_change-manager.yaml, admire_quality-coordinator_customer-service-lead.yaml]
+    last_used_year: 2025
+    confidence: 4
     sources:
       - path: Data-inputs/Projects-and-work-experience/about.html
         anchor: "skillData.business"
@@ -23,6 +25,8 @@ skills:
     facets: [system_orchestration, infra_fluency, integrations]
     evidence_refs:
       experience: [novo-nordisk-it_change-manager.yaml, ibm_technical-support-specialist.yaml]
+    last_used_year: 2019
+    confidence: 5
     sources:
       - path: Data-inputs/Projects-and-work-experience/about.html
         anchor: "skillData.technology"
@@ -38,6 +42,8 @@ skills:
     evidence_refs:
       experience: [pong_creative-concept-developer.yaml, nord-ddb_creative.yaml, freelance_photographer.yaml]
       projects: [chili-med-ild, pfas, smag, louisiana-sos-bornebyerne]
+    last_used_year: 2024
+    confidence: 4
     sources:
       - path: Data-inputs/Projects-and-work-experience/about.html
         anchor: "skillData.creative"
@@ -52,6 +58,8 @@ skills:
     facets: [translate_complexity, stakeholder_alignment, cross_disciplinary]
     evidence_refs:
       experience: [novo-nordisk-it_change-manager.yaml, pong_creative-concept-developer.yaml]
+    last_used_year: 2025
+    confidence: 5
     sources:
       - path: Data-inputs/Projects-and-work-experience/about.html
         anchor: "skillData.luka"
@@ -66,6 +74,8 @@ skills:
     facets: [project_management, change_management, implementation]
     evidence_refs:
       experience: [novo-nordisk-it_change-manager.yaml, admire_quality-coordinator_customer-service-lead.yaml]
+    last_used_year: 2025
+    confidence: 4
     sources:
       - path: Data-inputs/Projects-and-work-experience/about.html
         anchor: "skillData.pm"
@@ -81,6 +91,8 @@ skills:
     evidence_refs:
       projects: [ai-analyst, aisha, hoa-ai-responder, netflix-pause]
       experience: [cafe-sofa1_content-web-developer.yaml, pong_creative-concept-developer.yaml]
+    last_used_year: 2025
+    confidence: 4
     sources:
       - path: Data-inputs/Projects-and-work-experience/about.html
         anchor: "skillData.ai"
@@ -95,6 +107,8 @@ skills:
     facets: [rapid_prototyping, poc, vibe_coding]
     evidence_refs:
       projects: [ai-analyst, netflix-pause, louisiana-sos-bornebyerne]
+    last_used_year: 2025
+    confidence: 3
     sources:
       - path: Data-inputs/Projects-and-work-experience/about.html
         anchor: "skillData.prototype"
@@ -109,6 +123,8 @@ skills:
     facets: [cx_crm, service_quality, enablement]
     evidence_refs:
       experience: [admire_quality-coordinator_customer-service-lead.yaml]
+    last_used_year: 2013
+    confidence: 3
     sources:
       - path: Data-inputs/Projects-and-work-experience/about.html
         anchor: "skillData.cxcrm"
@@ -123,6 +139,8 @@ skills:
     facets: [ux_ui, content_design]
     evidence_refs:
       projects: [netflix-pause, smag]
+    last_used_year: 2024
+    confidence: 3
     sources:
       - path: Data-inputs/Projects-and-work-experience/about.html
         anchor: "skillData.uxui"
