@@ -1,0 +1,23 @@
+capability: business_strategy
+umbrella: strategy_analysis
+variants:
+  - context_role: "Copywriter (Relesys)"
+    lang: en
+    doc_type: resume
+    rhetorical_move: claim
+    register: balanced
+    facets: [business_strategy, research_insight]
+    text: |
+      Focused on merging data-driven insights with creative storytelling to align with strategic goals and deliver cohesive brand narratives.
+    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Copywriter - Relesys/CV - Copywriter - Luka Claudewitz.txt
+
+  - context_role: "Unsolicited (VML MAP)"
+    lang: en
+    doc_type: resume
+    rhetorical_move: claim
+    register: balanced
+    facets: [business_strategy, analysis]
+    text: |
+      Strategic communication and impact; structured analysis and solutions where strategy, execution, and creative development intersect.
+    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Unsolicited application - VML Map/CV - Out-of-nowhere(unsolicited) application - Luka Claudewitz.txt
+

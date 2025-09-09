@@ -1,0 +1,22 @@
+files:
+  - path: Data-inputs/Projects-and-work-experience/about.html
+    type: html
+    description: About page with skills model and narrative
+  - path: Data-inputs/Projects-and-work-experience/projects-data.js
+    type: javascript
+    description: Portfolio project entries (ids, titles, tags, links)
+  - path: Data-inputs/Projects-and-work-experience/Creative Projects and Campaigns.rtf
+    type: rtf
+    description: Early overview of projects/campaigns (reference only)
+  - path: Data-inputs/Projects-and-work-experience/Experience skills and interests.rtf
+    type: rtf
+    description: Timeline of roles and responsibilities (primary experience source)
+  - path: Data-inputs/Personality-and-the-human/Personality and Work Style.rtf
+    type: rtf
+    description: Personality and work style descriptors
+  - path: Data-inputs/Personality-and-the-human/Writing Style and Approach.rtf
+    type: rtf
+    description: Writing tone and approach guidance
+  - path: Data-inputs/Luka/Previous-job-applications-and-resumes/**
+    type: glob
+    description: Prior CVs, cover letters, and job descriptions (EN/DA) for later phrasing extraction

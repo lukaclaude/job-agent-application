@@ -1,0 +1,15 @@
+id: "chili-med-ild"
+title: "Chili Med Ild i"
+portfolio_link: "chili-med-ild.html"
+description: "Multi-sensory brand experience for McDonald's spiciest product launch."
+category: "creative"
+image: "https://static.wixstatic.com/media/6e2ef2_59d3ad7e15b24d1d8e7b20f2a0bbd499~mv2.gif"
+tags: ["Branding", "Experience Design", "Campaign"]
+accent: "#EA4434"
+brief: |
+  Develop a campaign for a McDonald's chili sauce created as part of the Kokkekampagne series.
+solution: |
+  Concepted "Sæt ild til dine favoritter" targeting a younger audience; executed primarily via social with fiery visuals reflecting the product’s intensity.
+sources:
+  - path: Data-inputs/Projects-and-work-experience/projects-data.js
+  - path: Data-inputs/Projects-and-work-experience/Creative Projects and Campaigns.rtf

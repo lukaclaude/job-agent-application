@@ -1,0 +1,128 @@
+skills:
+  - id: business_strategy
+    name_en: "Business Strategy"
+    summary_en: "6+ years aligning IT with business objectives at Novo Nordisk. Expert stakeholder management, business case development, and strategic planning across global teams."
+    proficiency: 4
+    aliases_en: ["strategic planning", "business alignment"]
+    aliases_da: ["forretningsmål", "strategisk planlægning"]
+    umbrella: strategy_analysis
+    facets: [business_strategy, roadmapping]
+    evidence_refs:
+      experience: [novo-nordisk-it_change-manager.yaml, admire_quality-coordinator_customer-service-lead.yaml]
+    sources:
+      - path: Data-inputs/Projects-and-work-experience/about.html
+        anchor: "skillData.business"
+
+  - id: technology_excellence
+    name_en: "Technology Excellence"
+    summary_en: "From enterprise IT infrastructure to cutting-edge AI automation. Deep understanding of system architecture, change management, and making complex tech accessible."
+    proficiency: 5
+    aliases_en: ["IT infrastructure", "system orchestration", "technical coordination"]
+    aliases_da: ["IT-infrastruktur", "systemorkestrering", "teknisk koordinering"]
+    umbrella: automation_systems
+    facets: [system_orchestration, infra_fluency, integrations]
+    evidence_refs:
+      experience: [novo-nordisk-it_change-manager.yaml, ibm_technical-support-specialist.yaml]
+    sources:
+      - path: Data-inputs/Projects-and-work-experience/about.html
+        anchor: "skillData.technology"
+
+  - id: creative_direction
+    name_en: "Creative Direction"
+    summary_en: "Visual Communication degree and agency experience at PONG and Nord DDB. Transforming complex ideas into compelling narratives through design and storytelling."
+    proficiency: 4
+    aliases_en: ["concept development", "storytelling", "brand messaging", "campaign development"]
+    aliases_da: ["kreativ konceptudvikling", "storytelling", "brandidentitet", "kampagneudvikling"]
+    umbrella: narrative_design
+    facets: [creative_direction, brand_storytelling, content_strategy]
+    evidence_refs:
+      experience: [pong_creative-concept-developer.yaml, nord-ddb_creative.yaml, freelance_photographer.yaml]
+      projects: [chili-med-ild, pfas, smag, louisiana-sos-bornebyerne]
+    sources:
+      - path: Data-inputs/Projects-and-work-experience/about.html
+        anchor: "skillData.creative"
+
+  - id: the_bridge
+    name_en: "The Bridge"
+    summary_en: "I thrive at the intersection of business, tech, and creativity - linking strategy, systems, and ideas into one conversation that drives cooperation and results."
+    proficiency: 5
+    aliases_en: ["bridge business and tech", "translate complexity", "cross-disciplinary"]
+    aliases_da: ["bro mellem forretning og tech", "oversætte kompleksitet", "tværfaglig"]
+    umbrella: bridging_translation
+    facets: [translate_complexity, stakeholder_alignment, cross_disciplinary]
+    evidence_refs:
+      experience: [novo-nordisk-it_change-manager.yaml, pong_creative-concept-developer.yaml]
+    sources:
+      - path: Data-inputs/Projects-and-work-experience/about.html
+        anchor: "skillData.luka"
+
+  - id: project_management
+    name_en: "Project Management"
+    summary_en: "Coordinated global teams across Denmark, Prague, and China. Expert at balancing technical constraints with business needs while maintaining creative vision."
+    proficiency: 4
+    aliases_en: ["change management", "implementation coordination", "stakeholder management"]
+    aliases_da: ["forandringsledelse", "implementering", "interessenthåndtering"]
+    umbrella: delivery_operations
+    facets: [project_management, change_management, implementation]
+    evidence_refs:
+      experience: [novo-nordisk-it_change-manager.yaml, admire_quality-coordinator_customer-service-lead.yaml]
+    sources:
+      - path: Data-inputs/Projects-and-work-experience/about.html
+        anchor: "skillData.pm"
+
+  - id: ai_and_automation
+    name_en: "AI & Automation"
+    summary_en: "Exploring the space between hype and utility. Building experimental LLM setups with APIs that actually do something useful. This is where my skills are growing most organically."
+    proficiency: 4
+    aliases_en: ["generative AI", "AI tools", "LLM", "automation"]
+    aliases_da: ["generativ AI", "AI-værktøjer", "LLM", "automation"]
+    umbrella: automation_systems
+    facets: [llm_ai, automation]
+    evidence_refs:
+      projects: [ai-analyst, aisha, hoa-ai-responder, netflix-pause]
+      experience: [cafe-sofa1_content-web-developer.yaml, pong_creative-concept-developer.yaml]
+    sources:
+      - path: Data-inputs/Projects-and-work-experience/about.html
+        anchor: "skillData.ai"
+
+  - id: rapid_prototyping
+    name_en: "Rapid Prototyping"
+    summary_en: "From concept to functional demo in days. AI-driven HTML/CSS/JS prototypes, interactive data visualizations, and proof-of-concepts that help visualize before investing."
+    proficiency: 3
+    aliases_en: ["proof-of-concept", "functional demo"]
+    aliases_da: ["proof-of-concept", "funktionsdemo"]
+    umbrella: prototyping_experimentation
+    facets: [rapid_prototyping, poc, vibe_coding]
+    evidence_refs:
+      projects: [ai-analyst, netflix-pause, louisiana-sos-bornebyerne]
+    sources:
+      - path: Data-inputs/Projects-and-work-experience/about.html
+        anchor: "skillData.prototype"
+
+  - id: cx_crm_excellence
+    name_en: "CX/CRM Excellence"
+    summary_en: "Customer experience optimization and CRM strategy. Building relationships and processes that align with customer needs and deliver personalized experiences."
+    proficiency: 3
+    aliases_en: ["customer experience", "CRM", "service quality"]
+    aliases_da: ["kunderejse", "CRM", "servicekvalitet"]
+    umbrella: customer_growth
+    facets: [cx_crm, service_quality, enablement]
+    evidence_refs:
+      experience: [admire_quality-coordinator_customer-service-lead.yaml]
+    sources:
+      - path: Data-inputs/Projects-and-work-experience/about.html
+        anchor: "skillData.cxcrm"
+
+  - id: ux_ui_design
+    name_en: "UX/UI Design"
+    summary_en: "Human-centered design approach. Approaching ideas and implementation to intuitively bridge user needs with business goals. From concept to prototypes and planning."
+    proficiency: 3
+    aliases_en: ["user-centered", "UX", "interaction design"]
+    aliases_da: ["brugercentreret", "UX", "interaktionsdesign"]
+    umbrella: experience_design
+    facets: [ux_ui, content_design]
+    evidence_refs:
+      projects: [netflix-pause, smag]
+    sources:
+      - path: Data-inputs/Projects-and-work-experience/about.html
+        anchor: "skillData.uxui"

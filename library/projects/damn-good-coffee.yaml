@@ -1,0 +1,18 @@
+id: "damn-good-coffee"
+title: "Damn Good Coffee"
+portfolio_link: "damn-good-coffee.html"
+description: "Content strategy and brand storytelling for premium coffee company."
+category: "creative"
+image: "https://static.wixstatic.com/media/6e2ef2_40062bc7da9d4eb184389191e3a25845~mv2.gif"
+tags: ["Content Strategy", "Copywriting", "Branding"]
+accent: "#85CB89"
+brief: |
+  Write a full-page editorial-style piece highlighting sustainability and why businesses should choose the supplier—without sounding like an ad.
+insight: |
+  Decision-makers (HR, office managers) follow business news like Børsen.
+solution: |
+  Authored an article tailored to Børsen’s audience, focusing on sustainability, ethical sourcing, and employee well-being; positioned the brand via journalistic tone.
+your_role: "Author"
+sources:
+  - path: Data-inputs/Projects-and-work-experience/projects-data.js
+  - path: Data-inputs/Projects-and-work-experience/Creative Projects and Campaigns.rtf

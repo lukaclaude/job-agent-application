@@ -1,0 +1,10 @@
+id: "aisha"
+title: "A.I.SHA"
+portfolio_link: "aisha.html"
+description: "An AI to tell the story of thousands - using language models to create personalized narratives."
+category: "tech"
+image: "https://static.wixstatic.com/media/6e2ef2_cf94b23bdddc4603a605d2d2ad0d2223~mv2.gif"
+tags: ["Artificial Intelligence", "NLP", "Storytelling"]
+accent: "#FFC184"
+sources:
+  - path: Data-inputs/Projects-and-work-experience/projects-data.js

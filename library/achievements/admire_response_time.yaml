@@ -1,0 +1,13 @@
+id: admire_response_time_reduction
+title: "Reduced support response time by 40%"
+period:
+  start_year: 2009
+  end_year: 2013
+context: "Quality control processes at ADmire"
+impact: "Faster customer response times; improved service quality"
+skills: [cx_crm_excellence, project_management]
+evidence:
+  - experience: admire_quality-coordinator_customer-service-lead.yaml
+sources:
+  - path: Data-inputs/Projects-and-work-experience/about.html
+    anchor: "timelineData[ADmire ApS].achievements"

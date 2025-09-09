@@ -1,0 +1,80 @@
+name: "Luka Claudewitz"
+preferred_locations:
+  - "Copenhagen"
+  - "Greater Copenhagen"
+languages:
+  - code: da
+    name: "Danish"
+  - code: en
+    name: "English"
+portfolio:
+  website: "https://www.lukalike.com"
+education:
+  - institution: "Danish School of Media and Journalism (DMJX)"
+    degree: "Bachelor in Visual Communication (Creative Communication)"
+    period:
+      start_year: 2021
+      end_year: 2024
+    notes: "Graduated with distinction (A/12)."
+    description_en: |
+      I completed a Bachelor's degree in Visual Communication with a specialization in Creative Communication at DMJX. This program emphasized a dynamic fusion of strategic communication, visual identity, concept development, and persuasive copywriting - guiding me to create compelling campaigns that resonate with diverse audiences. Through a blend of theory and hands-on projects, I honed my ability to craft clear and targeted brand messaging, alongside art direction, digital content creation, and brand building. I also explored innovative methods to engage users and drive measurable results.
+      
+      Throughout the program, I deepened my understanding of how to balance creativity with business objectives, leveraging storytelling and visual design to shape memorable brand experiences. I further experimented with AI-driven tools and automation to optimize creative workflows, integrating generative AI solutions into campaign ideation and production.
+    sources:
+      - path: Data-inputs/Projects-and-work-experience/about.html
+        anchor: "timelineData[DMJX]"
+      - path: Data-inputs/Projects-and-work-experience/Experience skills and interests.rtf
+        note: "Education section (DMJX) description."
+  - institution: "Bigum & Co"
+    degree: "AP Degree in Sales and Marketing (Akademiuddannelse i Salg og markedsføring)"
+    period:
+      start_year: 2019
+      end_year: 2019
+    description_en: |
+      Hands-on training in sales and marketing with digital communication techniques (SEO, social, email, ads). Developed, executed, and measured campaigns; focus on user behavior, segmentation, and conversion.
+    sources:
+      - path: Data-inputs/Projects-and-work-experience/Experience skills and interests.rtf
+        note: "AP Degree in Digital Marketing section."
+      - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Associate Technical Program Manager - Lego/Resume - Associate Technical Program Manager with LEGO - Luka Claudewitz.txt
+        anchor: "AP Degree in Sales and Marketing, Bigum&Co 2019 - 2019"
+  - institution: "NextKBH"
+    degree: "Fotografens grunduddannelse"
+    period:
+      start_year: 2019
+      end_year: 2019
+    description_da: "Grunduddannelse i fotografi med fokus på portræt, mode og street; lys, komposition og efterbehandling."
+    sources:
+      - path: Data-inputs/Luka/Previous-job-applications-and-resumes/Dansk/Visuel Kommunikatør - Københavns Kommune/CV - Luka Claudewitz - 2024 Dansk.txt
+        anchor: "Fotografens grunduddannelse, NextKBH"
+  - institution: "TEC Ballerup"
+    degree: "Data og Kommunikation"
+    aliases:
+      en: ["Data and Communication"]
+      da: ["Data- og Kommunikation", "Data og Kommunikation"]
+    period:
+      start_year: 2008
+      end_year: 2011
+    description_en: "Knowledge and application within data/software for communication systems and network technologies."
+    description_da: "Viden og anvendelse inden for data/software i kommunikationssystemer og netværksteknologier."
+    notes: "Some CV versions list 2009–2011; kept 2008–2011 per English resume and noted variance."
+    sources:
+      - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Associate Technical Program Manager - Lego/Resume - Associate Technical Program Manager with LEGO - Luka Claudewitz.txt
+        anchor: "Data- and communication, TEC 2008 - 2011"
+      - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/AI Superhero - VEO/CV - AI implementation manager - Luka Claudewitz.txt
+        anchor: "Data and Communication, TEC 2009 - 2011"
+      - path: Data-inputs/Luka/Previous-job-applications-and-resumes/Dansk/Visuel Kommunikatør - Københavns Kommune/CV - Luka Claudewitz - 2024 Dansk.txt
+        anchor: "Data og Kommunikation, TEC Ballerup (A+/12)"
+  - institution: "Bigum & Co"
+    degree: "AP Degree in Digital Marketing"
+    period:
+      start_year: 2019
+      end_year: 2019
+    description_en: |
+      Hands-on training in SEO, social media, email marketing, Google Ads, and content marketing. Developed, executed, and measured campaigns with focus on user behavior, segmentation, and conversion; blending creative thinking with data-driven strategies.
+    sources:
+      - path: Data-inputs/Projects-and-work-experience/Experience skills and interests.rtf
+        note: "AP Degree in Digital Marketing section."
+sources:
+  - path: Data-inputs/Projects-and-work-experience/about.html
+    note: "Confirms name; portfolio mentioned in repo context."
+  - note: "Preferred location provided by owner in conversation; recorded here as preference."

@@ -1,0 +1,15 @@
+org: "IBM Dublin"
+title: "Technical Support Specialist"
+period:
+  start_year: 2008
+  end_year: 2009
+summary: |
+  Customer-facing technical support for business clients with hands-on experience in enterprise IT infrastructure. Contributed to department migration and knowledge management.
+functions: [technology, business]
+bullets:
+  - text: "Led migration of customer-service department from Aarhus to Dublin."
+  - text: "Developed comprehensive knowledge database for the support team."
+sources:
+  - path: Data-inputs/Projects-and-work-experience/about.html
+    anchor: "timelineData[IBM Dublin]"
+

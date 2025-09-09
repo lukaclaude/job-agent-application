@@ -1,0 +1,10 @@
+id: "ai-analyst"
+title: "The AI-Analyst"
+portfolio_link: "ai-analyst.html"
+description: "End-to-end financial analysis system using Google Apps Script and AI, with gamified data visualization."
+category: "tech"
+image: "/media/ai-analyst/transition-ai-analyst-3.gif"
+tags: ["Full-Stack Dev", "AI/LLM", "Data Viz"]
+accent: "#34A853"
+sources:
+  - path: Data-inputs/Projects-and-work-experience/projects-data.js

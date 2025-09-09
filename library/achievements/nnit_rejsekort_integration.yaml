@@ -1,0 +1,14 @@
+id: nnit_rejsekort_integration
+title: "Coordinated Rejsekort system integration for DSB"
+period:
+  start_year: 2013
+  end_year: 2019
+context: "Change Manager at Novo Nordisk IT (NNIT)"
+impact: "Maintained service continuity through precise planning and execution"
+skills: [project_management, technology_excellence]
+evidence:
+  - experience: novo-nordisk-it_change-manager.yaml
+sources:
+  - path: Data-inputs/Projects-and-work-experience/Experience skills and interests.rtf
+    anchor: "integration of the Rejsekort system for DSB"
+

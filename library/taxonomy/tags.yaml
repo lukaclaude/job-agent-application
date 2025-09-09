@@ -1,0 +1,62 @@
+function_tags:
+  - business
+  - technology
+  - creative
+  - pm
+  - ai
+  - prototype
+  - cxcrm
+  - uxui
+
+domain_tags:
+  - pharma_healthcare
+  - marketing_agency
+  - hospitality_restaurant
+  - consumer_apps
+
+tool_tags:
+  - HTML
+  - CSS
+  - JavaScript
+  - Google Apps Script
+  - LLM/AI
+  - Adobe Photoshop
+  - Adobe Lightroom
+  - Adobe Illustrator
+  - CRM
+
+language_codes:
+  - en
+  - da
+
+umbrella_families:
+  - id: automation_systems
+    name: "Automation & Systems"
+    facets: [llm_ai, scripting, integrations, system_orchestration, infra_fluency]
+  - id: delivery_operations
+    name: "Delivery & Operations"
+    facets: [project_management, change_management, program_management, implementation, partner_ops]
+  - id: narrative_design
+    name: "Narrative & Design"
+    facets: [creative_direction, copywriting, brand_storytelling, content_strategy]
+  - id: experience_design
+    name: "Experience Design"
+    facets: [ux_writing, content_design, ux_ui, research_collaboration]
+  - id: strategy_analysis
+    name: "Strategy & Analysis"
+    facets: [business_strategy, roadmapping, measurement, research_insight]
+  - id: customer_growth
+    name: "Customer & Growth"
+    facets: [cx_crm, enablement, service_quality, marketing_ops]
+  - id: prototyping_experimentation
+    name: "Prototyping & Experimentation"
+    facets: [rapid_prototyping, poc, vibe_coding]
+  - id: bridging_translation
+    name: "Bridging & Translation"
+    facets: [translate_complexity, stakeholder_alignment, cross_disciplinary]
+
+sources:
+  - path: Data-inputs/Projects-and-work-experience/about.html
+    note: "Function axes seed (business/technology/creative/pm/ai/prototype/cxcrm/uxui)."
+  - path: Data-inputs/Projects-and-work-experience/Experience skills and interests.rtf
+    note: "Domains/tools derived from role descriptions."

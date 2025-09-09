@@ -1,0 +1,23 @@
+org: "Novo Nordisk IT"
+title: "Change Manager"
+period:
+  start_year: 2013
+  end_year: 2019
+summary: |
+  Planned and implemented changes to clients' IT systems, collaborating with internal teams and external stakeholders to ensure smooth transitions and effective adoption. Managed risk assessments, stakeholder communication, and implementation strategies; translated complex technical updates into clear communication for non-technical stakeholders.
+functions: [business, technology, pm]
+bullets:
+  - text: "Aligned business goals with IT infrastructure changes to minimize operational disruption."
+  - text: "Coordinated integration of the Rejsekort system for DSB (planning and execution focus)."
+  - text: "Reported on KPIs related to system performance and change impact; improved efficiency."
+  - text: "Structured and coordinated task/responsibility distribution across Denmark, Prague, and China."
+  - text: "Reduced change implementation time by 30%."
+  - text: "Developed a change management framework still in use."
+  - text: "Ensured timely delivery within constraints of deadlines, resources, and requirements."
+sources:
+  - path: Data-inputs/Projects-and-work-experience/Experience skills and interests.rtf
+    note: "Novo Nordisk IT entry paragraphs, including DSB/Rejsekort example."
+  - path: Data-inputs/Projects-and-work-experience/about.html
+    anchor: "timelineData[Change Manager].achievements"
+  - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/AI Superhero - VEO/CV - AI implementation manager - Luka Claudewitz.txt
+    anchor: "Ensured timely delivery within deadlines, resources, and requirements."

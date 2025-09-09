@@ -1,0 +1,15 @@
+id: "karen-volf"
+title: "Karen Volf Snøfler"
+portfolio_link: "karen-volf.html"
+description: "Bridging traditional products with AR/VR technology for enhanced user engagement."
+category: "tech"
+image: "https://static.wixstatic.com/media/6e2ef2_fe859d4c7e914f98a50a104397367784~mv2.gif"
+tags: ["AR/VR", "Tech Strategy", "Campaign"]
+accent: "#EDAC1E"
+insight: |
+  Metaverse/NFTs were highly salient to Gen-Z at the time.
+solution: |
+  Created an NFT-based loyalty program tied to product purchase; included limited edition designs, packaging refresh, print, and social content to modernize the brand.
+sources:
+  - path: Data-inputs/Projects-and-work-experience/projects-data.js
+  - path: Data-inputs/Projects-and-work-experience/Creative Projects and Campaigns.rtf

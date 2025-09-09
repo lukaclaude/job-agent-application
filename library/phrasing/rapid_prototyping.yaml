@@ -1,0 +1,13 @@
+capability: rapid_prototyping
+umbrella: prototyping_experimentation
+variants:
+  - context_role: "Junior Project Manager (AKQA)"
+    lang: en
+    doc_type: resume
+    rhetorical_move: proof
+    register: balanced
+    facets: [rapid_prototyping, vibe_coding]
+    text: |
+      I have experience working with LLMs, automation, and workflow optimization, even building a functional prototype to solve a real-world coordination bottleneck.
+    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Junior Project Manager - AKQA/CV and Cover Letter - Junior Project Manager at AKQA - Luka Claudewitz.txt
+

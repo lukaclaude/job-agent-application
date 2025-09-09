@@ -1,0 +1,63 @@
+tone_descriptors_en:
+  - "Confident, natural, and engaging"
+  - "Professional but human; avoid stiff or overly formal language"
+  - "Enthusiasm grounded in genuine interest"
+  - "Conversational with clarity; dynamic rhythm to avoid monotony"
+
+cover_letter_structure_en:
+  openings:
+    - "Avoid generic openings; lead with a strong, engaging hook."
+    - "Example: 'Reading this job description felt a little like striking gold. A role that merges content, technology, and problem-solving? That's exactly where I thrive.'"
+  role_alignment:
+    - "Prioritize the company's needs; show contribution and impact."
+    - "Translate complex systems into clear, user-friendly communication when relevant."
+  company_connection:
+    - "Reference branding/values when genuine and relevant."
+  closings:
+    - "Confident and enthusiastic; invite conversation."
+    - "Example: 'I'd love the chance to chat about how I can contribute to your team - and to geek out over how content shapes user experiences.'"
+
+resume_style_en:
+  bullets:
+    - "Direct and impact-focused; emphasize outcomes over responsibilities."
+    - "Demonstrate skills through examples; avoid generic claims."
+    - "Match experience to role requirements explicitly when possible."
+  phrasing:
+    - "Use concrete action verbs you naturally use."
+    - "Favor metrics and specific outcomes where available."
+
+avoid_phrases_en:
+  - "I am a highly motivated individual"
+  - "I have a passion for writing"
+  - "I thrive in fast-paced environments"
+  - "Synergy"
+  - "Passionate"  
+
+typography_preferences:
+  danish_dash: " - "
+  notes:
+    - "Use the simple spaced dash for Danish contexts to avoid an LLM-like em-dash."
+    - "Match quotes and date formats to locale (EN/DA)."
+
+exemplars_en:
+  - "Reading this job description felt a little like striking gold. A role that merges content, technology, and problem-solving? That's exactly where I thrive."
+  - "I'd love the chance to chat about how I can contribute to your team - and to geek out over how content shapes user experiences."
+
+style_principles_en:
+  - "Clarity and impact: every sentence adds value; no filler."
+  - "Subtle playfulness when appropriate; never gimmicky."
+  - "Confident without overpromising; grounded enthusiasm."
+  - "Avoid clichés; show, don’t tell."
+  - "Directional phrasing: treat phrasing variants as inspiration; rephrase rather than reuse verbatim unless quoting taglines or proper nouns."
+
+novelty_rules:
+  rephrase_required: true
+  allow_verbatim:
+    - type: "tagline_or_quote"
+      note: "E.g., 'Sæt ild til dine favoritter' or trademarked phrases"
+  minimum_lexical_change: "medium"
+  minimum_syntactic_change: "medium"
+
+sources:
+  - path: Data-inputs/Personality-and-the-human/Writing Style and Approach.rtf
+  - note: "Danish dash preference provided by owner; recorded as a style preference."

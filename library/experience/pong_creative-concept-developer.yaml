@@ -1,0 +1,21 @@
+org: "Pong"
+title: "Creative Concept Developer"
+period:
+  start_year: 2023
+  end_year: 2024
+summary: |
+  Responsible for generating innovative ideas and concepts for campaigns and branding initiatives. Work included brainstorming, researching market trends, and developing creative strategies tailored to client needs, collaborating closely with designers, strategists, and account managers.
+functions: [creative]
+bullets:
+  - text: "Developed campaign narratives and brand messaging; assisted in client presentations."
+  - text: "Blended storytelling, audience engagement, and brand identity development."
+  - text: "Introduced AI-assisted ideation process in concept development."
+  - text: "Applied AI-driven tools to optimize processes and deliver tailored content while maintaining brand consistency."
+project_refs: [pfas, tuborg-copenhell, karen-volf, smag]
+sources:
+  - path: Data-inputs/Projects-and-work-experience/Experience skills and interests.rtf
+    note: "Pong entry paragraph."
+  - path: Data-inputs/Projects-and-work-experience/about.html
+    anchor: "timelineData[PONG].achievements"
+  - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/AI Superhero - VEO/CV - AI implementation manager - Luka Claudewitz.txt
+    anchor: "Applied AI-driven tools to optimize processes"

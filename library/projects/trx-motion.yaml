@@ -1,0 +1,17 @@
+id: "trx-motion"
+title: "TRX Motion"
+portfolio_link: "trx-motion.html"
+description: "Behavior change campaign using gamification to promote physical activity."
+category: "creative"
+image: "https://static.wixstatic.com/media/6e2ef2_b2bfb1832a894c90a3869397af113da0~mv2.gif"
+tags: ["Campaign", "Behavioral Design", "Strategy"]
+accent: "#FFE500"
+problem: |
+  58.6% of Danish adults don’t meet WHO activity recommendations; main barriers are time and access.
+insight: |
+  TRX can be used anywhere, leveraging short daily moments.
+solution: |
+  Campaign leveraged public spaces (stations, airports, waiting areas) to demonstrate short TRX use; ads and interactive elements encouraged integrating movement into daily routines.
+sources:
+  - path: Data-inputs/Projects-and-work-experience/projects-data.js
+  - path: Data-inputs/Projects-and-work-experience/Creative Projects and Campaigns.rtf

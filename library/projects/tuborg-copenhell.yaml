@@ -1,0 +1,17 @@
+id: "tuborg-copenhell"
+title: "Tuborg x Copenhell"
+portfolio_link: "tuborg-copenhell.html"
+description: "Sustainable festival experience design merging brand activation with environmental consciousness."
+category: "creative"
+image: "https://static.wixstatic.com/media/6e2ef2_9de5a6df9fa84bc7bc5b158bf741fdb5~mv2.gif"
+tags: ["Sustainability", "Strategy", "Experience"]
+accent: "#FFFFFF"
+brief: |
+  Strengthen a sense of community among heavy metal fans pre-, during, and post-Copenhell festival.
+insight: |
+  Fans are attached to old band t-shirts but don't want them leaving the culture.
+solution: |
+  Invited fans to donate retired shirts which were upcycled into new merch merging old designs with festival graphics, keeping them in-culture and promoting sustainability.
+sources:
+  - path: Data-inputs/Projects-and-work-experience/projects-data.js
+  - path: Data-inputs/Projects-and-work-experience/Creative Projects and Campaigns.rtf

@@ -1,0 +1,17 @@
+id: "pfas"
+title: "PFAS Crowd Source"
+portfolio_link: "pfas.html"
+description: "Environmental awareness campaign combining product design with social impact."
+category: "creative"
+image: "https://static.wixstatic.com/media/6e2ef2_4634c802118e4f10aba0c07976874933~mv2.gif"
+tags: ["Social Impact", "Product Design", "Campaign"]
+accent: "#BAE255"
+problem: |
+  Denmark faces severe PFAS contamination with complex, costly remediation; decades of unrestricted PFAS use have left drinking water contaminated.
+insight: |
+  Citizens can help surface the scope of contamination if given a simple way to test water and submit geolocated data.
+solution: |
+  Designed a smart water bottle with a label that changes color upon detecting PFAS; participants submit geolocation to crowd-map the issue and mobilize action.
+sources:
+  - path: Data-inputs/Projects-and-work-experience/projects-data.js
+  - path: Data-inputs/Projects-and-work-experience/Creative Projects and Campaigns.rtf

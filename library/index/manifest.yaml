@@ -1,0 +1,65 @@
+version: 0.1.0
+owner: "Luka Claudewitz"
+language_support: [en, da]
+structure:
+  identity: identity/identity.yaml
+  taxonomy: taxonomy/tags.yaml
+  skills: skills/skills.yaml
+  experience_dir: experience/
+  projects_dir: projects/
+  personality: personality/personality.yaml
+  writing_style: writing/style.yaml
+  sources: sources/sources.yaml
+notes: "Initial canonical dataset seeded from existing materials."
+
+files:
+  identity:
+    - identity/identity.yaml
+  taxonomy:
+    - taxonomy/tags.yaml
+  skills:
+    - skills/skills.yaml
+  experience:
+    - experience/admire_quality-coordinator_customer-service-lead.yaml
+    - experience/novo-nordisk-it_change-manager.yaml
+    - experience/freelance_photographer.yaml
+    - experience/pong_creative-concept-developer.yaml
+    - experience/nord-ddb_creative.yaml
+    - experience/cafe-sofa1_content-web-developer.yaml
+    - experience/ibm_technical-support-specialist.yaml
+  projects:
+    - projects/ai-analyst.yaml
+    - projects/netflix-pause.yaml
+    - projects/karen-volf.yaml
+    - projects/aisha.yaml
+    - projects/pfas.yaml
+    - projects/tuborg-copenhell.yaml
+    - projects/trx-motion.yaml
+    - projects/chili-med-ild.yaml
+    - projects/damn-good-coffee.yaml
+    - projects/smag.yaml
+    - projects/louisiana-sos-bornebyerne.yaml
+    - projects/hoa-ai-responder.yaml
+  personality:
+    - personality/personality.yaml
+  writing_style:
+    - writing/style.yaml
+  phrasing:
+    - phrasing/ai_and_automation.yaml
+    - phrasing/project_management.yaml
+    - phrasing/creative_communication.yaml
+    - phrasing/the_bridge.yaml
+    - phrasing/technology_excellence.yaml
+    - phrasing/business_strategy.yaml
+    - phrasing/ux_ui_design.yaml
+    - phrasing/cx_crm_excellence.yaml
+    - phrasing/rapid_prototyping.yaml
+  achievements:
+    - achievements/ycca_nomination.yaml
+    - achievements/gazelle_contribution.yaml
+    - achievements/nnit_change_efficiency.yaml
+    - achievements/admire_response_time.yaml
+    - achievements/nnit_rejsekort_integration.yaml
+    - achievements/ibm_migration_aarhus_dublin.yaml
+  sources:
+    - sources/sources.yaml

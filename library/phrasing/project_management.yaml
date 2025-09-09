@@ -1,0 +1,41 @@
+capability: project_management
+umbrella: delivery_operations
+variants:
+  - context_role: "Associate Technical Program Manager (LEGO)"
+    lang: en
+    doc_type: cover_letter
+    rhetorical_move: proof
+    register: balanced
+    facets: [project_management, change_management, stakeholder_alignment]
+    text: |
+      I bring experience from leading a service and support department at Admire and managing complex change initiatives at Novo Nordisk IT. Over a four-year period, I was responsible for planning and coordinating IT infrastructure changes for clients like DSB - projects that required cross-team alignment, stakeholder confidence, and the ability to deliver on time in technically demanding environments.
+    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Associate Technical Program Manager - Lego/Cover Letter - Associate Technical Program Manager with LEGO - Luka Claudewitz.txt
+
+  - context_role: "Technical Project Lead (Framna)"
+    lang: en
+    doc_type: cover_letter
+    rhetorical_move: claim
+    register: balanced
+    facets: [project_management, stakeholder_alignment]
+    text: |
+      From leading IT change projects for major clients like Arla and DSB as a Change Manager at NNIT, to aligning stakeholders and managing delivery with a structured mindset.
+    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Technical Project Lead - Framna/Cover Letter - Technical Project Lead - Luka Claudewitz.txt
+
+  - context_role: "Voice/Chatbot udviklingskonsulent (Københavns Kommune)"
+    lang: da
+    doc_type: cover_letter
+    rhetorical_move: proof
+    register: balanced
+    facets: [project_management, stakeholder_alignment]
+    text: |
+      Jeg kommer med en solid baggrund i IT-drift og forandringsledelse fra bl.a. Novo Nordisk IT (NNIT) og IBM... hvor klar kommunikation og effektiv interessenthåndtering var helt centralt for succes.
+    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/Dansk/Voice og Chatbot udviklingskonsulent - Københavns Kommune/Ansøgning - Voice- og chatbot udviklingskonsulent - Luka Claudewitz.txt
+
+  - context_role: "Resume phrasing"
+    lang: en
+    doc_type: resume
+    rhetorical_move: proof
+    register: formal
+    facets: [project_management]
+    text: "Ensured timely delivery within deadlines, resources, and requirements. Advanced stakeholder management; adapted solutions to meet both technical and business needs."
+    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/AI Superhero - VEO/CV - AI implementation manager - Luka Claudewitz.txt

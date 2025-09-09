@@ -1,0 +1,23 @@
+capability: technology_excellence
+umbrella: automation_systems
+variants:
+  - context_role: "Associate Technical Program Manager (LEGO)"
+    lang: en
+    doc_type: resume
+    rhetorical_move: proof
+    register: formal
+    facets: [system_orchestration, infra_fluency]
+    text: |
+      Worked across internal and external systems, supporting operational tech infrastructure. Developed strong troubleshooting and communication skills, and delivered technical assistance to a broad user base with varying technical knowledge.
+    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Associate Technical Program Manager - Lego/Resume - Associate Technical Program Manager with LEGO - Luka Claudewitz.txt
+
+  - context_role: "General profile (unsolicited application CV)"
+    lang: en
+    doc_type: resume
+    rhetorical_move: claim
+    register: balanced
+    facets: [system_orchestration]
+    text: |
+      Planned and implemented complex IT system changes for major clients; managed large-scale system transitions by aligning stakeholders and translating technical challenges into clear plans.
+    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Unsolicited application - VML Map/CV - Out-of-nowhere(unsolicited) application - Luka Claudewitz.txt
+

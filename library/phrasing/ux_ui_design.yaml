@@ -1,0 +1,23 @@
+capability: ux_ui_design
+umbrella: experience_design
+variants:
+  - context_role: "Creative Copywriter (Bang & Olufsen)"
+    lang: en
+    doc_type: resume
+    rhetorical_move: claim
+    register: balanced
+    facets: [ux_ui, content_design]
+    text: |
+      Skilled at understanding user needs to translate complex systems into intuitive, user-friendly experiences; blends creative clarity with practical outcomes.
+    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Creative Copywriter - Bang og Olufsen/CV - Creative Copywriter - Luka Claudewitz.txt
+
+  - context_role: "Visuel Kommunikatør (Københavns Kommune)"
+    lang: da
+    doc_type: resume
+    rhetorical_move: claim
+    register: balanced
+    facets: [content_design, brand_storytelling]
+    text: |
+      Jeg har arbejdet med tværmediale løsninger, der fokuserer på brandidentitet og effektiv målgruppekommunikation.
+    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/Dansk/Visuel Kommunikatør - Københavns Kommune/CV - Luka Claudewitz - 2024 Dansk.txt
+

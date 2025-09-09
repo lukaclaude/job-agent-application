@@ -1,0 +1,12 @@
+id: "louisiana-sos-bornebyerne"
+title: "Louisiana x SOS Børnebyerne"
+description: "Interactive installation using AI LLMs and MetaHuman to embody a virtual SOS mother and spark engagement."
+category: "tech"
+tags: ["AI/LLM", "Installation", "Storytelling"]
+insight: |
+  Young adults (18–30) are at a life stage of reflecting on parental sacrifices—an opportunity to connect with SOS Børnebyerne’s mission.
+solution: |
+  Built an AI-driven digital art installation at Louisiana with a virtual SOS mother (LLM + Unreal MetaHuman) engaging visitors in conversation; supported by social and paid.
+sources:
+  - path: Data-inputs/Projects-and-work-experience/Creative Projects and Campaigns.rtf
+

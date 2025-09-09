@@ -1,0 +1,13 @@
+id: nnit_change_efficiency
+title: "Reduced change implementation time by 30%"
+period:
+  start_year: 2013
+  end_year: 2019
+context: "Change Manager at Novo Nordisk IT (NNIT)"
+impact: "Accelerated change implementation; improved delivery performance"
+skills: [project_management, technology_excellence, business_strategy]
+evidence:
+  - experience: novo-nordisk-it_change-manager.yaml
+sources:
+  - path: Data-inputs/Projects-and-work-experience/about.html
+    anchor: "timelineData[Change Manager].achievements"

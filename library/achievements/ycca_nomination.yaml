@@ -1,0 +1,13 @@
+id: ycca_nomination
+title: "YCCA Award Nomination"
+year: 2024
+context: "Creative concept addressing the PFAS challenge in Denmark"
+impact: "Recognized by YCCA jury; external validation of creativity and social relevance"
+skills: [creative_direction, ai_and_automation, strategy]
+proof_refs:
+  - projects: [pfas]
+sources:
+  - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Copywriter - Relesys/CV - Copywriter - Luka Claudewitz.txt
+    anchor: "Nominated for an YCCA Award"
+  - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Creative Copywriter - Bang og Olufsen/CV - Creative Copywriter - Luka Claudewitz.txt
+    anchor: "Nominated for an YCCA Award"

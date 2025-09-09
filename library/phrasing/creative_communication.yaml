@@ -1,0 +1,22 @@
+capability: creative_direction
+umbrella: narrative_design
+variants:
+  - context_role: "Copywriter (Relesys)"
+    lang: en
+    doc_type: cover_letter
+    rhetorical_move: claim
+    register: balanced
+    facets: [copywriting, brand_storytelling]
+    text: |
+      I've had the chance to develop campaign concepts and craft copy at agencies like Nord DDB and Pong, creating everything from taglines ("Fire up your favorites" for McDonald's) to broader brand narratives. While I'm comfortable working across different media, copywriting is my true passion.
+    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Copywriter - Relesys/Cover Letter - Copywriter - Luka Claudewitz.txt
+
+  - context_role: "Konceptuel Art Director (Kompas)"
+    lang: da
+    doc_type: cover_letter
+    rhetorical_move: proof
+    register: balanced
+    facets: [creative_direction, brand_storytelling]
+    text: |
+      Jeg har arbejdet med at skabe kampagner, der ikke kun fanger opmærksomheden, men også styrker afsenderens brandidentitet... og tilpasse kommunikationen til målgruppen.
+    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/Dansk/Brand Creative - AllMatters/Brand Creative - Cover Letter - Luka Claudewitz.txt

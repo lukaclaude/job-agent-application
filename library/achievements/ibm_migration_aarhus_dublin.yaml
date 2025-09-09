@@ -1,0 +1,13 @@
+id: ibm_migration_aarhus_dublin
+title: "Led migration of customer service department from Aarhus to Dublin"
+period:
+  start_year: 2008
+  end_year: 2009
+context: "Technical Support Specialist at IBM Dublin"
+impact: "Translated and adapted processes into IBM Dublin’s framework; ensured operational continuity"
+skills: [technology_excellence, cx_crm_excellence, project_management]
+evidence:
+  - experience: ibm_technical-support-specialist.yaml
+sources:
+  - path: Data-inputs/Projects-and-work-experience/Experience skills and interests.rtf
+    anchor: "migration of a customer service department from Aarhus to Dublin"

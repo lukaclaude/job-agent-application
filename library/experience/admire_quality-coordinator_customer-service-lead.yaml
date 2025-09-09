@@ -1,0 +1,18 @@
+org: "ADmire ApS"
+title: "Quality Coordinator and Customer Service Lead"
+period:
+  start_year: 2009
+  end_year: 2013
+summary: |
+  Led a team of 2–6 employees overseeing customer support and quality standards. Responsibilities included training staff, optimizing workflows, and maintaining a knowledge database; primary liaison between customers, internal teams, and external partners to resolve inquiries.
+functions: [business, pm, cxcrm]
+bullets:
+  - text: "Implemented quality control processes that reduced response time by 40%."
+  - text: "Built and maintained a comprehensive internal knowledge database."
+  - text: "Trained and mentored new team members; optimized support workflows."
+  - text: "Acted as liaison among customers, internal teams, and external partners."
+sources:
+  - path: Data-inputs/Projects-and-work-experience/Experience skills and interests.rtf
+    note: "ADmire entry paragraph."
+  - path: Data-inputs/Projects-and-work-experience/about.html
+    anchor: "timelineData[ADmire ApS].achievements"

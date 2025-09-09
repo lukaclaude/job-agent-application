@@ -1,0 +1,20 @@
+org: "Nord DDB Copenhagen"
+title: "Creative"
+period:
+  start_year: 2024
+  end_year: 2024
+summary: |
+  Worked on creative campaign development, focusing on storytelling, brand messaging, and visual identity alignment. Collaborated with designers, art directors, and strategists to craft impactful marketing campaigns, including copywriting, content strategy, and concept development.
+functions: [creative]
+bullets:
+  - text: "Contributed to a national McDonald's campaign for a chili product launch; tagline 'Sæt ild til dine favoritter' used across media."
+  - text: "Collaborated cross-functionally on storytelling, brand messaging, and visual identity alignment."
+  - text: "Integrated generative AI tools to enhance ideation and streamline workflows in creative development."
+project_refs: [chili-med-ild]
+sources:
+  - path: Data-inputs/Projects-and-work-experience/Experience skills and interests.rtf
+    note: "Nord DDB entry paragraph."
+  - path: Data-inputs/Projects-and-work-experience/Creative Projects and Campaigns.rtf
+    note: "Chili med ild i project details."
+  - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/AI Superhero - VEO/CV - AI implementation manager - Luka Claudewitz.txt
+    anchor: "Integrated generative AI tools to enhance ideation"

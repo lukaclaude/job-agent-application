@@ -1,0 +1,17 @@
+id: "netflix-pause"
+title: "Netflix Pause"
+portfolio_link: "netflix-pause.html"
+description: "Reimagining the streaming experience with innovative UX concepts and AI-driven features."
+category: "tech"
+image: "https://static.wixstatic.com/media/6e2ef2_76433730a46b470cbe81d324f76e25ed~mv2.gif"
+tags: ["Product Design", "UX", "Innovation"]
+accent: "#E50914"
+problem: |
+  Streaming contributes to energy consumption; many users fall asleep while watching, wasting energy.
+insight: |
+  Inactivity during late viewing is common; devices can detect it with built-in sensors and recognition.
+solution: |
+  Snooze-detection feature integrated into the app using motion sensors and face recognition on phones/TVs to auto-pause when inactivity is detected.
+sources:
+  - path: Data-inputs/Projects-and-work-experience/projects-data.js
+  - path: Data-inputs/Projects-and-work-experience/Creative Projects and Campaigns.rtf

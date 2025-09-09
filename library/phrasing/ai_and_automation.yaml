@@ -1,0 +1,41 @@
+capability: ai_and_automation
+umbrella: automation_systems
+variants:
+  - context_role: "Associate Technical Program Manager (LEGO)"
+    lang: en
+    doc_type: cover_letter
+    rhetorical_move: claim
+    register: balanced
+    facets: [llm_ai, automation, system_orchestration]
+    text: |
+      My technical foundation spans multiple levels of IT - from hardware and software to the orchestration of system transitions and, more recently, to experimenting with small-scale LLM and automation projects. I take great interest in how emerging technologies can be applied practically and meaningfully - not just to optimise workflows, but to enhance clarity, collaboration, and value across organisations.
+    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Associate Technical Program Manager - Lego/Cover Letter - Associate Technical Program Manager with LEGO - Luka Claudewitz.txt
+
+  - context_role: "Copywriter (Relesys)"
+    lang: en
+    doc_type: cover_letter
+    rhetorical_move: proof
+    register: balanced
+    facets: [automation]
+    text: |
+      I'm already experimenting with Al in my own workflows - using it for brainstorming, automation, and day-to-day problem solving - so writing about these innovations in a way that feels approachable (and not too "techy") is right up my alley.
+    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Copywriter - Relesys/Cover Letter - Copywriter - Luka Claudewitz.txt
+
+  - context_role: "Udviklingskonsulent, voice/chatbot (Københavns Kommune)"
+    lang: da
+    doc_type: cover_letter
+    rhetorical_move: proof
+    register: balanced
+    facets: [llm_ai]
+    text: |
+      Min interesse og erfaring med generativ Al går helt tilbage til de første offentlige modeller. Jeg arbejder aktivt og rutineret med værktøjer som ChatGPT (Plus/Pro), Gemini, Perplexity, DALL-E, Midjourney og Runway i interesse-opgaver, der spænder fra automatisering og problemløsning til kreativ udvikling.
+    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/Dansk/Voice og Chatbot udviklingskonsulent - Københavns Kommune/Ansøgning - Voice- og chatbot udviklingskonsulent - Luka Claudewitz.txt
+
+  - context_role: "AI Implementation Manager (VEO)"
+    lang: en
+    doc_type: resume
+    rhetorical_move: proof
+    register: formal
+    facets: [llm_ai, automation]
+    text: "Integrated generative Al tools to enhance ideation, streamline workflows, and alignment with the brand's vision."
+    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/AI Superhero - VEO/CV - AI implementation manager - Luka Claudewitz.txt

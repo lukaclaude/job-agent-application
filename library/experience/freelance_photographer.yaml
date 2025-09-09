@@ -1,0 +1,20 @@
+org: "Freelance"
+title: "Photographer and Creative Consultant"
+period:
+  start_year: 2019
+  end: present
+summary: |
+  Worked as a freelance photographer and creative consultant focusing on portrait, fashion, and street photography. Developed skills in lighting, composition, and post-production using Photoshop and Lightroom; consulted on branding, visual storytelling, and content creation.
+functions: [creative]
+tools: ["Adobe Photoshop", "Adobe Lightroom"]
+bullets:
+  - text: "Delivered portrait, fashion, and street photography with post-production."
+  - text: "Consulted on branding, visual storytelling, and content creation."
+  - text: "Built portfolio and creative expertise across Adobe suite."
+  - text: "Matched visual identities to purpose and audience across projects."
+project_refs: [damn-good-coffee]
+sources:
+  - path: Data-inputs/Projects-and-work-experience/Experience skills and interests.rtf
+    note: "Freelance entry paragraph."
+  - path: Data-inputs/Projects-and-work-experience/about.html
+    anchor: "timelineData[Freelance].achievements"

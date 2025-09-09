@@ -1,0 +1,12 @@
+capability: the_bridge
+umbrella: bridging_translation
+variants:
+  - context_role: "Associate Technical Program Manager (LEGO)"
+    lang: en
+    doc_type: cover_letter
+    rhetorical_move: positioning
+    register: balanced
+    facets: [translate_complexity, cross_disciplinary]
+    text: |
+      I consider myself a pragmatic dreamer - someone who seeks structure but thrives where progress, creativity, and systems thinking intersect. I enjoy working across disciplines, translating complexity into action, and building relationships grounded in trust and shared ownership.
+    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Associate Technical Program Manager - Lego/Cover Letter - Associate Technical Program Manager with LEGO - Luka Claudewitz.txt
