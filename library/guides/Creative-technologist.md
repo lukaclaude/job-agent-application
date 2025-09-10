@@ -5,7 +5,7 @@ Use-cases
 
 Evidence to pull
 - Roles: PONG, Nord DDB, Café Sofa1
-- Projects: ai-analyst, louisiana-sos-bornebyerne, netflix-pause, karen-volf
+- Projects: ai-analyst, aisha, netflix-pause, karen-volf
 - Achievements: ycca_nomination
 
 Phrasing to skim (rephrase, don’t reuse)
@@ -23,4 +23,3 @@ Skeleton (resume)
 - Order: PONG/Nord DDB → Café Sofa1 → Projects block near top
 - Bullets: PoCs, timelines, tools; connect to business/UX value
 - Skills: rapid_prototyping, creative_direction, ai_and_automation
-

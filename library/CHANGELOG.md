@@ -9,8 +9,8 @@ Changelog
 - Tool grouping added (llm_assistants, generative_ai_media, automation_platforms) to avoid overclaiming specialization.
 - Wants (locations/languages) recorded.
 - Documentation expanded: how to add roles/skills/projects/achievements/phrasing; manual drafting steps; guides disclaimer.
+- Projects: Consolidated duplicate Louisiana/SOS into `aisha`; updated all `portfolio_link` values to `lukalike.com/<slug>.html`.
 
 0.1.0 — Initial seed
 - Identity, taxonomy, skills (seeded), experience, projects, personality, initial writing style.
 - Sources and manifest created.
-

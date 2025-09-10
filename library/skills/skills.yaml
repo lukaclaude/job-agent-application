@@ -41,7 +41,7 @@ skills:
     facets: [creative_direction, brand_storytelling, content_strategy]
     evidence_refs:
       experience: [pong_creative-concept-developer.yaml, nord-ddb_creative.yaml, freelance_photographer.yaml]
-      projects: [chili-med-ild, pfas, smag, louisiana-sos-bornebyerne]
+      projects: [chili-med-ild, pfas, smag, aisha]
     last_used_year: 2024
     confidence: 4
     sources:
@@ -106,7 +106,7 @@ skills:
     umbrella: prototyping_experimentation
     facets: [rapid_prototyping, poc, vibe_coding]
     evidence_refs:
-      projects: [ai-analyst, netflix-pause, louisiana-sos-bornebyerne]
+      projects: [ai-analyst, netflix-pause, aisha]
     last_used_year: 2025
     confidence: 3
     sources:

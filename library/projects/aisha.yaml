@@ -1,10 +1,14 @@
 id: "aisha"
 title: "A.I.SHA"
-portfolio_link: "aisha.html"
-description: "An AI to tell the story of thousands - using language models to create personalized narratives."
+portfolio_link: "lukalike.com/aisha.html"
+description: "An AI to tell the story of thousands - using language models to create personalized narratives and an interactive installation using LLMs and MetaHuman to embody a virtual SOS mother and spark engagement."
 category: "tech"
 image: "https://static.wixstatic.com/media/6e2ef2_cf94b23bdddc4603a605d2d2ad0d2223~mv2.gif"
-tags: ["Artificial Intelligence", "NLP", "Storytelling"]
+tags: ["Artificial Intelligence", "AI/LLM", "NLP", "Installation", "Storytelling"]
+insight: |
+  Young adults (18–30) are at a life stage of reflecting on parental sacrifices—an opportunity to connect with SOS Børnebyerne’s mission.
+solution: |
+  Built an AI-driven digital art installation at Louisiana with a virtual SOS mother (LLM + Unreal MetaHuman) engaging visitors in conversation; supported by social and paid.
 accent: "#FFC184"
 sources:
   - path: Data-inputs/Projects-and-work-experience/projects-data.js

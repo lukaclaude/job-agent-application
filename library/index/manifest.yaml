@@ -38,7 +38,6 @@ files:
     - projects/chili-med-ild.yaml
     - projects/damn-good-coffee.yaml
     - projects/smag.yaml
-    - projects/louisiana-sos-bornebyerne.yaml
     - projects/hoa-ai-responder.yaml
   personality:
     - personality/personality.yaml

@@ -17,6 +17,7 @@ Structure
 - skills/skills.yaml — skills with proficiency, aliases (EN/DA), umbrella + facets, and evidence refs
 - experience/*.yaml — one file per role (dates, summary, factual bullets, project refs, sources)
 - projects/*.yaml — one file per project (problem/insight/solution when present; sources)
+  (Note: set `portfolio_link` as `lukalike.com/<slug>.html`)
 - achievements/*.yaml — cross-cutting wins with impact + sources
 - phrasing/*.yaml — capability-specific variants (EN/DA) with context + metadata (move, register, umbrella/facets)
 - personality/personality.yaml — traits, interests, work style (as-is from source)
@@ -51,7 +52,7 @@ How To Add New Data (for humans or agents)
   - Edit `skills/skills.yaml`: add entry with `id`, `name_en`, `summary_en` (from sources), `aliases_en`/`aliases_da`, `umbrella`, `facets`, `evidence_refs` (experience file names and project IDs), and `last_used_year`, `confidence`.
   - Keep skills broad; avoid duplicating tools unless it’s meaningful for tailoring.
 - New project:
-  - Add `projects/<id>.yaml` with `id`, `title`, `description` or `problem/insight/solution` if present, `category`, `tags`, optional `your_role`, `sources`. Link from roles via `project_refs`.
+  - Add `projects/<id>.yaml` with `id`, `title`, `description` or `problem/insight/solution` if present, `category`, `tags`, `portfolio_link: lukalike.com/<slug>.html`, optional `your_role`, `sources`. Link from roles via `project_refs`.
 - New achievement:
   - Add `achievements/<id>.yaml` with `title`, `period` or `year`, `context`, `impact`, `skills`, `evidence` (link to role or project), and `sources`.
 - New phrasing variant (directional, not templates):
@@ -99,6 +100,72 @@ Adding Data
 
 Notes
 - This dataset is intentionally model-agnostic. Future tools should retrieve evidence first, then apply style/phrasing patterns with required rephrasing and bilingual rules.
+
+Field Schemas (reference)
+
+Experience (experience/*.yaml)
+```
+org: "<Organization>"
+title: "<Title>"
+# Optional
+role_aliases: ["<Alias>"]
+location: "<City, Country>"
+period:
+  start_year: YYYY
+  end_year: YYYY  # or: end: present
+summary: |
+  One-paragraph factual summary.
+functions: [business, technology, ...]
+bullets:
+  - id: <short-key>-b1
+    text: "Factual bullet with impact/metric if present."
+  - id: <short-key>-b2
+    text: "..."
+# Optional
+project_refs: [<project-id>]
+sources:
+  - path: Data-inputs/.../<file>.txt|.rtf
+    anchor: "Context or quote (optional)"
+```
+
+Achievement (achievements/*.yaml)
+```
+id: <kebab-id>
+title: "<Title>"
+# Either `year` or a `period` block
+year: YYYY
+# or
+period:
+  start_year: YYYY
+  end_year: YYYY
+context: "Where/role context"
+impact: "Outcome/recognition/metric"
+skills: [<skill-id>, ...]
+evidence:
+  - experience: <experience-file.yaml>
+  - projects: [<project-id>]
+sources:
+  - path: Data-inputs/.../<file>.txt|.rtf
+    anchor: "(optional)"
+```
+
+Phrasing (phrasing/*.yaml)
+```
+capability: <skill-id>
+umbrella: <umbrella-id>
+variants:
+  - context_role: "<Role/Context>"
+    lang: en|da
+    doc_type: cover_letter|resume
+    rhetorical_move: hook|claim|proof|close|positioning|principle
+    register: casual|balanced|formal
+    facets: [<facet-id>, ...]
+    text: |
+      Verbatim sentence(s) from real materials.
+    # Optional
+    context_note: "e.g., personal experimentation; basic familiarity"
+    source_path: Data-inputs/.../<file>.txt|.rtf
+```
 
 Versioning
 - The manifest `version` tracks dataset milestones. See CHANGELOG.md for details.

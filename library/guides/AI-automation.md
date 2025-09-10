@@ -5,7 +5,7 @@ Use-cases
 
 Evidence to pull
 - Roles: NNIT (change), PONG/Nord DDB (AI-assisted ideation), Café Sofa1 (AI content strategy)
-- Projects: ai-analyst, hoa-ai-responder, netflix-pause, louisiana-sos-bornebyerne
+- Projects: ai-analyst, hoa-ai-responder, netflix-pause, aisha
 - Achievements: nnit_change_efficiency, nnit_rejsekort_integration
 
 Phrasing to skim (rephrase, don’t reuse)
@@ -23,4 +23,3 @@ Skeleton (resume)
 - Order: NNIT → PONG/Nord DDB → Café Sofa1 → Freelance → IBM
 - Bullets: delivery metrics, AI-examples, stakeholder/ops impact
 - Skills: ai_and_automation, project_management, technology_excellence (use aliases)
-
