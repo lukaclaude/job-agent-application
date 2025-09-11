@@ -1,0 +1,137 @@
+import { useMemo, useState } from 'react'
+import { listFiles, searchLibrary, readFile, parseYaml, exportSession } from '@/services/tauri'
+import { systemPrompt, buildUserPrompt } from '@/lib/prompts'
+import { composeWithChatGPT } from '@/services/llm'
+
+type Message = { role: 'user'|'assistant'; content: string }
+
+export default function Compose() {
+  const [company, setCompany] = useState('')
+  const [title, setTitle] = useState('')
+  const [jd, setJd] = useState('')
+  const [notes, setNotes] = useState('')
+  const [messages, setMessages] = useState<Message[]>([])
+  const [hits, setHits] = useState<any[]>([])
+  const [draft, setDraft] = useState<string>('')
+  const [evidenceMap, setEvidenceMap] = useState<any | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [retrievalLog, setRetrievalLog] = useState<any[]|null>(null)
+  const [chatLines, setChatLines] = useState<string[]|null>(null)
+  const disabled = useMemo(()=>!(company && title && jd), [company,title,jd])
+
+  async function quickScan() {
+    // Minimal search to prove data access wiring; retrieval engine to follow
+    const q = pickKeywords(jd)
+    const res = await searchLibrary(q.join(' '))
+    setHits(res.slice(0, 20))
+  }
+
+  function pickKeywords(text: string) {
+    return Array.from(new Set(text.toLowerCase().match(/[a-zæøåA-ZÆØÅ]{3,}/g) ?? []))
+      .filter(w => w.length > 3)
+      .slice(0, 8)
+  }
+
+  async function draftNow() {
+    if (disabled) return
+    setBusy(true)
+    setMessages(m => [...m, { role:'user', content: `Generate draft for ${title} at ${company}.` }])
+    try {
+      const settings = JSON.parse(localStorage.getItem('settings') || '{}')
+      if (!settings.apiKey) {
+        setMessages(m => [...m, { role:'assistant', content: 'Please add your OpenAI API key in Settings.' }])
+        setBusy(false)
+        return
+      }
+      const user = buildUserPrompt({ company, title, jd, notes })
+      const out = await composeWithChatGPT({
+        apiKey: settings.apiKey,
+        systemPrompt,
+        userPrompt: user,
+        strictMode: !!settings.strictMode,
+        onToolCall: (entry) => {
+          // You could surface tool activity in UI later
+          console.debug('tool', entry)
+        }
+      })
+      setDraft(out.result.cover_letter_md)
+      setEvidenceMap(out.result.evidence_map)
+      setRetrievalLog(out.retrievalLog)
+      setChatLines(out.chat.map(m => JSON.stringify(m)))
+      setMessages(m => [...m, { role:'assistant', content: 'Draft generated. Review on the right and export when ready.' }])
+    } catch (e: any) {
+      setMessages(m => [...m, { role:'assistant', content: `Error: ${e.message || e}` }])
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function exportAll() {
+    if (disabled) return
+    const res = await exportSession({ title, company, jd, notes, coverLetterMd: draft, evidenceMap: evidenceMap ?? undefined, retrievalLog: retrievalLog ?? undefined, chatLines: chatLines ?? undefined })
+    setMessages(m => [...m, { role:'assistant', content: `Exported to ${res.folder}` }])
+  }
+
+  async function exportInputs() {
+    if (!company || !title || !jd) return
+    const res = await exportSession({ title, company, jd, notes })
+    setMessages(m => [...m, { role:'assistant', content: `Saved inputs to ${res.folder}` }])
+  }
+
+  return (
+    <>
+      <div className="left">
+        <h2>Compose Cover Letter</h2>
+        <div className="row">
+          <div className="field" style={{flex:1}}>
+            <label>Company</label>
+            <input value={company} onChange={e=>setCompany(e.target.value)} placeholder="Company" />
+          </div>
+          <div className="field" style={{flex:1}}>
+            <label>Title</label>
+            <input value={title} onChange={e=>setTitle(e.target.value)} placeholder="Role title" />
+          </div>
+        </div>
+        <div className="field">
+          <label>Job Description</label>
+          <textarea value={jd} onChange={e=>setJd(e.target.value)} placeholder="Paste JD here" />
+        </div>
+        <div className="field">
+          <label>Thoughts / Rough Draft (optional)</label>
+          <textarea value={notes} onChange={e=>setNotes(e.target.value)} placeholder="Key points you want included" />
+        </div>
+        <div className="toolbar">
+          <button onClick={quickScan} disabled={disabled || busy}>Quick Scan</button>
+          <button onClick={draftNow} disabled={disabled || busy}>{busy ? 'Generating…' : 'Generate Draft'}</button>
+          <button onClick={exportInputs} disabled={disabled || busy}>Export Inputs</button>
+          <button onClick={exportAll} disabled={disabled || !draft || busy}>Export Draft</button>
+        </div>
+
+        <div className="chat">
+          {messages.map((m, i) => (
+            <div key={i} className={`msg ${m.role==='user'?'user':'bot'}`}>{m.content}</div>
+          ))}
+        </div>
+      </div>
+      <div className="right">
+        <h3>Draft</h3>
+        {!draft && <div>No draft yet. Click Generate Draft.</div>}
+        {draft && (
+          <>
+            <pre style={{whiteSpace:'pre-wrap'}}>{draft}</pre>
+            <h4>Evidence Map</h4>
+            <pre style={{whiteSpace:'pre-wrap'}}>{JSON.stringify(evidenceMap, null, 2)}</pre>
+          </>
+        )}
+        <h3 style={{marginTop:24}}>Evidence (quick scan)</h3>
+        {hits.length === 0 && <div>No results yet. Run Quick Scan.</div>}
+        {hits.map((h, i) => (
+          <div key={i} style={{marginBottom:8}}>
+            <div style={{fontWeight:600}}>{h.path}:{h.line}</div>
+            <div style={{whiteSpace:'pre-wrap'}}>{h.text}</div>
+          </div>
+        ))}
+      </div>
+    </>
+  )
+}
