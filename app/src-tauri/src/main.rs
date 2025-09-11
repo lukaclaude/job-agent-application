@@ -177,6 +177,8 @@ struct ExportArgs {
     evidence_map_json: Option<String>,
     retrieval_log_json: Option<String>,
     chat_jsonl: Option<String>,
+    claims_json: Option<String>,
+    debug_json: Option<String>,
 }
 
 #[derive(Serialize)]
@@ -186,7 +188,9 @@ struct ExportResult { folder: String, files: Vec<String> }
 fn export_session(args: ExportArgs) -> Result<ExportResult, String> {
     let (repo, _lib_root) = repo_and_library_root().map_err(|e| e.to_string())?;
     let apps = repo.join("applications");
-    let date = chrono::Local::now().format("%Y-%m-%d").to_string();
+    let now = chrono::Local::now();
+    let date = now.format("%Y-%m-%d").to_string();
+    let time = now.format("%H%M").to_string();
     let title = sanitize_component(&args.title);
     let company = sanitize_component(&args.company);
     let folder = apps.join(format!("{}-{}-{}", title, company, date));
@@ -206,7 +210,7 @@ fn export_session(args: ExportArgs) -> Result<ExportResult, String> {
     written.push(notes_path.to_string_lossy().to_string());
 
     if let Some(md) = args.cover_letter_md {
-        let fname = format!("{}-{}-cover-letter-luka_claudewitz.md", title, company);
+        let fname = format!("{}-{}-cover-letter-luka_claudewitz-{}.md", title, company, time);
         let path = folder.join(fname);
         fs::write(&path, md).map_err(|e| e.to_string())?;
         written.push(path.to_string_lossy().to_string());
@@ -225,6 +229,16 @@ fn export_session(args: ExportArgs) -> Result<ExportResult, String> {
     if let Some(chat) = args.chat_jsonl {
         let path = folder.join("chat.jsonl");
         fs::write(&path, chat).map_err(|e| e.to_string())?;
+        written.push(path.to_string_lossy().to_string());
+    }
+    if let Some(claims) = args.claims_json {
+        let path = folder.join("claims.json");
+        fs::write(&path, claims).map_err(|e| e.to_string())?;
+        written.push(path.to_string_lossy().to_string());
+    }
+    if let Some(debug) = args.debug_json {
+        let path = folder.join("debug.json");
+        fs::write(&path, debug).map_err(|e| e.to_string())?;
         written.push(path.to_string_lossy().to_string());
     }
 

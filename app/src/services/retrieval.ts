@@ -1,9 +1,10 @@
 import { listFiles, parseYaml } from '@/services/tauri'
 
 export type Evidence = {
-  experience_bullets: { id: string; file: string; text: string }[]
+  experience_bullets: { id: string; file: string; text: string; org?: string; title?: string; period?: { start_year?: number; end_year?: number } }[]
   achievements: { id: string; title: string; text: string }[]
   projects: { id: string; title: string; text: string }[]
+  education_items?: { institution?: string; degree?: string; text: string }[]
 }
 
 function pickKeywords(text: string) {
@@ -20,7 +21,7 @@ function score(text: string, kws: string[]) {
   return s
 }
 
-export async function retrieveEvidence(jd: string, notes?: string, limits?: { bullets?: number; achievements?: number; projects?: number }): Promise<{ evidence: Evidence; log: any[] }> {
+export async function retrieveEvidence(jd: string, notes?: string, limits?: { bullets?: number; achievements?: number; projects?: number }): Promise<{ evidence: Evidence; log: any[]; hasCurrentRole: boolean }> {
   const log: any[] = []
   const kws = Array.from(new Set([ ...pickKeywords(jd), ...pickKeywords(notes || '') ]))
   log.push({ step: 'keywords', count: kws.length, sample: kws.slice(0, 20) })
@@ -28,13 +29,21 @@ export async function retrieveEvidence(jd: string, notes?: string, limits?: { bu
   // Experience bullets
   const expFiles = (await listFiles('experience')).filter(p => p.endsWith('.yaml'))
   const bullets: { id: string; file: string; text: string; _score: number }[] = []
+  let hasCurrentRole = false
   for (const file of expFiles) {
-    const data = await parseYaml(`experience/${file.split('/').pop()}`)
+    const base = `experience/${file.split('/').pop()}`
+    const data = await parseYaml(base)
     const arr = (data?.bullets ?? []) as any[]
+    const org = data?.org as string | undefined
+    const title = data?.title as string | undefined
+    const period = data?.period as any | undefined
+    if (period && (period.end === 'present' || period.end_year === 'present' || period.end_year === undefined)) {
+      hasCurrentRole = true
+    }
     if (Array.isArray(arr)) {
       for (const b of arr) {
         if (b && typeof b.text === 'string' && typeof b.id === 'string') {
-          bullets.push({ id: b.id, file: `experience/${file.split('/').pop()}`, text: b.text, _score: score(b.text, kws) })
+          bullets.push({ id: b.id, file: base, text: b.text, org, title, period, _score: score(b.text, kws) })
         }
       }
     }
@@ -83,6 +92,26 @@ export async function retrieveEvidence(jd: string, notes?: string, limits?: { bu
     achievements: selAchs,
     projects: selProjs,
   }
-  return { evidence, log }
-}
 
+  // Education (training) — treated separately and must be qualified in wording
+  try {
+    const identity = await parseYaml('identity/identity.yaml')
+    const edu = Array.isArray(identity?.education) ? identity.education as any[] : []
+    const eduItems: { institution?: string; degree?: string; text: string; _score: number }[] = []
+    for (const e of edu) {
+      const text = [e?.description_en, e?.description_da].filter(Boolean).join(' ')
+      if (text) {
+        eduItems.push({ institution: e?.institution, degree: e?.degree, text, _score: score(text, kws) })
+      }
+    }
+    eduItems.sort((a,b)=> b._score - a._score)
+    const selEdu = eduItems.slice(0, 2).filter(x => x._score > 0)
+    if (selEdu.length) {
+      evidence.education_items = selEdu.map(({_score, ...rest}) => rest)
+      log.push({ step: 'education', total: eduItems.length, selected: selEdu.map(x=>({institution:x.institution, degree:x.degree, score:x._score})) })
+    }
+  } catch (e) {
+    log.push({ step: 'education', error: String(e) })
+  }
+  return { evidence, log, hasCurrentRole }
+}

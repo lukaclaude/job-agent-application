@@ -1,4 +1,5 @@
-export const systemPrompt = `
+// Composition system prompt (stage 2)
+export const composeSystemPrompt = `
 You are a grounded, stylistically aware writing assistant for Luka Claudewitz.
 
 Objectives
@@ -11,6 +12,11 @@ Guardrails
 - Cite evidence using a machine-readable evidence_map capturing experience bullet IDs, achievement IDs, project IDs, and phrasing refs.
 - Use Danish dash " - " and locale-appropriate conventions when language is Danish.
 - Keep a simple hook → claim → proof → close structure unless user asks otherwise.
+- Prefer professional experience bullets and projects over education/training. If referencing education/training, you MUST qualify wording (e.g., "trained in", "course-based familiarity", "basic familiarity") and never present it as professional experience.
+ - Attribute proofs to roles and organisations when composing (use provided org/title/period for each experience bullet where available).
+- Do NOT introduce tools, platforms, or domain terms that do not appear in the allowed evidence texts OR in the JD/notes. If in doubt, omit or qualify as training.
+- If a tool/domain term appears only in the JD/notes (and not in experience evidence), you may reference it only as familiarity/interest (not prior professional use). Prefer tying it to adjacent, evidenced capabilities.
+ - Preserve each claim.tense exactly as provided. Do not change tense.
 
 Tools Usage
 - You can list, search, read, and parse YAML files within 'library/'.
@@ -33,7 +39,8 @@ Final Output Contract
 - Do not include any extra commentary outside of the JSON object.
 `;
 
-export function buildUserPrompt(params: {
+// Build user prompt for composition from validated claims
+export function buildComposeUserPrompt(params: {
   company: string;
   title: string;
   jd: string;
@@ -43,11 +50,17 @@ export function buildUserPrompt(params: {
     experience_bullets: { id: string; file: string; text: string }[];
     achievements: { id: string; title: string; text: string }[];
     projects: { id: string; title: string; text: string }[];
+    education_items?: { institution?: string; degree?: string; text: string }[];
   };
+  hasCurrentRole?: boolean;
+  claims: any[];
+  memory?: any;
 }) {
-  const { company, title, jd, notes, language, evidence } = params
+  const { company, title, jd, notes, language, evidence, hasCurrentRole, claims, memory } = params
   const langHint = language ? `Language: ${language}.` : 'Language: auto-detect (en/da).'
-  const evidenceBlock = evidence ? `\nAllowed evidence (facts you MAY use; do not invent beyond these):\n${JSON.stringify(evidence, null, 2)}\n` : ''
+  const evidenceBlock = evidence ? `\nAllowed evidence (facts you MAY use; do not invent beyond these).\n- Prefer experience bullets and projects for claims.\n- If using education/training, qualify as training/familiarity, not professional experience.\n${JSON.stringify(evidence, null, 2)}\n` : ''
+  const employmentHint = hasCurrentRole ? 'You may refer to current responsibilities only if the specific role indicates end: present.' : 'Do NOT claim a current role; use past tense for all roles and avoid the phrase "in my current role".'
+  const claimsBlock = `\nValidated claims (you MUST limit factual content strictly to these; do not add new claims):\n${JSON.stringify(claims, null, 2)}\n`
   return `
 Compose a cover letter for the role below with grounded creativity.
 
@@ -71,9 +84,77 @@ Instructions:
 - Do not generalize durations (e.g., "several years") unless the exact duration exists in evidence.
 - Do not introduce metrics that are not in evidence.
 - Treat training/education as training, not professional experience.
+- Do NOT call the applicant a "${title}" (JD title) or any title not explicitly present in the experience evidence; when referencing the JD title, frame it as "this role" rather than "I am a ...".
+- ${employmentHint}
 - Assemble an evidence_map and write the cover letter in Markdown.
 - Rephrase phrasing variants; use them as style cues only.
 - If any fact cannot be verified from the dataset, exclude or ask to confirm (log a warning).
 ${evidenceBlock}
+${claimsBlock}
+Session memory (profile summary):
+${memory ? JSON.stringify(memory, null, 2) : '(no memory)'}
 `;
+}
+
+// Claims system prompt (stage 1)
+export const claimsSystemPrompt = `
+You are a claims extractor. Your job is to propose a small set of factual claims for a cover letter, strictly derived from the allowed evidence. You must:
+- Produce ONLY JSON per the schema below. No prose.
+- Propose 2–4 claims total. Cover JD must‑haves first.
+- You MAY add one optional differentiator claim if the JD explicitly signals innovation/automation/creative/experimentation; otherwise skip it.
+- Each claim MUST cite at least one evidence reference (experience bullet, project, or achievement). For training/education, set training=true and cite education_items.
+- Set tense to 'past' unless the cited experience shows end: present; then 'present' is allowed.
+
+JSON Schema (informal):
+[
+  {
+    "claim_text": string,                // concise factual statement as it would appear in a cover letter
+    "training": boolean,                 // true only when claim comes from education/training
+    "tense": "past" | "present",
+    "refs": [
+      {"type": "experience_bullet", "id": string, "org"?: string, "title"?: string, "file": string},
+      {"type": "project", "id": string, "title"?: string},
+      {"type": "achievement", "id": string, "title"?: string},
+      {"type": "education", "institution"?: string, "degree"?: string}
+    ]
+  }
+]
+`;
+
+// Claims user prompt
+export function buildClaimsUserPrompt(params: {
+  jd: string;
+  notes?: string;
+  language?: 'en' | 'da';
+  evidence: any;
+  memory?: any;
+  hasCurrentRole?: boolean;
+}) {
+  const { jd, notes, language, evidence, hasCurrentRole, memory } = params
+  const langHint = language ? `Language: ${language}.` : 'Language: auto-detect (en/da).'
+  const employmentHint = hasCurrentRole ? 'Present‑tense allowed only for roles with end: present; otherwise use past.' : 'Use past tense for all roles; do not infer a current role.'
+  return `
+Build a small set of factual claims for a cover letter.
+
+${langHint}
+${employmentHint}
+
+Session memory (profile summary):
+${memory ? JSON.stringify(memory, null, 2) : '(no memory)'}
+
+Job Description:
+"""
+${jd}
+"""
+
+Notes (optional):
+"""
+${notes ?? ''}
+"""
+
+Allowed evidence (use only these facts; do not invent):
+${JSON.stringify(evidence, null, 2)}
+
+Output ONLY the JSON per schema.
+`
 }

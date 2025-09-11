@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react'
 import { listFiles, searchLibrary, readFile, parseYaml, exportSession } from '@/services/tauri'
-import { systemPrompt, buildUserPrompt } from '@/lib/prompts'
-import { composeWithChatGPT } from '@/services/llm'
+import { composeSystemPrompt, buildComposeUserPrompt, claimsSystemPrompt, buildClaimsUserPrompt } from '@/lib/prompts'
+import { composeWithChatGPT, buildClaimsWithChatGPT, sanitizeDraftWithChatGPT } from '@/services/llm'
 import { retrieveEvidence } from '@/services/retrieval'
+import { buildProfileMemory } from '@/services/memory'
+import { validateClaims } from '@/services/validate'
 
 type Message = { role: 'user'|'assistant'; content: string }
 
@@ -18,6 +20,9 @@ export default function Compose() {
   const [busy, setBusy] = useState(false)
   const [retrievalLog, setRetrievalLog] = useState<any[]|null>(null)
   const [chatLines, setChatLines] = useState<string[]|null>(null)
+  const [claims, setClaims] = useState<any[]|null>(null)
+  const [memory, setMemory] = useState<any|null>(null)
+  const [debug, setDebug] = useState<any|null>(null)
   const disabled = useMemo(()=>!(company && title && jd), [company,title,jd])
 
   async function quickScan() {
@@ -33,6 +38,19 @@ export default function Compose() {
       .slice(0, 8)
   }
 
+  async function initialize() {
+    setBusy(true)
+    try {
+      const mem = await buildProfileMemory()
+      setMemory(mem)
+      setMessages(m => [...m, { role:'assistant', content: 'Initialized profile memory for this session.' }])
+    } catch (e:any) {
+      setMessages(m => [...m, { role:'assistant', content: `Init failed: ${e.message || e}` }])
+    } finally {
+      setBusy(false)
+    }
+  }
+
   async function draftNow() {
     if (disabled) return
     setBusy(true)
@@ -45,24 +63,40 @@ export default function Compose() {
         return
       }
       // Retrieve evidence first to enforce grounding
-      const { evidence, log } = await retrieveEvidence(jd, notes)
+      const { evidence, log, hasCurrentRole } = await retrieveEvidence(jd, notes)
       setRetrievalLog(log)
       if (evidence.experience_bullets.length === 0 && evidence.achievements.length === 0 && evidence.projects.length === 0) {
         setMessages(m => [...m, { role:'assistant', content: 'No suitable evidence found in your library for this JD. Try adding a few keywords to Notes (e.g., domain, tools, outcomes) and try again.' }])
         setBusy(false)
         return
       }
+      // Stage 1: Build claims
+      if (!memory) {
+        const mem = await buildProfileMemory()
+        setMemory(mem)
+      }
+      const claimsUser = buildClaimsUserPrompt({ jd, notes, language: undefined, evidence, memory: memory || undefined, hasCurrentRole })
+      const claimsOut = await buildClaimsWithChatGPT({ apiKey: settings.apiKey, systemPrompt: claimsSystemPrompt, userPrompt: claimsUser, model: settings.model || 'gpt-5' })
+      const { validated, violations, perClaimDebug } = validateClaims(claimsOut.claims, evidence, hasCurrentRole)
+      setClaims(validated)
+      if (violations.length > 0) {
+        console.warn('Claim violations', violations)
+      }
+      if (validated.length === 0) {
+        setMessages(m => [...m, { role:'assistant', content: 'Could not build any validated claims from your evidence for this JD. Try adjusting Notes or choose a different angle.' }])
+        setBusy(false)
+        return
+      }
 
-      const user = buildUserPrompt({ company, title, jd, notes, evidence })
+      // Stage 2: Compose strictly from validated claims
+      const composeUser = buildComposeUserPrompt({ company, title, jd, notes, evidence, hasCurrentRole, claims: validated, memory: memory || undefined })
       const out = await composeWithChatGPT({
         apiKey: settings.apiKey,
-        systemPrompt,
-        userPrompt: user,
+        systemPrompt: composeSystemPrompt,
+        userPrompt: composeUser,
         strictMode: !!settings.strictMode,
-        onToolCall: (entry) => {
-          // You could surface tool activity in UI later
-          console.debug('tool', entry)
-        }
+        model: settings.model || 'gpt-5',
+        onToolCall: (entry) => { console.debug('tool', entry) }
       })
       // Validate evidence_map not empty
       const result = out.result
@@ -78,7 +112,9 @@ export default function Compose() {
       setDraft(result.cover_letter_md)
       setEvidenceMap(result.evidence_map)
       setRetrievalLog([...(log||[]), ...(out.retrievalLog||[])])
-      setChatLines(out.chat.map(m => JSON.stringify(m)))
+      const chatDump = out.chat.map(m => JSON.stringify(m))
+      setChatLines(chatDump)
+      setDebug({ memory: memory || null, rawClaims: claimsOut.claims, validatedClaims: validated, violations, perClaimDebug })
       setMessages(m => [...m, { role:'assistant', content: 'Draft generated. Review on the right and export when ready.' }])
     } catch (e: any) {
       setMessages(m => [...m, { role:'assistant', content: `Error: ${e.message || e}` }])
@@ -89,8 +125,23 @@ export default function Compose() {
 
   async function exportAll() {
     if (disabled) return
-    const res = await exportSession({ title, company, jd, notes, coverLetterMd: draft, evidenceMap: evidenceMap ?? undefined, retrievalLog: retrievalLog ?? undefined, chatLines: chatLines ?? undefined })
+    const res = await exportSession({ title, company, jd, notes, coverLetterMd: draft, evidenceMap: evidenceMap ?? undefined, retrievalLog: retrievalLog ?? undefined, chatLines: chatLines ?? undefined, claims: claims ?? undefined, debug: debug ?? undefined })
     setMessages(m => [...m, { role:'assistant', content: `Exported to ${res.folder}` }])
+  }
+
+  async function sanitizeNow() {
+    if (!draft || !claims) return
+    setBusy(true)
+    try {
+      const settings = JSON.parse(localStorage.getItem('settings') || '{}')
+      const rewritten = await sanitizeDraftWithChatGPT({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', draft, claims })
+      setDraft(rewritten)
+      setMessages(m => [...m, { role:'assistant', content: 'Sanitized draft applied.' }])
+    } catch (e:any) {
+      setMessages(m => [...m, { role:'assistant', content: `Sanitize failed: ${e.message || e}` }])
+    } finally {
+      setBusy(false)
+    }
   }
 
   async function exportInputs() {
@@ -123,10 +174,12 @@ export default function Compose() {
           <textarea value={notes} onChange={e=>setNotes(e.target.value)} placeholder="Key points you want included" />
         </div>
         <div className="toolbar">
+          <button onClick={initialize} disabled={busy}>Initialize</button>
           <button onClick={quickScan} disabled={disabled || busy}>Quick Scan</button>
           <button onClick={draftNow} disabled={disabled || busy}>{busy ? 'Generating…' : 'Generate Draft'}</button>
           <button onClick={exportInputs} disabled={disabled || busy}>Export Inputs</button>
           <button onClick={exportAll} disabled={disabled || !draft || busy}>Export Draft</button>
+          <button onClick={sanitizeNow} disabled={!draft || !claims || busy}>Sanitize Draft</button>
         </div>
 
         <div className="chat">
@@ -143,6 +196,10 @@ export default function Compose() {
             <pre style={{whiteSpace:'pre-wrap'}}>{draft}</pre>
             <h4>Evidence Map</h4>
             <pre style={{whiteSpace:'pre-wrap'}}>{JSON.stringify(evidenceMap, null, 2)}</pre>
+            <h4>Validated Claims</h4>
+            <pre style={{whiteSpace:'pre-wrap'}}>{JSON.stringify(claims, null, 2)}</pre>
+            <h4>Debug</h4>
+            <pre style={{whiteSpace:'pre-wrap'}}>{JSON.stringify(debug, null, 2)}</pre>
           </>
         )}
         <h3 style={{marginTop:24}}>Evidence (quick scan)</h3>
