@@ -76,7 +76,7 @@ export async function buildClaimsWithChatGPT(params: {
   systemPrompt: string
   userPrompt: string
   model?: string
-}): Promise<{ claims: any[]; chat: ChatMessage[] }> {
+}): Promise<{ claims: any[]; chat: ChatMessage[]; modelUsed: string }> {
   const { apiKey, systemPrompt, userPrompt } = params
   let model = params.model || 'gpt-5'
   const headers = {
@@ -135,7 +135,7 @@ export async function buildClaimsWithChatGPT(params: {
       throw new Error('Claims JSON invalid: failed to parse extracted JSON')
     }
   }
-  return { claims: parsed, chat: messages.concat([{ role: 'assistant', content }]) }
+  return { claims: parsed, chat: messages.concat([{ role: 'assistant', content }]), modelUsed: model }
 }
 
 export async function composeWithChatGPT(params: {
@@ -145,7 +145,7 @@ export async function composeWithChatGPT(params: {
   strictMode: boolean
   model?: string
   onToolCall?: (entry: { name: string; args: any }) => void
-}): Promise<{ result: ComposeResult; chat: ChatMessage[]; retrievalLog: any[] }> {
+}): Promise<{ result: ComposeResult; chat: ChatMessage[]; retrievalLog: any[]; modelUsed: string }> {
   const { apiKey, systemPrompt, userPrompt, strictMode, onToolCall } = params
   let model = params.model || 'gpt-5'
   const tools: ToolDef[] = [
@@ -296,7 +296,7 @@ export async function composeWithChatGPT(params: {
         }
       }
       msgs.push(out)
-      return { result: parsed, chat: msgs, retrievalLog }
+      return { result: parsed, chat: msgs, retrievalLog, modelUsed: model }
     }
     // If no content and no tools, try another round
     msgs.push(out)

@@ -102,6 +102,7 @@ You are a claims extractor. Your job is to propose a small set of factual claims
 - Produce ONLY JSON per the schema below. No prose.
 - Propose 2–4 claims total. Cover JD must‑haves first.
 - You MAY add one optional differentiator claim if the JD explicitly signals innovation/automation/creative/experimentation; otherwise skip it.
+- Include at least one claim citing an experience_bullet when any experience bullets are available; if none are available, a project claim is acceptable.
 - Each claim MUST cite at least one evidence reference (experience bullet, project, or achievement). For training/education, set training=true and cite education_items.
 - Set tense to 'past' unless the cited experience shows end: present; then 'present' is allowed.
 
@@ -133,11 +134,13 @@ export function buildClaimsUserPrompt(params: {
   const { jd, notes, language, evidence, hasCurrentRole, memory } = params
   const langHint = language ? `Language: ${language}.` : 'Language: auto-detect (en/da).'
   const employmentHint = hasCurrentRole ? 'Present‑tense allowed only for roles with end: present; otherwise use past.' : 'Use past tense for all roles; do not infer a current role.'
+  const workAvailability = Array.isArray(evidence?.experience_bullets) && evidence.experience_bullets.length > 0
   return `
 Build a small set of factual claims for a cover letter.
 
 ${langHint}
 ${employmentHint}
+${workAvailability ? 'At least one claim must cite an experience_bullet from the evidence.' : 'No experience bullets available; a project claim is acceptable.'}
 
 Session memory (profile summary):
 ${memory ? JSON.stringify(memory, null, 2) : '(no memory)'}

@@ -23,6 +23,8 @@ export default function Compose() {
   const [claims, setClaims] = useState<any[]|null>(null)
   const [memory, setMemory] = useState<any|null>(null)
   const [debug, setDebug] = useState<any|null>(null)
+  const [claimsModel, setClaimsModel] = useState<string|undefined>(undefined)
+  const [composeModel, setComposeModel] = useState<string|undefined>(undefined)
   const disabled = useMemo(()=>!(company && title && jd), [company,title,jd])
 
   async function quickScan() {
@@ -79,6 +81,7 @@ export default function Compose() {
       const claimsOut = await buildClaimsWithChatGPT({ apiKey: settings.apiKey, systemPrompt: claimsSystemPrompt, userPrompt: claimsUser, model: settings.model || 'gpt-5' })
       const { validated, violations, perClaimDebug } = validateClaims(claimsOut.claims, evidence, hasCurrentRole)
       setClaims(validated)
+      setClaimsModel(claimsOut.modelUsed)
       if (violations.length > 0) {
         console.warn('Claim violations', violations)
       }
@@ -98,6 +101,7 @@ export default function Compose() {
         model: settings.model || 'gpt-5',
         onToolCall: (entry) => { console.debug('tool', entry) }
       })
+      setComposeModel(out.modelUsed)
       // Validate evidence_map not empty
       const result = out.result
       if (!result.evidence_map || (
@@ -114,7 +118,7 @@ export default function Compose() {
       setRetrievalLog([...(log||[]), ...(out.retrievalLog||[])])
       const chatDump = out.chat.map(m => JSON.stringify(m))
       setChatLines(chatDump)
-      setDebug({ memory: memory || null, rawClaims: claimsOut.claims, validatedClaims: validated, violations, perClaimDebug })
+      setDebug({ memory: memory || null, rawClaims: claimsOut.claims, validatedClaims: validated, violations, perClaimDebug, model: { claims: claimsOut.modelUsed, compose: out.modelUsed } })
       setMessages(m => [...m, { role:'assistant', content: 'Draft generated. Review on the right and export when ready.' }])
     } catch (e: any) {
       setMessages(m => [...m, { role:'assistant', content: `Error: ${e.message || e}` }])
@@ -125,7 +129,7 @@ export default function Compose() {
 
   async function exportAll() {
     if (disabled) return
-    const res = await exportSession({ title, company, jd, notes, coverLetterMd: draft, evidenceMap: evidenceMap ?? undefined, retrievalLog: retrievalLog ?? undefined, chatLines: chatLines ?? undefined, claims: claims ?? undefined, debug: debug ?? undefined })
+    const res = await exportSession({ title, company, jd, notes, coverLetterMd: draft, evidenceMap: evidenceMap ?? undefined, retrievalLog: retrievalLog ?? undefined, chatLines: chatLines ?? undefined, claims: claims ?? undefined, debug: debug ?? undefined, model: { claims: claimsModel, compose: composeModel } })
     setMessages(m => [...m, { role:'assistant', content: `Exported to ${res.folder}` }])
   }
 
@@ -155,6 +159,7 @@ export default function Compose() {
       <div className="left">
         <h2>Compose Cover Letter</h2>
         <div style={{marginBottom:8,fontSize:12,opacity:.8}}>Grounded mode: Facts‑only. The draft will only use evidence retrieved from your library.</div>
+        <div style={{marginBottom:8,fontSize:12,opacity:.8}}>Model: {composeModel || claimsModel || '—'} {composeModel && composeModel !== (JSON.parse(localStorage.getItem('settings')||'{}').model||'gpt-5') ? '(fallback active)' : ''}</div>
         <div className="row">
           <div className="field" style={{flex:1}}>
             <label>Company</label>
