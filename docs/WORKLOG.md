@@ -14,3 +14,9 @@ Legend: [ ] pending, [~] in progress, [x] done
 - [ ] Export artifacts with correct naming
 - [ ] Review UX and error handling; polish
   - Fix build: add Tauri build script to resolve OUT_DIR (done)
+  - Add Initialize (session memory) and per‑claim tense/tool validation (done)
+  - Add Sanitize Draft button (manual post‑pass) (done)
+  - Add model selector (default gpt‑5) with fallback to gpt‑4o and logging (done)
+  - Robust JSON parsing for claims/compose (handles code fences) (done)
+  - Agency weighting for copywriter JDs and require at least one agency proof when available (done)
+  - Portfolio linking policy implemented in composer (done)

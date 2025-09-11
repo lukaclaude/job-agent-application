@@ -37,3 +37,22 @@ Decisions (keep updated)
 - Status: Decided
 - Add features as new tabs/views (e.g., Resume, HTML Export) sharing retrieval/composer services.
 
+010 — Two‑Stage Composition + Validator
+- Status: Decided
+- Claims JSON → per‑claim validation (tense, tool provenance) → compose strictly from validated claims. Present tense only if referenced role is current. Training must be phrased as training/familiarity.
+
+011 — Initialize (Session Memory)
+- Status: Decided
+- One‑click priming builds roles timeline (with is_current), allowed work tool terms, skills snapshot, and style prefs; reused across claims/compose.
+
+012 — Model Selection + Logging
+- Status: Decided
+- Default `gpt-5` with automatic fallback to `gpt-4o`. UI shows actual model; `debug.json` records `{claims, compose}` models used.
+
+013 — Copywriter Bias
+- Status: Decided
+- When JD signals copy/brand/story/campaign/tone‑of‑voice/creative, prefer at least one agency creative proof (Nord DDB, Pong) and boost creative portfolio projects.
+
+014 — Portfolio Links
+- Status: Decided
+- If a project claim has `portfolio_link`, include a concise parenthetical link on first mention; otherwise, optionally add a single "Selected work: <portfolio_site>" at the end for creative/technical roles.

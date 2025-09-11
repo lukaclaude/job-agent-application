@@ -18,6 +18,7 @@ Files
     }
 - `retrieval_log.json`: Queries run, files read, ranking scores, and decisions.
 - `chat.jsonl`: Transcript of the conversation (JSON Lines) for replay.
+- `debug.json`: Session memory, raw/validated claims, violations, per-claim tense flags, and `{ model: { claims, compose } }` showing actual models used.
 
 Naming Rules
 - Cover letter: `title-company-cover-letter-luka_claudewitz.md`
@@ -27,4 +28,3 @@ Naming Rules
 Privacy Notes
 - Avoid committing sensitive `applications/` entries unless intended; consider a separate private branch or redaction.
 - Logs are for transparency; redact PII in a future toggle if required.
-

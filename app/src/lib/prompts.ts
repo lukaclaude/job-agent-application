@@ -16,7 +16,8 @@ Guardrails
  - Attribute proofs to roles and organisations when composing (use provided org/title/period for each experience bullet where available).
 - Do NOT introduce tools, platforms, or domain terms that do not appear in the allowed evidence texts OR in the JD/notes. If in doubt, omit or qualify as training.
 - If a tool/domain term appears only in the JD/notes (and not in experience evidence), you may reference it only as familiarity/interest (not prior professional use). Prefer tying it to adjacent, evidenced capabilities.
- - Preserve each claim.tense exactly as provided. Do not change tense.
+- Preserve each claim.tense exactly as provided. Do not change tense.
+ - Portfolio linking policy: If any claim references a project with a portfolio_link, when you mention that project include a concise parenthetical e.g., (see: https://lukalike.com/<slug>.html). If no project link is present but the session memory includes a portfolio_site and the role is creative/technical, you may add a single line at the end: "Selected work: <portfolio_site>". Avoid multiple links.
 
 Tools Usage
 - You can list, search, read, and parse YAML files within 'library/'.

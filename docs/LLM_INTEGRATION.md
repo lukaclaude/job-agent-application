@@ -3,6 +3,7 @@ caLLM Integration (ChatGPT default)
 Goals
 - Allow the model to dynamically explore the `library/` folder (list/search/read/parse) and think with the full dataset when composing.
 - Enforce evidence‑gated facts and novelty/style guardrails.
+- Prefer the most relevant, role‑aligned evidence via light heuristics (e.g., agency creative for copywriting).
 
 Tooling (exposed to the model)
 - `listFiles(dir: string)` → returns file paths under `library/` (scoped).
@@ -21,11 +22,13 @@ Retrieval Strategy (hybrid)
 - Extract umbrellas/facets and aliases from JD using `taxonomy/tags.yaml` and `skills/skills.yaml`.
 - Match JD keywords to role bullets, achievements, and projects; include phrasing cues (claims/proofs) for style guidance only.
 - Rank evidence by JD relevance + recency + explicit matches; deduplicate overlapping proof.
+- Copywriter bias: when JD signals copy/brand/story/campaign/tone-of-voice/creative, boost bullets from agency/creative roles (Nord DDB, Pong; or roles with `functions: [creative]`) and prefer at least one agency experience claim when available. For projects, boost creative portfolio items (e.g., `chili-med-ild`, `karen-volf`, `smag`, `damn-good-coffee`).
 
 Outputs
 - `cover_letter.md` (draft)
 - `evidence_map.json` (machine‑readable citations)
 - Warnings for unsupported claims with suggestions to remove or confirm.
+- `debug.json` (session memory, raw/validated claims, violations, per-claim tense allowance, model used)
 
 Logging
 - Every tool call recorded to `retrieval_log.json` with timestamp, args, and brief reason.
@@ -33,4 +36,8 @@ Logging
 Provider
 - ChatGPT (OpenAI) with function/tool calling.
 - Gemini plug‑in point mirrors the same tool signature; switchable in settings.
+- Model selection: default `gpt-5` with automatic fallback to `gpt-4o` if unavailable; actual model used is shown in UI and recorded in `debug.json`.
 
+Portfolio Linking
+- If a selected project contains `portfolio_link`, the composer appends a concise parenthetical (see: <link>) on first mention.
+- If no project link is present but the session memory includes `portfolio_site` and the JD is creative/technical, the composer may add a single "Selected work: <site>" line at the end (never multiple links).

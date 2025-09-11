@@ -5,6 +5,7 @@ export type ProfileMemory = {
   skills?: { id: string; name?: string; provenance: 'work'|'training'|'mixed' }[]
   allowed_tool_terms?: string[]
   style?: { danish_dash?: string }
+  portfolio_site?: string
 }
 
 const TOOL_TERMS = ['seo','adwords','google ads','google analytics','analytics','linkbuilding','leadgenerering','facebook','instagram','youtube','tracking','tagging']
@@ -50,6 +51,12 @@ export async function buildProfileMemory(): Promise<ProfileMemory> {
     danish_dash = style?.typography_preferences?.danish_dash
   } catch {}
 
-  return { roles, skills, allowed_tool_terms, style: { danish_dash } }
-}
+  // Portfolio site from identity
+  let portfolio_site: string | undefined
+  try {
+    const idy = await parseYaml('identity/identity.yaml')
+    portfolio_site = idy?.portfolio?.website
+  } catch {}
 
+  return { roles, skills, allowed_tool_terms, style: { danish_dash }, portfolio_site }
+}
