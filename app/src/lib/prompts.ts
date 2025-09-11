@@ -39,9 +39,15 @@ export function buildUserPrompt(params: {
   jd: string;
   notes?: string;
   language?: 'en' | 'da';
+  evidence?: {
+    experience_bullets: { id: string; file: string; text: string }[];
+    achievements: { id: string; title: string; text: string }[];
+    projects: { id: string; title: string; text: string }[];
+  };
 }) {
-  const { company, title, jd, notes, language } = params
+  const { company, title, jd, notes, language, evidence } = params
   const langHint = language ? `Language: ${language}.` : 'Language: auto-detect (en/da).'
+  const evidenceBlock = evidence ? `\nAllowed evidence (facts you MAY use; do not invent beyond these):\n${JSON.stringify(evidence, null, 2)}\n` : ''
   return `
 Compose a cover letter for the role below with grounded creativity.
 
@@ -61,9 +67,13 @@ ${notes ?? ''}
 
 Instructions:
 - Read writing/style.yaml and apply tone/novelty.
-- Search and read only the needed files in 'library/'.
+- You may ONLY claim facts explicitly present in the allowed evidence below. If a fact is not present, omit it.
+- Do not generalize durations (e.g., "several years") unless the exact duration exists in evidence.
+- Do not introduce metrics that are not in evidence.
+- Treat training/education as training, not professional experience.
 - Assemble an evidence_map and write the cover letter in Markdown.
 - Rephrase phrasing variants; use them as style cues only.
 - If any fact cannot be verified from the dataset, exclude or ask to confirm (log a warning).
+${evidenceBlock}
 `;
 }

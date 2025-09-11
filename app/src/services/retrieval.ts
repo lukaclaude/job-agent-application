@@ -1,0 +1,88 @@
+import { listFiles, parseYaml } from '@/services/tauri'
+
+export type Evidence = {
+  experience_bullets: { id: string; file: string; text: string }[]
+  achievements: { id: string; title: string; text: string }[]
+  projects: { id: string; title: string; text: string }[]
+}
+
+function pickKeywords(text: string) {
+  return Array.from(new Set((text || '').toLowerCase().match(/[a-zæøå0-9A-ZÆØÅ]{3,}/g) ?? []))
+    .filter(w => w.length > 3)
+}
+
+function score(text: string, kws: string[]) {
+  const t = (text || '').toLowerCase()
+  let s = 0
+  for (const k of kws) {
+    if (t.includes(k)) s += 1
+  }
+  return s
+}
+
+export async function retrieveEvidence(jd: string, notes?: string, limits?: { bullets?: number; achievements?: number; projects?: number }): Promise<{ evidence: Evidence; log: any[] }> {
+  const log: any[] = []
+  const kws = Array.from(new Set([ ...pickKeywords(jd), ...pickKeywords(notes || '') ]))
+  log.push({ step: 'keywords', count: kws.length, sample: kws.slice(0, 20) })
+
+  // Experience bullets
+  const expFiles = (await listFiles('experience')).filter(p => p.endsWith('.yaml'))
+  const bullets: { id: string; file: string; text: string; _score: number }[] = []
+  for (const file of expFiles) {
+    const data = await parseYaml(`experience/${file.split('/').pop()}`)
+    const arr = (data?.bullets ?? []) as any[]
+    if (Array.isArray(arr)) {
+      for (const b of arr) {
+        if (b && typeof b.text === 'string' && typeof b.id === 'string') {
+          bullets.push({ id: b.id, file: `experience/${file.split('/').pop()}`, text: b.text, _score: score(b.text, kws) })
+        }
+      }
+    }
+  }
+  bullets.sort((a,b)=> b._score - a._score)
+  const maxBullets = limits?.bullets ?? 3
+  const selBullets = bullets.slice(0, maxBullets).filter(b => b._score > 0)
+  log.push({ step: 'experience_bullets', scanned: expFiles.length, selected: selBullets.map(b=>({id:b.id, file:b.file, score:b._score})) })
+
+  // Achievements
+  const achFiles = (await listFiles('achievements')).filter(p => p.endsWith('.yaml'))
+  const achs: { id: string; title: string; text: string; _score: number }[] = []
+  for (const file of achFiles) {
+    const data = await parseYaml(`achievements/${file.split('/').pop()}`)
+    const id = data?.id as string
+    const title = data?.title as string
+    const text = [data?.impact, data?.context].filter(Boolean).join(' — ')
+    if (id && (title || text)) {
+      achs.push({ id, title, text, _score: score(`${title} ${text}`, kws) })
+    }
+  }
+  achs.sort((a,b)=> b._score - a._score)
+  const maxAchs = limits?.achievements ?? 1
+  const selAchs = achs.slice(0, maxAchs).filter(a => a._score > 0)
+  log.push({ step: 'achievements', scanned: achFiles.length, selected: selAchs.map(a=>({id:a.id, score:a._score})) })
+
+  // Projects
+  const projFiles = (await listFiles('projects')).filter(p => p.endsWith('.yaml'))
+  const projs: { id: string; title: string; text: string; _score: number }[] = []
+  for (const file of projFiles) {
+    const data = await parseYaml(`projects/${file.split('/').pop()}`)
+    const id = data?.id as string
+    const title = data?.title as string
+    const text = [data?.description, data?.insight, data?.solution].filter(Boolean).join(' — ')
+    if (id && (title || text)) {
+      projs.push({ id, title, text, _score: score(`${title} ${text}`, kws) })
+    }
+  }
+  projs.sort((a,b)=> b._score - a._score)
+  const maxProjs = limits?.projects ?? 1
+  const selProjs = projs.slice(0, maxProjs).filter(p => p._score > 0)
+  log.push({ step: 'projects', scanned: projFiles.length, selected: selProjs.map(p=>({id:p.id, score:p._score})) })
+
+  const evidence: Evidence = {
+    experience_bullets: selBullets.map(({_score, ...rest}) => rest),
+    achievements: selAchs,
+    projects: selProjs,
+  }
+  return { evidence, log }
+}
+

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { listFiles, searchLibrary, readFile, parseYaml, exportSession } from '@/services/tauri'
 import { systemPrompt, buildUserPrompt } from '@/lib/prompts'
 import { composeWithChatGPT } from '@/services/llm'
+import { retrieveEvidence } from '@/services/retrieval'
 
 type Message = { role: 'user'|'assistant'; content: string }
 
@@ -43,7 +44,16 @@ export default function Compose() {
         setBusy(false)
         return
       }
-      const user = buildUserPrompt({ company, title, jd, notes })
+      // Retrieve evidence first to enforce grounding
+      const { evidence, log } = await retrieveEvidence(jd, notes)
+      setRetrievalLog(log)
+      if (evidence.experience_bullets.length === 0 && evidence.achievements.length === 0 && evidence.projects.length === 0) {
+        setMessages(m => [...m, { role:'assistant', content: 'No suitable evidence found in your library for this JD. Try adding a few keywords to Notes (e.g., domain, tools, outcomes) and try again.' }])
+        setBusy(false)
+        return
+      }
+
+      const user = buildUserPrompt({ company, title, jd, notes, evidence })
       const out = await composeWithChatGPT({
         apiKey: settings.apiKey,
         systemPrompt,
@@ -54,9 +64,20 @@ export default function Compose() {
           console.debug('tool', entry)
         }
       })
-      setDraft(out.result.cover_letter_md)
-      setEvidenceMap(out.result.evidence_map)
-      setRetrievalLog(out.retrievalLog)
+      // Validate evidence_map not empty
+      const result = out.result
+      if (!result.evidence_map || (
+        (result.evidence_map.experience_bullets?.length ?? 0) === 0 &&
+        (result.evidence_map.achievements?.length ?? 0) === 0 &&
+        (result.evidence_map.projects?.length ?? 0) === 0
+      )) {
+        setMessages(m => [...m, { role:'assistant', content: 'Draft rejected: no citations were returned. Please try again or tweak Notes.' }])
+        setBusy(false)
+        return
+      }
+      setDraft(result.cover_letter_md)
+      setEvidenceMap(result.evidence_map)
+      setRetrievalLog([...(log||[]), ...(out.retrievalLog||[])])
       setChatLines(out.chat.map(m => JSON.stringify(m)))
       setMessages(m => [...m, { role:'assistant', content: 'Draft generated. Review on the right and export when ready.' }])
     } catch (e: any) {
@@ -82,6 +103,7 @@ export default function Compose() {
     <>
       <div className="left">
         <h2>Compose Cover Letter</h2>
+        <div style={{marginBottom:8,fontSize:12,opacity:.8}}>Grounded mode: Facts‑only. The draft will only use evidence retrieved from your library.</div>
         <div className="row">
           <div className="field" style={{flex:1}}>
             <label>Company</label>

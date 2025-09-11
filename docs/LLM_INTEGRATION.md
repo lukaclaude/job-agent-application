@@ -1,4 +1,4 @@
-LLM Integration (ChatGPT default)
+caLLM Integration (ChatGPT default)
 
 Goals
 - Allow the model to dynamically explore the `library/` folder (list/search/read/parse) and think with the full dataset when composing.
