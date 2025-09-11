@@ -72,4 +72,5 @@ node_modules/
 .DS_Store
 
 # Rust/Tauri build artifacts
-/target/
+app/src-tauri/target/
+app/dist/
