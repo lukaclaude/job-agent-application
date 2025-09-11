@@ -27,6 +27,17 @@ function detectCopyIntent(jd: string, notes?: string) {
   return hints.some(h => txt.includes(h))
 }
 
+function copySignalScore(text: string) {
+  const t = (text || '').toLowerCase()
+  let s = 0
+  if (t.includes('tagline')) s += 2
+  if (t.includes('campaign')) s += 1
+  if (t.includes('brand')) s += 1
+  if (t.includes('story') || t.includes('narrative')) s += 1
+  if (t.includes('tone of voice')) s += 1
+  return s
+}
+
 export async function retrieveEvidence(jd: string, notes?: string, limits?: { bullets?: number; achievements?: number; projects?: number }): Promise<{ evidence: Evidence; log: any[]; hasCurrentRole: boolean }> {
   const log: any[] = []
   const kws = Array.from(new Set([ ...pickKeywords(jd), ...pickKeywords(notes || '') ]))
@@ -57,6 +68,7 @@ export async function retrieveEvidence(jd: string, notes?: string, limits?: { bu
             const fns = Array.isArray(data?.functions) ? (data.functions as string[]) : []
             const creativeFlag = creativeFiles.has(fname) || fns.includes('creative') || (org||'').toLowerCase().includes('ddb') || (org||'').toLowerCase().includes('pong')
             if (creativeFlag) sc += 3
+            sc += copySignalScore(b.text)
           }
           bullets.push({ id: b.id, file: base, text: b.text, org, title, period, _score: sc })
         }
@@ -113,6 +125,7 @@ export async function retrieveEvidence(jd: string, notes?: string, limits?: { bu
     if (id && (title || text)) {
       let sc = score(`${title} ${text}`, kws)
       if (isCopy && copyPrefer.has(id)) sc += 3
+      if (isCopy) sc += copySignalScore(text)
       projs.push({ id, title, text, portfolio_link, _score: sc })
     }
   }
