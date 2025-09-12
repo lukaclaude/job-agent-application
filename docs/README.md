@@ -9,7 +9,7 @@ Core Decisions (summary)
 - Default LLM: ChatGPT (tool‑calling; Gemini pluggable later).
 - Shell: Tauri (lean, secure, native WebView) with React for UI.
 - Strict‑but‑creative: evidence‑gated facts; creative framing and tone.
-- Exports: per‑application session folder in `applications/` with Markdown draft, evidence map, retrieval log, and chat transcript.
+- Exports: per‑application session folder in `applications/` with Markdown draft, evidence map, retrieval log, chat transcript, and debug info.
 
 High‑Level Architecture
 - UI (Tauri + React):
@@ -18,16 +18,19 @@ High‑Level Architecture
   - Export button with consistent naming.
 - Services:
   - Data Access: list/search/read/parse within `library/`.
-  - Retrieval: analyze JD → map to umbrellas/facets/aliases → rank evidence.
-  - Composer: prompt the LLM with tools + writing/style + novelty rules → draft + `evidence_map`.
+  - Retrieval: analyze JD → map to umbrellas/facets/aliases → category weighting (Admin/CS, PM, Copy, UX, Strategy) → rank evidence with boosts (e.g., NNIT for Admin/CS/PM; agency creative for Copy) and project gating.
+  - Composer: two‑stage flow (claims JSON → per‑claim validation → compose) with style/novelty rules → draft + `evidence_map`.
+  - Angle engine: one‑sentence differentiator derived from validated AI/prototyping claims; context‑aware; evidence‑only.
+  - Suggestion engine: optional one‑sentence tactic (surprising but practical), only when additive and supported by claims; intensity configurable.
   - Export/History: create session folder; write artifacts; maintain logs.
 - Config: `.env` for `OPENAI_API_KEY`; provider switchable later.
 
 Flow (Minimal Steps)
 1) Input company, title, JD, and optional rough notes.
-2) Generate first draft (auto‑retrieval + composition) with citations.
-3) Iterate via chat (shorter/warmer/formal, EN/DA, swap/lock evidence).
-4) Export: Markdown + logs (and later HTML on approval).
+2) Initialize (optional): build session memory (roles timeline, allowed tool terms, portfolio site, style pointers).
+3) Generate first draft (auto‑retrieval + composition) with citations, angle (if eligible), and suggestion (optional, if additive).
+4) Iterate via chat (shorter/warmer/formal, EN/DA, swap/lock evidence).
+5) Export: Markdown + logs + debug.json (and later HTML on approval).
 
 Grounding & Guardrails
 - Evidence‑gated claims: model must cite bullet/achievement IDs and sources.
@@ -38,10 +41,11 @@ Grounding & Guardrails
 Outputs & Naming
 - Session folder: `applications/<title>-<company>-<YYYY-MM-DD>/`
   - `jd.txt`, `notes.md`
-  - `title-company-cover-letter-luka_claudewitz.md`
+  - `title-company-cover-letter-luka_claudewitz-<HHMM>.md`
   - `evidence_map.json`
   - `retrieval_log.json`
   - `chat.jsonl`
+  - `debug.json`
 
 Extensibility
 - Tabs/Views: add Resume and HTML Export tabs without changing core services.
@@ -60,4 +64,3 @@ See also
 - `docs/LLM_INTEGRATION.md` — tools, prompts, and guardrails.
 - `docs/WORKLOG.md` — progress tracker.
 - `docs/CHANGELOG.md` — app‑level change history.
-

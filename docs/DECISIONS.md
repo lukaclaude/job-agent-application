@@ -55,7 +55,7 @@ Decisions (keep updated)
 
 014 — Portfolio Links
 - Status: Decided
-- If a project claim has `portfolio_link`, include a concise parenthetical link on first mention; otherwise, optionally add a single "Selected work: <portfolio_site>" at the end for creative/technical roles.
+- No in‑paragraph URLs. Add a single site line under the signature if a portfolio site is present (e.g., www.lukalike.com). If the JD explicitly requests a portfolio/work samples/showreel, include a brief in‑body textual mention (no URL) and still add the site under the signature.
 
 015 — Angle + Suggestion
 - Status: Decided

@@ -7,7 +7,7 @@ Session Folder
 Files
 - `jd.txt`: Raw job description provided.
 - `notes.md`: Your rough draft / thoughts included as input.
-- `title-company-cover-letter-luka_claudewitz.md`: Final Markdown draft for the cover letter.
+- `title-company-cover-letter-luka_claudewitz-<HHMM>.md`: Final Markdown draft for the cover letter (time‑suffixed to avoid overwrites).
 - `evidence_map.json`: Structured citation of all evidence used.
   - Example shape:
     {
@@ -18,10 +18,10 @@ Files
     }
 - `retrieval_log.json`: Queries run, files read, ranking scores, and decisions.
 - `chat.jsonl`: Transcript of the conversation (JSON Lines) for replay.
-- `debug.json`: Session memory, raw/validated claims, violations, per-claim tense flags, and `{ model: { claims, compose } }` showing actual models used.
+- `debug.json`: Session memory, raw/validated claims, violations, per-claim tense flags, `angleBridge`, `suggestionLine`, and `{ model: { claims, compose } }` showing actual models used.
 
 Naming Rules
-- Cover letter: `title-company-cover-letter-luka_claudewitz.md`
+- Cover letter: `title-company-cover-letter-luka_claudewitz-<HHMM>.md`
 - Future resume: `title-company-resume-luka_claudewitz.md`
 - Characters: lowercase where possible; spaces replaced with `-`; strip unsafe filesystem chars.
 

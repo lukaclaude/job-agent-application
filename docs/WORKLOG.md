@@ -20,3 +20,12 @@ Legend: [ ] pending, [~] in progress, [x] done
   - Robust JSON parsing for claims/compose (handles code fences) (done)
   - Agency weighting for copywriter JDs and require at least one agency proof when available (done)
   - Portfolio linking policy implemented in composer (done)
+
+2025-09-12
+- [x] Add audio_editing_production skill (training/familiarity) under skills
+- [x] Retrieval category weighting (Admin/CS, PM, Copy, UX, Strategy)
+- [x] Admin/CS: NNIT/ADmire boosts; creative/tech projects gated unless JD invites innovation
+- [x] PM: NNIT boost; stakeholder/delivery small boost
+- [x] Suggestion engine with tactic library; intensity setting (Off/Subtle/Auto/Bold)
+- [x] Portfolio policy: no in‑paragraph URLs; add site under signature; in‑body mention only if JD requests portfolio
+- [x] Docs updated (README, LLM_INTEGRATION, DECISIONS, EXPORTS, RUNNING)

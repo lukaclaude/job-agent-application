@@ -28,20 +28,27 @@ Prerequisites (macOS)
 
 4) Configure settings
 - In the app: Settings → paste your OpenAI API key → Save
-- Keep "Grounded mode" on initially; leave language on auto‑detect
+- Model: gpt‑5 (default). If unavailable, the app auto‑falls back to gpt‑4o (shown in the header and debug.json)
+- Suggestion intensity: Subtle (default). Set Off to disable the one‑line tactic.
+- Keep "Grounded mode" on; leave language on auto‑detect
 
-5) Generate a draft
+5) Initialize (optional, recommended)
+- Click "Initialize" to load roles timeline, allowed tool terms, portfolio site, and style pointers into session memory
+
+6) Generate a draft
 - Compose tab → fill Company, Title, paste Job Description, add Notes (optional)
 - Click "Generate Draft"
-- Review Draft and Evidence Map on the right
+- Review Draft, Evidence Map, Validated Claims, and Debug on the right
 
-6) Export
+7) Export
 - Click "Export Draft" to create `applications/<title>-<company>-<YYYY-MM-DD>/`
 
 Notes
 - The model dynamically reads your `library/` via built‑in tools; nothing to upload.
-- "Quick Scan" shows raw matches; the generator uses deeper reads.
+- "Quick Scan" shows raw matches; the generator uses deeper reads with category weighting.
+- Admin/CS roles will prioritize NNIT/ADmire; Copywriter roles will prioritize agency creative; PM roles prioritize NNIT.
 
 Troubleshooting
 - If the window stays blank, stop dev, then run `npm run build` once, then `npm run tauri:dev`.
 - If you see OpenAI/network errors, check your API key in Settings and internet access.
+- If drafts are too AI‑forward for Admin/CS roles, set Suggestion intensity to Off and try again.

@@ -38,11 +38,34 @@ function copySignalScore(text: string) {
   return s
 }
 
+function detectCategory(jd: string, notes?: string) {
+  const txt = `${jd}\n${notes || ''}`.toLowerCase()
+  const has = (arr: string[]) => arr.some(k => txt.includes(k))
+  const pm = ['project manager','delivery','rollout','stakeholder','change manager','program manager','technical program manager']
+  const admincs = ['administrativ','admin','kundeservice','customer service','client success','customer success','support','service']
+  const ux = ['ux','content design','ux writer','ui','product','experience']
+  const strategy = ['strategy','strategic','analysis','research','insight','commercial']
+  const invitesInnovation = has(['innovation','innovative','experimentation','prototype','prototyping','automation','ai','llm'])
+  return { isPM: has(pm), isAdminCS: has(admincs), isUX: has(ux), isStrategy: has(strategy), invitesInnovation }
+}
+
+function adminSignalScore(text: string) {
+  const t = (text || '').toLowerCase()
+  let s = 0
+  if (t.includes('customer')) s += 1
+  if (t.includes('service')) s += 1
+  if (t.includes('stakeholder')) s += 1
+  if (t.includes('delivery')) s += 1
+  if (t.includes('support')) s += 1
+  return s
+}
+
 export async function retrieveEvidence(jd: string, notes?: string, limits?: { bullets?: number; achievements?: number; projects?: number }): Promise<{ evidence: Evidence; log: any[]; hasCurrentRole: boolean }> {
   const log: any[] = []
   const kws = Array.from(new Set([ ...pickKeywords(jd), ...pickKeywords(notes || '') ]))
   log.push({ step: 'keywords', count: kws.length, sample: kws.slice(0, 20) })
   const isCopy = detectCopyIntent(jd, notes)
+  const cat = detectCategory(jd, notes)
 
   // Experience bullets
   const expFiles = (await listFiles('experience')).filter(p => p.endsWith('.yaml'))
@@ -63,13 +86,21 @@ export async function retrieveEvidence(jd: string, notes?: string, limits?: { bu
       for (const b of arr) {
         if (b && typeof b.text === 'string' && typeof b.id === 'string') {
           let sc = score(b.text, kws)
+          const fname = (file.split('/').pop() || '').toLowerCase()
           if (isCopy) {
-            const fname = (file.split('/').pop() || '').toLowerCase()
             const fns = Array.isArray(data?.functions) ? (data.functions as string[]) : []
             const creativeFlag = creativeFiles.has(fname) || fns.includes('creative') || (org||'').toLowerCase().includes('ddb') || (org||'').toLowerCase().includes('pong')
             if (creativeFlag) sc += 3
             sc += copySignalScore(b.text)
           }
+          // Admin/CS and PM boosts
+          if (cat.isAdminCS) sc += adminSignalScore(b.text)
+          if (cat.isPM && (b.text.toLowerCase().includes('stakeholder') || b.text.toLowerCase().includes('delivery'))) sc += 1
+          const isNNIT = fname.includes('novo-nordisk-it_change-manager') || (org||'').toLowerCase().includes('novo nordisk it')
+          if ((cat.isAdminCS || cat.isPM) && isNNIT) sc += 3
+          if (cat.isAdminCS && (org||'').toLowerCase().includes('admire')) sc += 2
+          const creativeFlagAny = fname.includes('nord-ddb') || fname.includes('pong_') || (org||'').toLowerCase().includes('ddb') || (org||'').toLowerCase().includes('pong')
+          if (cat.isAdminCS && creativeFlagAny && !cat.invitesInnovation) sc -= 2
           bullets.push({ id: b.id, file: base, text: b.text, org, title, period, _score: sc })
         }
       }
@@ -90,6 +121,32 @@ export async function retrieveEvidence(jd: string, notes?: string, limits?: { bu
         } else {
           selBullets.push(agencyCandidate)
         }
+      }
+    }
+  }
+  // Ensure Admin/CS includes NNIT or ADmire when available
+  if (cat.isAdminCS) {
+    const hasAdminCore = selBullets.some(b => (b.org||'').toLowerCase().includes('novo nordisk it') || (b.org||'').toLowerCase().includes('admire') || b.file.includes('novo-nordisk-it_change-manager') || b.file.includes('admire_'))
+    if (!hasAdminCore) {
+      const adminCandidate = bullets.find(b => (b.org||'').toLowerCase().includes('novo nordisk it') || (b.org||'').toLowerCase().includes('admire') || b.file.includes('novo-nordisk-it_change-manager') || b.file.includes('admire_'))
+      if (adminCandidate) {
+        if (selBullets.length >= maxBullets) {
+          selBullets = [adminCandidate, ...selBullets.slice(0, maxBullets-1)]
+          selBullets.sort((a,b)=> b._score - a._score)
+        } else selBullets.push(adminCandidate)
+      }
+    }
+  }
+  // Ensure PM includes NNIT when available
+  if (cat.isPM) {
+    const hasNNITCore = selBullets.some(b => (b.org||'').toLowerCase().includes('novo nordisk it') || b.file.includes('novo-nordisk-it_change-manager'))
+    if (!hasNNITCore) {
+      const nnitCandidate = bullets.find(b => (b.org||'').toLowerCase().includes('novo nordisk it') || b.file.includes('novo-nordisk-it_change-manager'))
+      if (nnitCandidate) {
+        if (selBullets.length >= maxBullets) {
+          selBullets = [nnitCandidate, ...selBullets.slice(0, maxBullets-1)]
+          selBullets.sort((a,b)=> b._score - a._score)
+        } else selBullets.push(nnitCandidate)
       }
     }
   }
@@ -126,6 +183,9 @@ export async function retrieveEvidence(jd: string, notes?: string, limits?: { bu
       let sc = score(`${title} ${text}`, kws)
       if (isCopy && copyPrefer.has(id)) sc += 3
       if (isCopy) sc += copySignalScore(text)
+      // Admin/CS project gating: deprioritize creative/tech projects unless invited
+      const creativeTech = ['aisha','ai-analyst','hoa-ai-responder','netflix-pause','trx-motion','chili-med-ild','tuborg-copenhell','karen-volf','smag','damn-good-coffee','pfas']
+      if (cat.isAdminCS && !cat.invitesInnovation && creativeTech.includes(id)) sc = 0
       projs.push({ id, title, text, portfolio_link, _score: sc })
     }
   }

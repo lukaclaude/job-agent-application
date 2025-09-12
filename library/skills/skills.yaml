@@ -144,3 +144,16 @@ skills:
     sources:
       - path: Data-inputs/Projects-and-work-experience/about.html
         anchor: "skillData.uxui"
+
+  - id: audio_editing_production
+    name_en: "Audio Editing & Production"
+    summary_en: "Technically adept and a fast learner with hobby‑level familiarity in audio capture, basic audio/DAW concepts, and simple sound workflows. Treated as training/familiarity — useful context for content/creative and technical producer roles."
+    proficiency: 2
+    aliases_en: ["audio", "audio fundamentals", "basic audio familiarity", "sound workflows"]
+    umbrella: experience_design
+    facets: [content_design]
+    evidence_refs: []
+    last_used_year: 2025
+    confidence: 2
+    sources:
+      - note: "Owner confirmation: self‑directed training/familiarity (non‑professional)."

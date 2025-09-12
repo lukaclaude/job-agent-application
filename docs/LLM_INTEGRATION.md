@@ -1,4 +1,4 @@
-caLLM Integration (ChatGPT default)
+LLM Integration (OpenAI)
 
 Goals
 - Allow the model to dynamically explore the `library/` folder (list/search/read/parse) and think with the full dataset when composing.
@@ -32,7 +32,7 @@ Outputs
 
 Prompting & Composition
 - Claims JSON → per‑claim validation (tense, tool provenance) → compose strictly from validated claims.
-- Angle bridge insertion after the most relevant proof; no new facts.
+- Angle bridge: one‑sentence differentiator derived from validated AI/prototyping claims; context‑aware (Copy/PM/UX/Strategy/Ops); inserts after the most relevant proof; no new facts.
 - Suggestion line: optional one‑sentence tactic (surprising but practical), chosen from a small tactic library per context (copy/PM/UX/strategy/ops), only when claims support it and JD doesn’t already ask for it; intensity is configurable (Off/Subtle/Auto/Bold).
 
 Logging
@@ -43,6 +43,6 @@ Provider
 - Gemini plug‑in point mirrors the same tool signature; switchable in settings.
 - Model selection: default `gpt-5` with automatic fallback to `gpt-4o` if unavailable; actual model used is shown in UI and recorded in `debug.json`.
 
-Portfolio Linking
-- If a selected project contains `portfolio_link`, the composer appends a concise parenthetical (see: <link>) on first mention.
-- If no project link is present but the session memory includes `portfolio_site` and the JD is creative/technical, the composer may add a single "Selected work: <site>" line at the end (never multiple links).
+Portfolio Linking Policy
+- No in‑paragraph URLs. The composer adds a single site line under the signature if `portfolio_site` is present (e.g., `www.lukalike.com`).
+- If the JD explicitly requests a portfolio/work samples/showreel, the composer includes a brief in‑body textual mention (no URL) and still adds the site under the signature.

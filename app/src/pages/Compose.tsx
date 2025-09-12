@@ -97,7 +97,7 @@ export default function Compose() {
       const angleBridge = buildAngleBridge(jd, notes, validated)
       const suggestionLine = buildSuggestion(jd, notes, validated, (settings.suggestionIntensity || 'subtle'))
       // Stage 2: Compose strictly from validated claims
-      const composeUser = buildComposeUserPrompt({ company, title, jd, notes, evidence, hasCurrentRole, claims: validated, memory: memory || undefined, angleBridge, suggestionLine })
+      const composeUser = buildComposeUserPrompt({ company, title, jd, notes, evidence, hasCurrentRole, claims: validated, memory: memory || undefined, angleBridge, suggestionLine, portfolioRequested: jdRequestsPortfolio(jd) })
       const out = await composeWithChatGPT({
         apiKey: settings.apiKey,
         systemPrompt: composeSystemPrompt,
@@ -224,3 +224,7 @@ export default function Compose() {
     </>
   )
 }
+  function jdRequestsPortfolio(text: string) {
+    const t = (text || '').toLowerCase()
+    return t.includes('portfolio') || t.includes('work samples') || t.includes('showreel') || t.includes('writing samples') || t.includes('links to work')
+  }
