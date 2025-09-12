@@ -7,9 +7,13 @@ export type Evidence = {
   education_items?: { institution?: string; degree?: string; text: string }[]
 }
 
+const STOPWORDS = new Set<string>([
+  'with','into','other','where','make','they','them','your','their','those','these','which','about','would','like','some','most','using','build'
+])
+
 function pickKeywords(text: string) {
   return Array.from(new Set((text || '').toLowerCase().match(/[a-zæøå0-9A-ZÆØÅ]{3,}/g) ?? []))
-    .filter(w => w.length > 3)
+    .filter(w => w.length > 3 && !STOPWORDS.has(w))
 }
 
 function score(text: string, kws: string[]) {
@@ -23,7 +27,13 @@ function score(text: string, kws: string[]) {
 
 function detectCopyIntent(jd: string, notes?: string) {
   const txt = `${jd}\n${notes || ''}`.toLowerCase()
-  const hints = ['copywriter','copywriting','copy','brand','story','storytelling','campaign','tone of voice','creative']
+  // Refine to avoid false positives from generic “brands”
+  const hints = [
+    'copywriter', 'copywriting', 'copy',
+    'branding', 'brand voice',
+    'story', 'storytelling', 'campaign', 'tagline', 'tone of voice',
+    'creative',
+  ]
   return hints.some(h => txt.includes(h))
 }
 
@@ -41,11 +51,15 @@ function copySignalScore(text: string) {
 function detectCategory(jd: string, notes?: string) {
   const txt = `${jd}\n${notes || ''}`.toLowerCase()
   const has = (arr: string[]) => arr.some(k => txt.includes(k))
+  const hasWord = (re: RegExp) => re.test(txt)
   const pm = ['project manager','delivery','rollout','stakeholder','change manager','program manager','technical program manager']
   const admincs = ['administrativ','admin','kundeservice','customer service','client success','customer success','support','service']
   const ux = ['ux','content design','ux writer','ui','product','experience']
   const strategy = ['strategy','strategic','analysis','research','insight','commercial']
-  const invitesInnovation = has(['innovation','innovative','experimentation','prototype','prototyping','automation','ai','llm'])
+  const invitesInnovation = (
+    has(['innovation','innovative','experimentation','prototype','prototyping','automation']) ||
+    hasWord(/\bai\b/i) || hasWord(/\bllm\b/i)
+  )
   return { isPM: has(pm), isAdminCS: has(admincs), isUX: has(ux), isStrategy: has(strategy), invitesInnovation }
 }
 
@@ -66,6 +80,7 @@ export async function retrieveEvidence(jd: string, notes?: string, limits?: { bu
   log.push({ step: 'keywords', count: kws.length, sample: kws.slice(0, 20) })
   const isCopy = detectCopyIntent(jd, notes)
   const cat = detectCategory(jd, notes)
+  log.push({ step: 'category', ...cat })
 
   // Experience bullets
   const expFiles = (await listFiles('experience')).filter(p => p.endsWith('.yaml'))
@@ -100,7 +115,8 @@ export async function retrieveEvidence(jd: string, notes?: string, limits?: { bu
           if ((cat.isAdminCS || cat.isPM) && isNNIT) sc += 3
           if (cat.isAdminCS && (org||'').toLowerCase().includes('admire')) sc += 2
           const creativeFlagAny = fname.includes('nord-ddb') || fname.includes('pong_') || (org||'').toLowerCase().includes('ddb') || (org||'').toLowerCase().includes('pong')
-          if (cat.isAdminCS && creativeFlagAny && !cat.invitesInnovation) sc -= 2
+          // For Admin/CS without innovation signals, suppress creative agency bullets entirely
+          if (cat.isAdminCS && creativeFlagAny && !cat.invitesInnovation) sc = 0
           bullets.push({ id: b.id, file: base, text: b.text, org, title, period, _score: sc })
         }
       }
@@ -171,7 +187,7 @@ export async function retrieveEvidence(jd: string, notes?: string, limits?: { bu
 
   // Projects
   const projFiles = (await listFiles('projects')).filter(p => p.endsWith('.yaml'))
-  const projs: { id: string; title: string; text: string; portfolio_link?: string; _score: number }[] = []
+  const projs: { id: string; title: string; text: string; portfolio_link?: string; _score: number; _matched?: string[] }[] = []
   const copyPrefer = new Set<string>(['chili-med-ild','karen-volf','smag','damn-good-coffee'])
   for (const file of projFiles) {
     const data = await parseYaml(`projects/${file.split('/').pop()}`)
@@ -180,19 +196,23 @@ export async function retrieveEvidence(jd: string, notes?: string, limits?: { bu
     const text = [data?.description, data?.insight, data?.solution].filter(Boolean).join(' — ')
     const portfolio_link = data?.portfolio_link as string | undefined
     if (id && (title || text)) {
-      let sc = score(`${title} ${text}`, kws)
+      const blob = `${title || ''} ${text || ''}`
+      let sc = score(blob, kws)
       if (isCopy && copyPrefer.has(id)) sc += 3
       if (isCopy) sc += copySignalScore(text)
       // Admin/CS project gating: deprioritize creative/tech projects unless invited
-      const creativeTech = ['aisha','ai-analyst','hoa-ai-responder','netflix-pause','trx-motion','chili-med-ild','tuborg-copenhell','karen-volf','smag','damn-good-coffee','pfas']
+      const creativeTech = ['aisha','ai-analyst','netflix-pause','trx-motion','chili-med-ild','tuborg-copenhell','karen-volf','smag','damn-good-coffee','pfas']
       if (cat.isAdminCS && !cat.invitesInnovation && creativeTech.includes(id)) sc = 0
-      projs.push({ id, title, text, portfolio_link, _score: sc })
+      // capture matched keywords (top 10) for diagnostics
+      const t = blob.toLowerCase()
+      const matched = kws.filter(k => t.includes(k)).slice(0, 10)
+      projs.push({ id, title, text, portfolio_link, _score: sc, _matched: matched })
     }
   }
   projs.sort((a,b)=> b._score - a._score)
   const maxProjs = limits?.projects ?? 1
   const selProjs = projs.slice(0, maxProjs).filter(p => p._score > 0)
-  log.push({ step: 'projects', scanned: projFiles.length, selected: selProjs.map(p=>({id:p.id, score:p._score})) })
+  log.push({ step: 'projects', scanned: projFiles.length, selected: selProjs.map(p=>({id:p.id, score:p._score})), topCandidates: projs.slice(0,3).map(p=>({id:p.id, score:p._score, matched:p._matched})) })
 
   const evidence: Evidence = {
     experience_bullets: selBullets.map(({_score, ...rest}) => rest),

@@ -118,7 +118,10 @@ export default function Compose() {
         setBusy(false)
         return
       }
-      setDraft(result.cover_letter_md)
+      // Normalize portfolio rendering per policy
+      const site = (memory && (memory as any).portfolio_site) ? String((memory as any).portfolio_site) : undefined
+      const normalized = normalizePortfolioRendering(result.cover_letter_md, site, jdRequestsPortfolio(jd))
+      setDraft(normalized)
       setEvidenceMap(result.evidence_map)
       setRetrievalLog([...(log||[]), ...(out.retrievalLog||[])])
       const chatDump = out.chat.map(m => JSON.stringify(m))
@@ -138,12 +141,45 @@ export default function Compose() {
     setMessages(m => [...m, { role:'assistant', content: `Exported to ${res.folder}` }])
   }
 
+  function normalizePortfolioRendering(md: string, site?: string, portfolioRequested?: boolean): string {
+    try {
+      let out = md || ''
+      const s = (site || '').trim()
+      if (s) {
+        const host = s.replace(/^https?:\/\//i, '').replace(/\/$/, '').replace(/\/.*/, '')
+        const plain = host.startsWith('www.') ? host : `www.${host}`
+        const hostEsc = host.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+        // Replace Markdown links to the site with plain text
+        const mdLinkRe = new RegExp(`\\[[^\\]]*${hostEsc}[^\\]]*\\]\\([^)]*${hostEsc}[^)]*\\)`, 'gi')
+        out = out.replace(mdLinkRe, plain)
+        // Replace raw http(s) links to plain text
+        const urlRe = new RegExp(`https?:\\/\\/${hostEsc}`, 'gi')
+        out = out.replace(urlRe, plain)
+        // Remove in-body portfolio mention unless JD explicitly requested
+        if (!portfolioRequested) {
+          const lines = out.split(/\r?\n/)
+          const filtered = lines.filter(l => !/selected work.*portfolio/i.test(l))
+          out = filtered.join('\n')
+        }
+        // Ensure a single site line exists; if not, append at end
+        if (!out.includes(plain)) {
+          out = out.replace(/\s*$/, `\n\n${plain}`)
+        }
+      }
+      return out
+    } catch {
+      return md
+    }
+  }
+
   async function sanitizeNow() {
     if (!draft || !claims) return
     setBusy(true)
     try {
       const settings = JSON.parse(localStorage.getItem('settings') || '{}')
-      const rewritten = await sanitizeDraftWithChatGPT({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', draft, claims })
+      let rewritten = await sanitizeDraftWithChatGPT({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', draft, claims })
+      // Local light sanitizer: avoid disallowed word "honed"
+      rewritten = rewritten.replace(/\bhoned\b/gi, 'developed')
       setDraft(rewritten)
       setMessages(m => [...m, { role:'assistant', content: 'Sanitized draft applied.' }])
     } catch (e:any) {

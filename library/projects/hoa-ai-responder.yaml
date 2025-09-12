@@ -1,12 +1,15 @@
 id: "hoa-ai-responder"
 title: "HOA Board AI Responder"
-description: "Automated drafting assistant for homeowner association board responses grounded in bylaws and rules."
+description: "Automated drafting assistant for homeowner association board responses grounded in bylaws and rules, improving response consistency and turnaround for resident support."
 category: "tech"
 tags: ["AI/LLM", "Automation", "Knowledge Base"]
 problem: |
   High volume of diverse homeowner queries required accurate replies aligned with bylaws; manual effort strained board capacity.
+insight: |
+  Requests span multiple topics and stakeholders; consistent, policy‑aligned messaging is essential.
+  Manual drafting created handoffs and variable tone across responders.
 solution: |
-  Integrated a GPT-based system connected to rules/bylaws to generate draft responses and deep-link to source documents for verification.
+  Integrated a GPT-based system connected to rules/bylaws to generate draft responses and deep-link to source documents for verification,
+  easing handoffs and keeping tone consistent across the board.
 sources:
   - path: Data-inputs/Projects-and-work-experience/Creative Projects and Campaigns.rtf
-

@@ -12,6 +12,7 @@ insight: |
   Inactivity during late viewing is common; devices can detect it with built-in sensors and recognition.
 solution: |
   Snooze-detection feature integrated into the app using motion sensors and face recognition on phones/TVs to auto-pause when inactivity is detected.
+  Concept aligned with app constraints and stakeholder considerations; framed requirements prior to potential handoff.
 sources:
   - path: Data-inputs/Projects-and-work-experience/projects-data.js
   - path: Data-inputs/Projects-and-work-experience/Creative Projects and Campaigns.rtf

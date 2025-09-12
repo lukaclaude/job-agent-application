@@ -1,10 +1,15 @@
 id: "ai-analyst"
 title: "The AI-Analyst"
 portfolio_link: "lukalike.com/ai-analyst.html"
-description: "End-to-end financial analysis system using Google Apps Script and AI, with gamified data visualization."
+description: "Automated, end-to-end financial analysis system using Google Apps Script and AI, with a gamified web UI."
 category: "tech"
 image: "/media/ai-analyst/transition-ai-analyst-3.gif"
 tags: ["Full-Stack Dev", "AI/LLM", "Data Viz"]
 accent: "#34A853"
+insight: |
+  Stakeholders needed faster, consistent reporting; manual spreadsheet steps created handoffs and delays.
+solution: |
+  Automates data aggregation, AI scoring and narrative synthesis, and dual-writes to Sheets and Firestore;
+  scheduled outputs feed a shareable dashboard to reduce back-and-forth and improve clarity for stakeholders.
 sources:
   - path: Data-inputs/Projects-and-work-experience/projects-data.js

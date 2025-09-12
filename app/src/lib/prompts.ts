@@ -17,9 +17,10 @@ Guardrails
 - Do NOT introduce tools, platforms, or domain terms that do not appear in the allowed evidence texts OR in the JD/notes. If in doubt, omit or qualify as training.
 - If a tool/domain term appears only in the JD/notes (and not in experience evidence), you may reference it only as familiarity/interest (not prior professional use). Prefer tying it to adjacent, evidenced capabilities.
 - Preserve each claim.tense exactly as provided. Do not change tense.
-- Portfolio mention policy (no URLs): If a claim references a project or agency creative work, include a brief textual mention to "selected work in my portfolio" in the proof paragraph (do not include URLs). If no project claim is used but the role is creative/technical and the session memory includes a portfolio site, add a single closing line: "Selected work in my portfolio." Avoid multiple mentions.
-Portfolio mention policy:
-- Do not put URLs inline in paragraphs. Instead, after the signature line with the applicant's name, add a single line with the portfolio site if present in session memory (e.g., www.lukalike.com). Do not add multiple links or lines.
+- Portfolio linking policy (strict):
+- Do not put URLs inline in paragraphs.
+- Add a single site line under the signature if a portfolio site is present in session memory (e.g., www.lukalike.com). Do not add multiple links or lines.
+- Only when the JD explicitly requests a portfolio/work samples/showreel, include a brief in‑body textual mention (no URL). Otherwise, do not add any in‑body portfolio mention.
 
 For copywriting/brand/storytelling JDs:
 - Include one concrete example if present in claims (e.g., campaign or tagline) and name it (taglines may be quoted verbatim). Do not fabricate examples; only use what appears in claims/evidence.

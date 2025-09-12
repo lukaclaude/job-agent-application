@@ -11,7 +11,7 @@ function hasTerm(claims: Claim[], terms: string[]) {
 
 function detectContext(jd: string, notes?: string) {
   const txt = `${jd}\n${notes || ''}`.toLowerCase()
-  const copy = ['copywriter','copywriting','copy','brand','story','storytelling','campaign','tone of voice','creative']
+  const copy = ['copywriter','copywriting','copy','branding','brand voice','story','storytelling','campaign','tagline','tone of voice','creative']
   const pm = ['project manager','delivery','rollout','stakeholder','change manager','program manager']
   const ux = ['ux','content design','ux writer','ui','product','experience']
   const strat = ['strategy','strategic','analysis','research','insight','commercial']
@@ -59,4 +59,3 @@ export function buildAngleBridge(jd: string, notes: string|undefined, claims: Cl
   // Generic
   return `I use LLMs and lightweight prototyping where relevant to ${benefit}, adding momentum and clarity without adding overhead.`
 }
-

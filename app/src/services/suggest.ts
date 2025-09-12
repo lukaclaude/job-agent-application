@@ -5,12 +5,21 @@ function txtContains(txt: string, arr: string[]) { const t = txt.toLowerCase(); 
 function detectContext(jd: string, notes?: string) {
   const txt = `${jd}\n${notes||''}`.toLowerCase()
   return {
-    isCopy: txtContains(txt, ['copywriter','copywriting','copy','brand','story','storytelling','campaign','tone of voice','creative']),
+    isCopy: txtContains(txt, ['copywriter','copywriting','copy','branding','brand voice','story','storytelling','campaign','tagline','tone of voice','creative']),
     isPM: txtContains(txt, ['project manager','delivery','rollout','stakeholder','change manager','program manager']),
     isUX: txtContains(txt, ['ux','content design','ux writer','ui','product','experience']),
     isStrategy: txtContains(txt, ['strategy','strategic','analysis','research','insight','commercial']),
     isOps: txtContains(txt, ['operations','enablement','crm','service','support']),
+    isAdminCS: txtContains(txt, ['administrativ','admin','kundeservice','customer service','client success','customer success','support','service']),
   }
+}
+
+function invitesInnovation(jd: string, notes?: string) {
+  const txt = `${jd}\n${notes||''}`.toLowerCase()
+  if (txtContains(txt, ['innovation','innovative','experimentation','prototype','prototyping','automation'])) return true
+  if (/\bai\b/i.test(txt)) return true
+  if (/\bllm\b/i.test(txt)) return true
+  return false
 }
 
 function claimsHaveAI(claims: Claim[]) {
@@ -29,6 +38,10 @@ export function buildSuggestion(jd: string, notes: string|undefined, claims: Cla
   if (intensity === 'off') return null
   if (!claimsHaveAI(claims)) return null
   const ctx = detectContext(jd, notes)
+  const allowInnovation = invitesInnovation(jd, notes)
+
+  // Admin/CS: only suggest when JD invites innovation explicitly
+  if (ctx.isAdminCS && !allowInnovation) return null
 
   // Tactics library (one-liners; keep outcome-focused; no tool names)
   const copyTactics = [
@@ -59,7 +72,7 @@ export function buildSuggestion(jd: string, notes: string|undefined, claims: Cla
   if (ctx.isPM) pool.push(...pmTactics)
   if (ctx.isUX) pool.push(...uxTactics)
   if (ctx.isStrategy) pool.push(...strategyTactics)
-  if (ctx.isOps) pool.push(...opsTactics)
+  if (ctx.isOps || ctx.isAdminCS) pool.push(...opsTactics)
   if (pool.length === 0) return null
 
   // Avoid suggesting A/B testing if JD already mentions it
@@ -73,4 +86,3 @@ export function buildSuggestion(jd: string, notes: string|undefined, claims: Cla
   if (intensity === 'bold' && candidates.length > 1) return candidates[1]
   return candidates[0]
 }
-
