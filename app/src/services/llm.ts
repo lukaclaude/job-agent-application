@@ -187,6 +187,57 @@ Return only the rewritten draft.`
   return content
 }
 
+export async function refineDraftWithChatGPT(params: {
+  apiKey: string
+  model?: string
+  draft: string
+  claims: any[]
+  instruction: string
+}): Promise<string> {
+  const { apiKey, instruction } = params
+  let model = params.model || 'gpt-5'
+  const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` }
+  const sys = `You are a precise editor. Apply the user's small request with the lightest possible touch.`
+  const claims = Array.isArray(params.claims) ? params.claims : []
+  const claimsBlock = claims.length > 0 ? `- Preserve only these claims (no new facts):\n${JSON.stringify(claims, null, 2)}` : ''
+  const user = `Edit the draft minimally to satisfy this request:
+"""
+${instruction}
+"""
+
+Constraints:
+- Preserve existing content and structure as much as possible.
+- Do not add new facts. Only rephrase or insert short bridging language where necessary.
+- Enforce claim.tense exactly; do not change tenses.
+- Do not change the signature or the portfolio footer line(s).
+- Keep URLs out of paragraphs per policy.
+${claimsBlock}
+
+Draft:
+"""
+${params.draft}
+"""
+Return only the rewritten draft.`
+  const body = JSON.stringify({ model, messages: [ { role:'system', content: sys }, { role:'user', content: user } ], temperature: 0.3 })
+  let resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body })
+  if (!resp.ok) {
+    const text = await resp.text()
+    if (String(text).toLowerCase().includes('model') || resp.status === 404 || resp.status === 400) {
+      model = 'gpt-4o'
+      const body2 = JSON.stringify({ model, messages: [ { role:'system', content: sys }, { role:'user', content: user } ], temperature: 0.3 })
+      resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body: body2 })
+    }
+    if (!resp.ok) {
+      const text2 = await resp.text()
+      throw new Error(`OpenAI error ${resp.status}: ${text2}`)
+    }
+  }
+  const json = await resp.json()
+  const content = json.choices?.[0]?.message?.content
+  if (!content) throw new Error('No content returned when refining draft')
+  return content
+}
+
 export async function buildClaimsWithChatGPT(params: {
   apiKey: string
   systemPrompt: string

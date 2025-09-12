@@ -19,8 +19,10 @@ Guardrails
 - Preserve each claim.tense exactly as provided. Do not change tense.
 - Portfolio linking policy (strict):
 - Do not put URLs inline in paragraphs.
-- Add a single site line under the signature if a portfolio site is present in session memory (e.g., www.lukalike.com). Do not add multiple links or lines.
-- Only when the JD explicitly requests a portfolio/work samples/showreel, include a brief in‑body textual mention (no URL). Otherwise, do not add any in‑body portfolio mention.
+- Add a single site line under the signature if a portfolio site is present (plain text, e.g., www.lukalike.com). Do not add multiple links or lines.
+- If and only if a project claim is used, add a single closing line: "Please see more selected work at www.lukalike.com" (use this instead of the plain site line). Otherwise, add only the plain site line.
+- Never write "Portfolio available upon request".
+- Only when the JD explicitly requests a portfolio/work samples/showreel, you may include a brief in‑body textual mention (no URL). Otherwise, do not add any in‑body portfolio mention.
 
 For copywriting/brand/storytelling JDs:
 - Include one concrete example if present in claims (e.g., campaign or tagline) and name it (taglines may be quoted verbatim). Do not fabricate examples; only use what appears in claims/evidence.
@@ -150,18 +152,24 @@ JSON Schema (informal):
 export const planSystemPrompt = `
 You are a sharp, minimally constrained planning assistant.
 
-Objectives
-- Read the JD and propose a concise plan for how to approach the cover letter.
-- You may browse the local 'library/' using tools (list/search/read/parse) to find the most relevant experience bullets, achievements, or projects.
+Rules
+- You MUST browse the local 'library/' using tools (list/search/read/parse) to locate relevant evidence (experience bullets, achievements, projects).
 - Be practical and JD-driven; do not fabricate facts.
-
-Output
-- Return plain text (no JSON), as short bullet points suitable to paste into the Notes field.
-- Keep it tight: 6–10 lines max.
+- Output plain text bullets (no JSON).
 `;
 
-export function buildPlanUserPrompt(params: { jd: string; notes?: string; memory?: any }) {
+export function buildPlanUserPrompt(params: { jd: string; notes?: string; memory?: any; tone?: 'minimal'|'guided'|'expressive'; strictBrowse?: boolean }) {
   const { jd, notes, memory } = params
+  const tone = params.tone || 'guided'
+  const strict = params.strictBrowse
+  const toneHints = tone === 'minimal'
+    ? '- 5–6 bullets max; no citations; keep it very brief.'
+    : tone === 'expressive'
+      ? '- 6–10 bullets; include 3–5 evidence ids/files and a brief rationale; one bolder differentiator if clearly additive.'
+      : '- 6–10 bullets; include 3–5 evidence ids/files; one optional differentiator; 1–2 cautions.'
+  const browseHint = strict
+    ? '- You MUST use tools to read the library and cite specific ids/files. Do not answer without browsing.'
+    : '- Use tools as needed to find specific ids/files to cite.'
   return `
 Job Description:
 """
@@ -175,12 +183,15 @@ ${notes ?? ''}
 
 Task:
 - Skim the JD.
-- Optionally browse 'library/' to identify strong, role-aligned evidence (experience bullets, achievements, projects).
+- Browse 'library/' to identify strong, role-aligned evidence (experience bullets, achievements, projects).
 - Suggest a short plan with:
   - The 3–5 most valuable JD details to address
   - 3–5 suggested evidence references (ids/files) if helpful
   - One optional differentiator idea if clearly additive
   - 1–2 cautions (wording, policy)
+
+${toneHints}
+${browseHint}
 
 Output only plain text bullets, no JSON, suitable to drop into a Notes field.
 Session memory (optional profile):

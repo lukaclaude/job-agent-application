@@ -6,6 +6,7 @@ export default function Settings() {
   const [languageAuto, setLanguageAuto] = useState(true)
   const [model, setModel] = useState('gpt-5')
   const [suggestionIntensity, setSuggestionIntensity] = useState<'off'|'subtle'|'bold'|'auto'>('subtle')
+  const [planTone, setPlanTone] = useState<'minimal'|'guided'|'expressive'>('guided')
 
   useEffect(() => {
     const saved = localStorage.getItem('settings')
@@ -16,11 +17,12 @@ export default function Settings() {
       setLanguageAuto(s.languageAuto ?? true)
       setModel(s.model ?? 'gpt-5')
       setSuggestionIntensity(s.suggestionIntensity ?? 'subtle')
+      setPlanTone(s.planTone ?? 'guided')
     }
   }, [])
 
   function save() {
-    localStorage.setItem('settings', JSON.stringify({ apiKey, strictMode, languageAuto, model, suggestionIntensity }))
+    localStorage.setItem('settings', JSON.stringify({ apiKey, strictMode, languageAuto, model, suggestionIntensity, planTone }))
     alert('Saved settings')
   }
 
@@ -58,6 +60,14 @@ export default function Settings() {
           <option value="subtle">Subtle</option>
           <option value="auto">Auto</option>
           <option value="bold">Bold</option>
+        </select>
+      </div>
+      <div className="field">
+        <label>Plan tone (Suggest Plan)</label>
+        <select value={planTone} onChange={e=>setPlanTone(e.target.value as any)}>
+          <option value="minimal">Minimal</option>
+          <option value="guided">Guided (default)</option>
+          <option value="expressive">Expressive</option>
         </select>
       </div>
       <div className="actions">
