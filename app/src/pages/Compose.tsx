@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { listFiles, searchLibrary, readFile, parseYaml, exportSession } from '@/services/tauri'
-import { composeSystemPrompt, buildComposeUserPrompt, claimsSystemPrompt, buildClaimsUserPrompt } from '@/lib/prompts'
-import { composeWithChatGPT, buildClaimsWithChatGPT, sanitizeDraftWithChatGPT } from '@/services/llm'
+import { composeSystemPrompt, buildComposeUserPrompt, claimsSystemPrompt, buildClaimsUserPrompt, planSystemPrompt, buildPlanUserPrompt } from '@/lib/prompts'
+import { composeWithChatGPT, buildClaimsWithChatGPT, sanitizeDraftWithChatGPT, suggestPlanWithChatGPT } from '@/services/llm'
 import { retrieveEvidence } from '@/services/retrieval'
 import { buildProfileMemory } from '@/services/memory'
 import { validateClaims } from '@/services/validate'
@@ -29,11 +29,39 @@ export default function Compose() {
   const [composeModel, setComposeModel] = useState<string|undefined>(undefined)
   const disabled = useMemo(()=>!(company && title && jd), [company,title,jd])
 
-  async function quickScan() {
-    // Minimal search to prove data access wiring; retrieval engine to follow
-    const q = pickKeywords(jd)
-    const res = await searchLibrary(q.join(' '))
-    setHits(res.slice(0, 20))
+  async function suggestPlan() {
+    if (disabled) return
+    setBusy(true)
+    setMessages(m => [...m, { role:'user', content: 'Suggest a plan for this JD.' }])
+    try {
+      const settings = JSON.parse(localStorage.getItem('settings') || '{}')
+      if (!settings.apiKey) {
+        setMessages(m => [...m, { role:'assistant', content: 'Please add your OpenAI API key in Settings.' }])
+        setBusy(false)
+        return
+      }
+      if (!memory) {
+        const mem = await buildProfileMemory()
+        setMemory(mem)
+      }
+      const user = buildPlanUserPrompt({ jd, notes, memory: memory || undefined })
+      const out = await suggestPlanWithChatGPT({ apiKey: settings.apiKey, systemPrompt: planSystemPrompt, userPrompt: user, model: settings.model || 'gpt-5', onToolCall: (entry)=>console.debug('plan.tool', entry) })
+      const planText = (out.text || '').trim()
+      if (planText) {
+        setNotes(planText)
+        setMessages(m => [...m, { role:'assistant', content: 'Inserted a suggested plan into Notes.' }])
+        // Append plan retrieval log into existing log for transparency
+        setRetrievalLog(prev => ([...(prev||[]), { step:'plan', model: out.modelUsed }, ...(out.retrievalLog||[])]))
+        // Add to debug
+        setDebug(prev => ({ ...(prev||{}), plan: { text: planText, model: out.modelUsed } }))
+      } else {
+        setMessages(m => [...m, { role:'assistant', content: 'No plan content returned.' }])
+      }
+    } catch (e:any) {
+      setMessages(m => [...m, { role:'assistant', content: `Plan error: ${e.message || e}` }])
+    } finally {
+      setBusy(false)
+    }
   }
 
   function pickKeywords(text: string) {
@@ -221,7 +249,7 @@ export default function Compose() {
         </div>
         <div className="toolbar">
           <button onClick={initialize} disabled={busy}>Initialize</button>
-          <button onClick={quickScan} disabled={disabled || busy}>Quick Scan</button>
+          <button onClick={suggestPlan} disabled={disabled || busy}>Suggest Plan</button>
           <button onClick={draftNow} disabled={disabled || busy}>{busy ? 'Generating…' : 'Generate Draft'}</button>
           <button onClick={exportInputs} disabled={disabled || busy}>Export Inputs</button>
           <button onClick={exportAll} disabled={disabled || !draft || busy}>Export Draft</button>
@@ -249,7 +277,7 @@ export default function Compose() {
           </>
         )}
         <h3 style={{marginTop:24}}>Evidence (quick scan)</h3>
-        {hits.length === 0 && <div>No results yet. Run Quick Scan.</div>}
+        {hits.length === 0 && <div>No results yet. Use Suggest Plan to draft notes.</div>}
         {hits.map((h, i) => (
           <div key={i} style={{marginBottom:8}}>
             <div style={{fontWeight:600}}>{h.path}:{h.line}</div>

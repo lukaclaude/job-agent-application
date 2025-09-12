@@ -28,6 +28,122 @@ export type ComposeResult = {
   warnings: string[]
 }
 
+export async function suggestPlanWithChatGPT(params: {
+  apiKey: string
+  systemPrompt: string
+  userPrompt: string
+  model?: string
+  onToolCall?: (entry: { name: string; args: any }) => void
+}): Promise<{ text: string; chat: ChatMessage[]; retrievalLog: any[]; modelUsed: string }> {
+  const { apiKey, systemPrompt, userPrompt, onToolCall } = params
+  let model = params.model || 'gpt-5'
+  const tools: ToolDef[] = [
+    {
+      type: 'function',
+      function: {
+        name: 'list_files',
+        description: 'List files under the library folder, optionally within a subdirectory',
+        parameters: { type: 'object', properties: { dir: { type: 'string', nullable: true } }, required: [] },
+      },
+    },
+    {
+      type: 'function',
+      function: {
+        name: 'search_library',
+        description: 'Search for a plain-text query across the library files (basic grep-like)',
+        parameters: { type: 'object', properties: { query: { type: 'string' }, globs: { type: 'array', items: { type: 'string' }, nullable: true } }, required: ['query'] },
+      },
+    },
+    {
+      type: 'function',
+      function: {
+        name: 'read_file',
+        description: 'Read a file by relative path under library, with optional line range',
+        parameters: { type: 'object', properties: { path: { type: 'string' }, start: { type: 'number', nullable: true }, end: { type: 'number', nullable: true } }, required: ['path'] },
+      },
+    },
+    {
+      type: 'function',
+      function: {
+        name: 'parse_yaml',
+        description: 'Parse a YAML file and optionally select top-level keys',
+        parameters: { type: 'object', properties: { path: { type: 'string' }, keys: { type: 'array', items: { type: 'string' }, nullable: true } }, required: ['path'] },
+      },
+    },
+  ]
+
+  const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` }
+  const msgs: ChatMessage[] = [ { role:'system', content: systemPrompt }, { role:'user', content: userPrompt } ]
+  const retrievalLog: any[] = []
+
+  async function openaiRoundtrip(messages: ChatMessage[]) {
+    const body = JSON.stringify({ model, messages, tools, tool_choice: 'auto', temperature: 0.8 })
+    let resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body })
+    if (!resp.ok) {
+      const text = await resp.text()
+      if (String(text).toLowerCase().includes('model') || resp.status === 404 || resp.status === 400) {
+        model = 'gpt-4o'
+        const body2 = JSON.stringify({ model, messages, tools, tool_choice: 'auto', temperature: 0.8 })
+        resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body: body2 })
+      }
+      if (!resp.ok) {
+        const text2 = await resp.text()
+        throw new Error(`OpenAI error ${resp.status}: ${text2}`)
+      }
+    }
+    const json = await resp.json()
+    const choice = json.choices?.[0]
+    const out: ChatMessage = { role: choice.message.role, content: choice.message.content, tool_calls: choice.message.tool_calls }
+    return out
+  }
+
+  async function dispatchTool(call: ToolCall) {
+    const name = call.function.name
+    const args = JSON.parse(call.function.arguments || '{}')
+    onToolCall?.({ name, args })
+    switch (name) {
+      case 'list_files': {
+        const out = await listFiles(args.dir)
+        return JSON.stringify(out)
+      }
+      case 'search_library': {
+        const out = await searchLibrary(args.query, args.globs)
+        retrievalLog.push({ tool: name, args, n: out.length })
+        return JSON.stringify(out)
+      }
+      case 'read_file': {
+        const out = await readFile(args.path, args.start, args.end)
+        retrievalLog.push({ tool: name, args, bytes: out.length })
+        return out
+      }
+      case 'parse_yaml': {
+        const out = await parseYaml(args.path, args.keys)
+        retrievalLog.push({ tool: name, args })
+        return JSON.stringify(out)
+      }
+      default:
+        return JSON.stringify({ error:'unknown_tool' })
+    }
+  }
+
+  while (true) {
+    const out = await openaiRoundtrip(msgs)
+    if (out.tool_calls && out.tool_calls.length > 0) {
+      msgs.push(out)
+      for (const call of out.tool_calls) {
+        const toolResult = await dispatchTool(call)
+        msgs.push({ role:'tool', tool_call_id: call.id, content: toolResult })
+      }
+      continue
+    }
+    if (out.content) {
+      msgs.push(out)
+      return { text: out.content, chat: msgs, retrievalLog, modelUsed: model }
+    }
+    msgs.push(out)
+  }
+}
+
 export async function sanitizeDraftWithChatGPT(params: {
   apiKey: string
   model?: string

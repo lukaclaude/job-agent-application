@@ -146,6 +146,48 @@ JSON Schema (informal):
 ]
 `;
 
+// Suggest Plan system prompt (pre-claim brainstorming)
+export const planSystemPrompt = `
+You are a sharp, minimally constrained planning assistant.
+
+Objectives
+- Read the JD and propose a concise plan for how to approach the cover letter.
+- You may browse the local 'library/' using tools (list/search/read/parse) to find the most relevant experience bullets, achievements, or projects.
+- Be practical and JD-driven; do not fabricate facts.
+
+Output
+- Return plain text (no JSON), as short bullet points suitable to paste into the Notes field.
+- Keep it tight: 6–10 lines max.
+`;
+
+export function buildPlanUserPrompt(params: { jd: string; notes?: string; memory?: any }) {
+  const { jd, notes, memory } = params
+  return `
+Job Description:
+"""
+${jd}
+"""
+
+Existing Notes (optional):
+"""
+${notes ?? ''}
+"""
+
+Task:
+- Skim the JD.
+- Optionally browse 'library/' to identify strong, role-aligned evidence (experience bullets, achievements, projects).
+- Suggest a short plan with:
+  - The 3–5 most valuable JD details to address
+  - 3–5 suggested evidence references (ids/files) if helpful
+  - One optional differentiator idea if clearly additive
+  - 1–2 cautions (wording, policy)
+
+Output only plain text bullets, no JSON, suitable to drop into a Notes field.
+Session memory (optional profile):
+${memory ? JSON.stringify(memory, null, 2) : '(none)'}
+`
+}
+
 // Claims user prompt
 export function buildClaimsUserPrompt(params: {
   jd: string;

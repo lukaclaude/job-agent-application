@@ -135,10 +135,33 @@ html, body {
   color: var(--primary-color);
   margin-bottom: 1mm;
 }
-.sender-details {
-  font-size: 9pt;
+.sender-tagline {
+  font-size: 9.5pt;
+  font-weight: 500;
   color: var(--muted-text-color);
+  margin: 0 0 2mm 0;
 }
+.sender-details { font-size: 9pt; color: var(--muted-text-color); }
+
+/* Minimal styling for code-like contact preamble */
+.code-preamble { 
+  font-family: var(--font-mono); 
+  font-size: 9pt; 
+  text-align: left; 
+  display: grid; 
+  grid-template-columns: 12mm 1fr; 
+  row-gap: 1.5mm; 
+  column-gap: 3mm; 
+  justify-content: start;
+}
+.code-line { display: contents; }
+.code-preamble .line-no { color: var(--muted-text-color); text-align: right; }
+.code-preamble .kv { color: var(--body-text-color); }
+.code-preamble .kv-key { color: var(--primary-color); }
+.code-preamble .kv-val { color: var(--accent-color); }
+.code-preamble a { color: var(--accent-color); text-decoration: none; }
+.code-preamble a:hover { text-decoration: underline; }
+.code-preamble .code-comment { color: var(--muted-text-color); }
 .letter-main-content {
   font-size: 10pt;
   line-height: 1.6;

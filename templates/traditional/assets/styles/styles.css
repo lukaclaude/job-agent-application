@@ -144,6 +144,7 @@ p, li, .desc { hyphens: auto; }
   font-size: 8.2pt;
   color: var(--main-muted);
   letter-spacing: 0.6px;
+  margin: 0 0 3mm 0; /* add breathing room before contacts */
 }
 
 /* Section titles */
@@ -314,3 +315,8 @@ p, li, .desc { hyphens: auto; }
 .sidebar .recipient-info a:hover {
   color: var(--accent);
 }
+
+/* Cover letter header contact list on light background */
+.contact-main a { color: var(--main-body); text-decoration: none; }
+.contact-main a:hover { color: var(--accent); }
+.contact-main .ico-contact { color: var(--main-icon); }
