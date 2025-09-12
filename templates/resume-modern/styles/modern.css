@@ -1,0 +1,229 @@
+/*
+  Modern Resume Template Stylesheet
+*/
+
+:root {
+  /* Page size */
+  --page-w: 210mm;
+  --page-h: 297mm;
+
+  /* Core palette (re-using from original for consistency) */
+  --primary-color: #0f2d63;
+  --accent-color: #2ac1cc;
+  --body-text-color: #333;
+  --muted-text-color: #666;
+  --background-color: #fff;
+  --divider-color: #eee;
+}
+
+/* Page setup */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+* { box-sizing: border-box; }
+*::before, *::after { box-sizing: inherit; }
+
+html, body {
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  background: #f3f4f7;
+  font-family: "Inter", system-ui, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 10pt;
+  line-height: 1.5;
+  color: var(--body-text-color);
+}
+
+.sheet {
+  width: var(--page-w);
+  height: var(--page-h);
+  margin: 0 auto;
+  background: var(--background-color);
+  box-shadow: 0 2mm 6mm rgba(0,0,0,0.12);
+  overflow: hidden;
+  position: relative;
+  padding: 15mm;
+}
+
+/* --- HEADER & CONTACT --- */
+.header {
+  text-align: center;
+  margin-bottom: 10mm;
+}
+
+.header .name {
+  font-size: 28pt;
+  font-weight: 800;
+  color: var(--primary-color);
+  margin: 0 0 2mm 0;
+  letter-spacing: -1px;
+}
+
+.header .tagline {
+  font-size: 11pt;
+  font-weight: 500;
+  color: var(--muted-text-color);
+  margin-bottom: 6mm;
+}
+
+.contact-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5mm;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 9.5pt;
+}
+
+.contact-list li {
+  display: flex;
+  align-items: center;
+}
+
+.contact-list a {
+  color: var(--body-text-color);
+  text-decoration: none;
+}
+.contact-list a:hover {
+  color: var(--accent-color);
+}
+
+.contact-list .ico {
+  width: 11pt;
+  height: 11pt;
+  margin-right: 1.5mm;
+  color: var(--primary-color);
+}
+
+
+/* --- SECTION --- */
+.section {
+  margin-bottom: 8mm;
+}
+
+.section-title {
+  font-size: 14pt;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin: 0 0 4mm 0;
+  padding-bottom: 2mm;
+  border-bottom: 2px solid var(--accent-color);
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+}
+
+.section-title .ico {
+  width: 12pt;
+  height: 12pt;
+  color: var(--primary-color);
+}
+
+/* --- SUMMARY --- */
+.summary p {
+  margin: 0;
+  font-size: 10.5pt;
+}
+
+/* --- SKILLS & STRENGTHS --- */
+.skills-strengths-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8mm;
+}
+
+.skills-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  columns: 2;
+  gap: 4mm;
+}
+
+.skills-list li {
+  margin-bottom: 1.5mm;
+  font-size: 9.5pt;
+}
+
+.strengths-list {
+    padding: 0;
+    margin: 0;
+}
+.strengths-list .strength-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 3mm;
+  margin-bottom: 3mm;
+}
+.strengths-list .ico {
+  width: 14pt;
+  height: 14pt;
+  color: var(--accent-color);
+  flex-shrink: 0;
+  margin-top: 0.2em;
+}
+.strengths-list strong {
+  font-weight: 600;
+  color: var(--primary-color);
+}
+.strengths-list p {
+    margin: 0;
+    font-size: 9.5pt;
+}
+
+
+/* --- EXPERIENCE & EDUCATION --- */
+.timeline {
+  display: grid;
+  gap: 5mm;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2mm 4mm;
+  align-items: baseline;
+}
+
+.timeline-item .employer,
+.timeline-item .institution {
+  font-size: 11pt;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.timeline-item .title {
+  font-weight: 500;
+}
+
+.timeline-item .period {
+  font-size: 9pt;
+  font-weight: 500;
+  color: var(--muted-text-color);
+  text-align: right;
+}
+
+.timeline-item .description {
+  grid-column: 1 / -1;
+  font-size: 10pt;
+  margin-top: 1mm;
+}
+
+
+/* --- ICONS --- */
+.ico path, .ico circle, .ico rect, .ico polyline, .ico line {
+  stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* Print reset */
+@media print {
+  body { background: transparent; }
+  .sheet { box-shadow: none; }
+}

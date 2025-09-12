@@ -1,0 +1,103 @@
+{
+  "lang": "en",
+  "cv_label": "CURRICULUM VITAE",
+  "name": "LUKA CLAUDEWITZ",
+  "tagline": "BRIDGING TECH, CREATIVITY & EXECUTION",
+  "headshot": "CV files/Images/Luka headshot.png",
+  "contact": {
+    "phone": { "text": "28688343", "href": "tel:+4528688343" },
+    "email": { "text": "luka@claudewitz.dk", "href": "mailto:luka@claudewitz.dk" },
+    "website": { "text": "lukalike.com", "href": "https://lukalike.com" },
+    "location": "Copenhagen Ø"
+  },
+  "summary_title": "SUMMARY",
+  "summary": [
+    "With a background in IT coordination, creative strategy, and content development, I work at the intersection of digital structure and human relevance. My experience managing change projects for large clients like Arla and DSB has honed my ability to align stakeholders, simplify complexity, and drive reliable outcomes across teams and systems.",
+    "Holding a bachelor’s in Creative Communication and trained in SEO and digital marketing, I bring a strong foundation in crafting engaging, high‑quality content that performs. I combine this with practical experience using LLMs, automation tools, and light coding (Python, SQL) to streamline workflows and enhance content value. I’m curious, detail‑oriented, and driven by the belief that great content isn’t just compliant — it connects."
+  ],
+  "experience_title": "EXPERIENCE",
+  "experience": [
+    {
+      "employer": "Nord DDB Copenhagen",
+      "title": "Junior creative",
+      "period": "2024 – 2024",
+      "description": "Developed concepts and campaigns for both existing and new clients. Collaborated closely with creative teams to prepare presentations, focusing on cross-media campaigns, visual identity, and concept development."
+    },
+    {
+      "employer": "PONG",
+      "title": "Junior creative",
+      "period": "2023 – 2024",
+      "description": "Created campaign concepts rooted in data and audience insight. Collaborated with internal teams and clients to ensure brand-aligned messaging and creative strategy."
+    },
+    {
+      "employer": "Freelance",
+      "title": "Photographer",
+      "period": "2020 – 2021",
+      "description": "Portrait, fashion, and street photography with emphasis on lighting, composition, and post-production in Lightroom and Photoshop."
+    },
+    {
+      "employer": "Novo Nordisk IT",
+      "title": "Change Manager",
+      "period": "2013 – 2019",
+      "description": "Planned and executed complex infrastructure changes for enterprise clients, aligning stakeholders and communicating scope, expectations, and risks."
+    },
+    {
+      "employer": "ADmire ApS",
+      "title": "Quality and Support Coordinator",
+      "period": "2009 – 2013",
+      "description": "Led service operations with focus on structure, consistency, and user satisfaction. Drove process improvements and documentation quality."
+    },
+    {
+      "employer": "IBM Dublin",
+      "title": "Technical representative",
+      "period": "2008 – 2009",
+      "description": "Supported operational tech infrastructure across internal and external systems with troubleshooting and technical assistance."
+    }
+  ],
+  "education_title": "EDUCATION",
+  "education": [
+    {
+      "institution": "Bachelor in Visual Communication, DMJX",
+      "period": "2021 – 2024",
+      "description": "Structured approach to concept development bridging technology and communication."
+    },
+    {
+      "institution": "AP Degree in Sales and Marketing, Bigum&Co",
+      "period": "2019 – 2019",
+      "description": "Sales strategies, marketing principles, and digital communication techniques to drive business growth and brand awareness."
+    },
+    {
+      "institution": "Data and communication, TEC",
+      "period": "2009 – 2011",
+      "description": "Knowledge and application within data and software in communication systems, and network technologies."
+    }
+  ],
+  "skills_title": "SKILLS",
+  "skills": [
+    "Cross-functional coordination and collaboration",
+    "Applied use of AI, LLMs, and automation tools",
+    "SEO principles and digital content strategy",
+    "Project planning and delivery tracking",
+    "Structured documentation and alignment",
+    "Prompt engineering and generative workflows",
+    "User-centered thinking across platforms"
+  ],
+  "strengths_title": "STRENGTHS",
+  "strengths": [
+    {
+      "icon": "i-puzzle",
+      "title": "Technology-driven problem-solving",
+      "description": "Adept at translating user needs into effective, data-informed solutions and aligning cross-functional stakeholders."
+    },
+    {
+      "icon": "i-ai",
+      "title": "Applied AI literacy",
+      "description": "Hands-on experience applying LLMs and automation to accelerate research, delivery, and experimentation."
+    },
+    {
+      "icon": "i-heart",
+      "title": "Humanizing technology",
+      "description": "A focus on clarity and accessibility so systems and content serve both user experience and business outcomes."
+    }
+  ]
+}
