@@ -28,9 +28,11 @@ High‑Level Architecture
 Flow (Minimal Steps)
 1) Input company, title, JD, and optional rough notes.
 2) Initialize (optional): build session memory (roles timeline, allowed tool terms, portfolio site, style pointers).
-3) Generate first draft (auto‑retrieval + composition) with citations, angle (if eligible), and suggestion (optional, if additive).
-4) Iterate via chat (shorter/warmer/formal, EN/DA, swap/lock evidence).
-5) Export: Markdown + logs + debug.json (and later HTML on approval).
+3) Suggest Plan (optional, recommended): model browses your local `library/` via tools and inserts a short plan into Notes (focus points, suggested evidence, optional differentiator, cautions). Plan tone: Minimal/Guided/Expressive (Settings).
+4) Evidence Filter (optional): pick exactly which bullets/projects/achievements/skills to allow (Suggested vs All tabs). “Show selected only” gives a quick overview across both tabs.
+5) Generate Draft: two‑stage claims→compose, strictly from your allowed evidence; angle/suggestion only if additive.
+6) Refine Draft (optional): apply a small free‑text instruction with minimal changes (e.g., adjust tone, add a brief bridge).
+7) Export: Markdown + logs + debug.json.
 
 Grounding & Guardrails
 - Evidence‑gated claims: model must cite bullet/achievement IDs and sources.
@@ -46,6 +48,7 @@ Outputs & Naming
   - `retrieval_log.json`
   - `chat.jsonl`
   - `debug.json`
+  - Plan step: retrieval_log includes a `plan` step and tool calls; debug.json includes the plan text and model.
 
 Extensibility
 - Tabs/Views: add Resume and HTML Export tabs without changing core services.
@@ -56,6 +59,15 @@ Repo Layout (app layer)
 - `applications/` — per‑application session outputs.
 - `app/` — Tauri + React code (added in the next step).
 - `library/` — canonical dataset (existing; read‑only for the app).
+
+Key Features (current)
+- Suggest Plan: one‑click brainstorming that browses your local data and populates Notes. Plan tone configurable (Settings).
+- Evidence Filter: manual control of allowed evidence (Suggested vs All) + Skills (as training/familiarity). “Show selected only” summarizes across tabs.
+- Reset Session: clears inputs, memory, draft, logs, and filter state.
+- Refine Draft: one‑line instruction to apply minimal edits while preserving validated claims and footer policy.
+
+Portfolio Footer (policy)
+- If a project claim is used, footer becomes: “Please see more selected work at www.lukalike.com”. Otherwise: “www.lukalike.com”. Never “Portfolio available upon request”. No in‑paragraph URLs.
 
 See also
 - `docs/IMPLEMENTATION_PLAN.md` — milestones and acceptance criteria.

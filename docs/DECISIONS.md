@@ -60,3 +60,27 @@ Decisions (keep updated)
 015 — Angle + Suggestion
 - Status: Decided
 - Angle bridge: one sentence derived from validated AI/prototyping claims; context‑aware (copy/PM/UX/strategy/ops). Suggestion line: optional one sentence proposing a surprising, outcome‑focused tactic, only when additive and supported by claims; intensity configurable (Off/Subtle/Auto/Bold).
+
+016 — Suggest Plan (Pre‑compose)
+- Status: Decided
+- A separate LLM step with tool‑calling that browses the local `library/` and proposes a short, plain‑text plan (focus points, suggested evidence, optional differentiator, cautions). Plan tone: Minimal/Guided/Expressive (Settings). Plan is advisory; it does not relax guardrails.
+
+017 — Evidence Filter (Manual Control)
+- Status: Decided
+- User can constrain allowed evidence via a filter panel with Suggested (JD‑retrieved subset) and All (full library) tabs, plus skills (training/familiarity). “Show selected only” summarizes the union across tabs. Composition uses only the filtered set.
+
+018 — Innovation Gating (Strict)
+- Status: Decided
+- Use whole‑word `AI`/`LLM` and exact innovation terms to prevent false positives (e.g., “retail” no longer triggers AI). Allow operational projects (e.g., HOA responder) for Admin/CS.
+
+019 — Portfolio Footer Variant
+- Status: Decided
+- If a project claim is used, footer is “Please see more selected work at www.lukalike.com”; otherwise, plain “www.lukalike.com”. Never “Portfolio available upon request”.
+
+020 — Refine Draft (Minimal Edits)
+- Status: Decided
+- One‑line, user‑provided instruction applied with minimal changes; preserves validated claims/tense and footer/signature. Does not introduce new facts.
+
+021 — Persona/Observations (Planned)
+- Status: Pending
+- Add `identity/observations.yaml` capturing traits, value patterns, and micro‑bridges (non‑factual) to infuse voice without adding facts. Gate to one sentence and only when additive. To be discussed and integrated after Suggest Plan/Filter stabilize.

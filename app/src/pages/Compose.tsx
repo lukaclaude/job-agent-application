@@ -736,9 +736,10 @@ export default function Compose() {
         <div className="chat">
           {messages.map((m, i) => {
             const isUser = m.role === 'user'
+            // User = blue; Bot = green
             const style: any = isUser
-              ? { alignSelf:'flex-end', background:'#238636', color:'#ffffff', padding:'8px 10px', borderRadius:8, margin:'4px 0', maxWidth:'95%' }
-              : { alignSelf:'flex-start', background:'#1a1f24', color:'#e6edf3', padding:'8px 10px', borderRadius:8, margin:'4px 0', border:'1px solid #2a2f35', maxWidth:'95%' }
+              ? { alignSelf:'flex-end', background:'#1f6feb', color:'#ffffff', padding:'8px 10px', borderRadius:8, margin:'4px 0', maxWidth:'95%' }
+              : { alignSelf:'flex-start', background:'#238636', color:'#ffffff', padding:'8px 10px', borderRadius:8, margin:'4px 0', maxWidth:'95%' }
             return (
               <div key={i} style={style}>{m.content}</div>
             )

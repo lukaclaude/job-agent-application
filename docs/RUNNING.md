@@ -30,25 +30,34 @@ Prerequisites (macOS)
 - In the app: Settings → paste your OpenAI API key → Save
 - Model: gpt‑5 (default). If unavailable, the app auto‑falls back to gpt‑4o (shown in the header and debug.json)
 - Suggestion intensity: Subtle (default). Set Off to disable the one‑line tactic.
+- Plan tone (Suggest Plan): Minimal / Guided (default) / Expressive.
 - Keep "Grounded mode" on; leave language on auto‑detect
 
 5) Initialize (optional, recommended)
 - Click "Initialize" to load roles timeline, allowed tool terms, portfolio site, and style pointers into session memory
 
-6) Generate a draft
-- Compose tab → fill Company, Title, paste Job Description, add Notes (optional)
-- Click "Generate Draft"
-- Review Draft, Evidence Map, Validated Claims, and Debug on the right
+6) Suggest a plan (optional)
+- Click "Suggest Plan" to have the model browse your local library and insert a short plan into Notes (focus points, suggested evidence, optional differentiator, cautions). Adjust Notes if needed.
 
-7) Export
+7) Pick allowed evidence (optional)
+- Open Evidence Filter → load Suggested and/or All, then select bullets/projects/achievements and skills.
+- Use "Show selected only" to review picks across tabs; Apply Filter to lock selection.
+
+8) Generate a draft
+- Click "Generate Draft" — the draft uses only your allowed evidence. Review Draft, Evidence Map, Validated Claims, and Debug on the right.
+
+9) Export
 - Click "Export Draft" to create `applications/<title>-<company>-<YYYY-MM-DD>/`
+
+Utilities
+- Reset Session: clears inputs, memory, draft, logs, and filter selections (with confirmation panel under the header).
+- Refine Draft: type a short instruction to apply minimal edits without changing validated facts or footer policy.
 
 Notes
 - The model dynamically reads your `library/` via built‑in tools; nothing to upload.
-- "Quick Scan" shows raw matches; the generator uses deeper reads with category weighting.
-- Admin/CS roles will prioritize NNIT/ADmire; Copywriter roles will prioritize agency creative; PM roles prioritize NNIT.
+- Admin/CS roles prioritize NNIT/ADmire; Copywriter roles prioritize agency creative; PM roles prioritize NNIT; operational projects are allowed for Admin/CS.
 
 Troubleshooting
 - If the window stays blank, stop dev, then run `npm run build` once, then `npm run tauri:dev`.
 - If you see OpenAI/network errors, check your API key in Settings and internet access.
-- If drafts are too AI‑forward for Admin/CS roles, set Suggestion intensity to Off and try again.
+- If drafts are too AI‑forward for Admin/CS roles, set Suggestion intensity to Off and/or use the Evidence Filter to exclude creative/tech projects.

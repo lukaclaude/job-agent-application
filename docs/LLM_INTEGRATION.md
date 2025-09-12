@@ -17,12 +17,14 @@ Policy (prompted to the model)
 - Apply tone/structure from `writing/style.yaml`; respect novelty rules (rephrase; verbatim only for taglines/quotes).
 - Fetch only what you need; prefer targeted reads over full files. Use search to find likely sections.
 - Language: auto‑detect from JD; use Danish dash when `lang=da`.
+ - Innovation gating (Admin/CS): detect innovation terms strictly (whole‑word `AI`/`LLM`, exact `innovation/innovative/prototype/prototyping/automation`).
 
 Retrieval Strategy (hybrid)
 - Extract umbrellas/facets and aliases from JD using `taxonomy/tags.yaml` and `skills/skills.yaml`.
 - Match JD keywords to role bullets, achievements, and projects; include phrasing cues (claims/proofs) for style guidance only.
-- Rank evidence by JD relevance + recency + explicit matches; deduplicate overlapping proof.
+- Rank evidence by JD relevance + recency + explicit matches; deduplicate overlapping proof. Minor stopword filtering reduces generic JD inflation.
 - Copywriter bias: when JD signals copy/brand/story/campaign/tone-of-voice/creative, boost bullets from agency/creative roles (Nord DDB, Pong; or roles with `functions: [creative]`) and prefer at least one agency experience claim when available. For projects, boost creative portfolio items (e.g., `chili-med-ild`, `karen-volf`, `smag`, `damn-good-coffee`).
+- Admin/CS gating: deprioritize creative/tech projects unless JD invites innovation; allow operational projects like `hoa-ai-responder` for Admin/CS.
 
 Outputs
 - `cover_letter.md` (draft)
@@ -34,9 +36,11 @@ Prompting & Composition
 - Claims JSON → per‑claim validation (tense, tool provenance) → compose strictly from validated claims.
 - Angle bridge: one‑sentence differentiator derived from validated AI/prototyping claims; context‑aware (Copy/PM/UX/Strategy/Ops); inserts after the most relevant proof; no new facts.
 - Suggestion line: optional one‑sentence tactic (surprising but practical), chosen from a small tactic library per context (copy/PM/UX/strategy/ops), only when claims support it and JD doesn’t already ask for it; intensity is configurable (Off/Subtle/Auto/Bold).
+- Suggest Plan (pre‑compose): separate system prompt with tool‑calling that browses `library/` and returns a short, plain‑text plan to seed the Notes field. Plan tone: Minimal/Guided/Expressive.
 
 Logging
 - Every tool call recorded to `retrieval_log.json` with timestamp, args, and brief reason.
+ - Suggest Plan adds a `plan` entry and logs its tool calls; debug.json captures the plan text and model.
 
 Provider
 - ChatGPT (OpenAI) with function/tool calling.
@@ -44,5 +48,6 @@ Provider
 - Model selection: default `gpt-5` with automatic fallback to `gpt-4o` if unavailable; actual model used is shown in UI and recorded in `debug.json`.
 
 Portfolio Linking Policy
-- No in‑paragraph URLs. The composer adds a single site line under the signature if `portfolio_site` is present (e.g., `www.lukalike.com`).
-- If the JD explicitly requests a portfolio/work samples/showreel, the composer includes a brief in‑body textual mention (no URL) and still adds the site under the signature.
+- No in‑paragraph URLs.
+- If a project claim is used, footer is: “Please see more selected work at www.lukalike.com”. Otherwise: “www.lukalike.com”.
+- If the JD explicitly requests a portfolio/work samples/showreel, include a brief in‑body textual mention (no URL) and still add the footer site line.

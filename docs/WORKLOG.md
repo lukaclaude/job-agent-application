@@ -29,3 +29,15 @@ Legend: [ ] pending, [~] in progress, [x] done
 - [x] Suggestion engine with tactic library; intensity setting (Off/Subtle/Auto/Bold)
 - [x] Portfolio policy: no in‑paragraph URLs; add site under signature; in‑body mention only if JD requests portfolio
 - [x] Docs updated (README, LLM_INTEGRATION, DECISIONS, EXPORTS, RUNNING)
+ - [x] Strict innovation detection (whole‑word AI/LLM; exact innovation terms); prevent "retail" false positives
+ - [x] Admin/CS allowlist for operational projects (e.g., HOA responder)
+ - [x] Minor JD stopword filtering to reduce generic overlap
+ - [x] Suggest Plan feature (tool‑browsing; Plan tone setting); plan logged
+ - [x] Evidence Filter (Suggested vs All tabs, Skills, Show selected only, selection sync)
+ - [x] Reset Session (full clear with confirmation panel)
+ - [x] Refine Draft (minimal edits, preserves validated claims and footer)
+ - [x] Portfolio footer variant: "selected work" when projects are cited; otherwise plain site; sanitizer removes bad variants
+ - [x] Dark‑themed filter UI and chat bubbles (green user, dark assistant)
+
+Next (pending)
+- [ ] Persona/Observations: add `identity/observations.yaml` (traits, value patterns, micro‑bridges). Gate to one sentence, evidence‑neutral, additive only.
