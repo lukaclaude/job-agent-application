@@ -46,8 +46,25 @@ export default function Compose() {
   const [allSkills, setAllSkills] = useState<{id:string; name?:string}[]|null>(null)
   const [selSkills, setSelSkills] = useState<Record<string, boolean>>({})
   const [evidenceSearch, setEvidenceSearch] = useState<string>('')
+  const [showSelectedOnly, setShowSelectedOnly] = useState<boolean>(false)
+  const [collapsedGroupsSuggested, setCollapsedGroupsSuggested] = useState<Record<string, boolean>>({})
+  const [collapsedGroupsAll, setCollapsedGroupsAll] = useState<Record<string, boolean>>({})
   const [confirmResetOpen, setConfirmResetOpen] = useState<boolean>(false)
   const disabled = useMemo(()=>!(company && title && jd), [company,title,jd])
+
+  // Selection sync helpers (keep selections consistent across tabs)
+  function setBulletSelected(id: string, checked: boolean, source: 'suggested'|'all') {
+    setSelBullets(prev => ({ ...prev, [id]: checked }))
+    setSelAllBullets(prev => ({ ...prev, [id]: source==='suggested' ? (checked || prev[id]) : checked }))
+  }
+  function setProjectSelected(id: string, checked: boolean, source: 'suggested'|'all') {
+    setSelProjs(prev => ({ ...prev, [id]: checked }))
+    setSelAllProjs(prev => ({ ...prev, [id]: source==='suggested' ? (checked || prev[id]) : checked }))
+  }
+  function setAchievementSelected(id: string, checked: boolean, source: 'suggested'|'all') {
+    setSelAchs(prev => ({ ...prev, [id]: checked }))
+    setSelAllAchs(prev => ({ ...prev, [id]: source==='suggested' ? (checked || prev[id]) : checked }))
+  }
 
   async function suggestPlan() {
     if (disabled) return
@@ -329,6 +346,28 @@ export default function Compose() {
     setSelBullets(bSel)
   }
 
+  function toggleGroupCollapse(mapSetter: (v: Record<string, boolean>)=>void, current: Record<string, boolean>, key: string) {
+    mapSetter({ ...current, [key]: !current[key] })
+  }
+
+  function groupBulletsByOrg(list: any[]): Record<string, any[]> {
+    const groups: Record<string, any[]> = {}
+    for (const b of list || []) {
+      const org = String(b.org || 'Other')
+      if (!groups[org]) groups[org] = []
+      groups[org].push(b)
+    }
+    return groups
+  }
+
+  function selectionSummary() {
+    const sb = Object.values(selBullets).filter(Boolean).length + Object.values(selAllBullets).filter(Boolean).length
+    const sp = Object.values(selProjs).filter(Boolean).length + Object.values(selAllProjs).filter(Boolean).length
+    const sa = Object.values(selAchs).filter(Boolean).length + Object.values(selAllAchs).filter(Boolean).length
+    const sk = Object.values(selSkills).filter(Boolean).length
+    return `Selected — Bullets: ${sb} • Projects: ${sp} • Achievements: ${sa} • Skills: ${sk}`
+  }
+
   function applyFilter() {
     if (!rawEvidence) return
     setFilterActive(true)
@@ -507,7 +546,7 @@ export default function Compose() {
           </div>
         </div>
 
-      <div className="filter-panel" style={{marginTop:12, padding:12, border:'1px solid #eee', borderRadius:8}}>
+      <div className="filter-panel" style={{marginTop:12, padding:12, border:'1px solid #2a2f35', borderRadius:8, background:'#141517', color:'#e6edf3'}}>
         <div style={{display:'flex', justifyContent:'space-between', alignItems:'center'}}>
           <strong>Evidence Filter (optional)</strong>
           <button onClick={()=>setFilterOpen(!filterOpen)}>{filterOpen ? 'Hide' : 'Show'}</button>
@@ -515,18 +554,33 @@ export default function Compose() {
         {filterOpen && (
           <div style={{marginTop:8}}>
             <div style={{display:'flex', gap:8, alignItems:'center', marginBottom:8}}>
-              <button onClick={()=>setFilterTab('suggested')} disabled={filterTab==='suggested'}>Suggested</button>
-              <button onClick={()=>setFilterTab('all')} disabled={filterTab==='all'}>All</button>
-              <input value={evidenceSearch} onChange={e=>setEvidenceSearch(e.target.value)} placeholder="Search evidence…" style={{flex:1}} />
+              <button onClick={()=>setFilterTab('suggested')} disabled={filterTab==='suggested'}
+                style={{
+                  border:'1px solid #3a3f45',
+                  background: filterTab==='suggested' ? '#2d333b' : '#22272e',
+                  color:'#e6edf3', borderRadius:6, padding:'6px 10px'
+                }}>Suggested</button>
+              <button onClick={()=>setFilterTab('all')} disabled={filterTab==='all'}
+                style={{
+                  border:'1px solid #3a3f45',
+                  background: filterTab==='all' ? '#2d333b' : '#22272e',
+                  color:'#e6edf3', borderRadius:6, padding:'6px 10px'
+                }}>All</button>
+              <input value={evidenceSearch} onChange={e=>setEvidenceSearch(e.target.value)} placeholder="Search evidence…"
+                style={{flex:1, background:'#0f1214', color:'#e6edf3', border:'1px solid #2a2f35', borderRadius:6, padding:'6px 8px'}} />
+              <label style={{whiteSpace:'nowrap'}}>
+                <input type="checkbox" checked={showSelectedOnly} onChange={e=>setShowSelectedOnly(e.target.checked)} /> Show selected only
+              </label>
             </div>
+            <div style={{fontSize:12, opacity:.8, marginBottom:6}}>{selectionSummary()}</div>
             {filterTab==='suggested' && (
               !rawEvidence ? (
                 <button onClick={loadEvidenceForFilter} disabled={disabled || busy}>Load Suggested</button>
               ) : (
                 <div>
                   <div style={{margin:'8px 0'}}>
-                    <button onClick={quickToggleOnlyAdminNNIT} style={{marginRight:8}}>Only ADmire/NNIT</button>
-                    <button onClick={()=>{ const pSel:any = {}; for (const p of (rawEvidence.projects||[])) pSel[p.id]=false; setSelProjs((old)=>({ ...old, ...pSel })) }} style={{marginRight:8}}>Hide Projects</button>
+                    <button onClick={quickToggleOnlyAdminNNIT} style={{marginRight:8, border:'1px solid #3a3f45', background:'#22272e', color:'#e6edf3', borderRadius:6, padding:'4px 8px'}}>Only ADmire/NNIT</button>
+                    <button onClick={()=>{ const pSel:any = {}; for (const p of (rawEvidence.projects||[])) pSel[p.id]=false; setSelProjs((old)=>({ ...old, ...pSel })) }} style={{marginRight:8, border:'1px solid #3a3f45', background:'#22272e', color:'#e6edf3', borderRadius:6, padding:'4px 8px'}}>Hide Projects</button>
                     <label style={{marginLeft:8}}>
                       <input type="checkbox" checked={includeEducation} onChange={e=>setIncludeEducation(e.target.checked)} /> Include Education
                     </label>
@@ -534,29 +588,57 @@ export default function Compose() {
                   <div className="grid" style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap:12}}>
                     <div>
                       <div style={{fontWeight:600}}>Experience Bullets</div>
-                      {(rawEvidence.experience_bullets||[])
-                        .filter((b:any)=> (b.text||'').toLowerCase().includes(evidenceSearch.toLowerCase()) || (b.org||'').toLowerCase().includes(evidenceSearch.toLowerCase()))
-                        .map((b:any)=> (
-                        <label key={b.id} style={{display:'block'}}>
-                          <input type="checkbox" checked={!!selBullets[b.id]} onChange={e=>setSelBullets({...selBullets, [b.id]: e.target.checked})} /> {b.org || ''} — {b.text.slice(0,80)}{b.text.length>80?'…':''}
-                        </label>
+                      {Object.entries(groupBulletsByOrg((rawEvidence.experience_bullets||[])
+                        .filter((b:any)=> {
+                          const textMatch = (b.text||'').toLowerCase().includes(evidenceSearch.toLowerCase()) || (b.org||'').toLowerCase().includes(evidenceSearch.toLowerCase())
+                          const sel = !!selBullets[b.id] || !!selAllBullets[b.id]
+                          return textMatch && (!showSelectedOnly || sel)
+                        })
+                      )).map(([org, items]: any) => (
+                        <div key={org} style={{margin:'6px 0 10px 0', border:'1px solid #2a2f35', borderRadius:6, background:'#0f1214'}}>
+                          <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', padding:'6px 8px', background:'#1a1f24', color:'#e6edf3', borderBottom:'1px solid #2a2f35'}}>
+                            <span style={{fontWeight:600, color:'#e6edf3'}}>{org} <span style={{fontWeight:400, opacity:.7}}>({items.filter((b:any)=>!!selBullets[b.id]).length}/{items.length})</span></span>
+                            <div>
+                              <button onClick={()=>{ const m={...selBullets}; for (const b of items) m[b.id]=true; setSelBullets(m) }} style={{marginRight:6, border:'1px solid #3a3f45', background:'#22272e', color:'#e6edf3', borderRadius:4}}>All</button>
+                              <button onClick={()=>{ const m={...selBullets}; for (const b of items) m[b.id]=false; setSelBullets(m) }} style={{border:'1px solid #3a3f45', background:'#22272e', color:'#e6edf3', borderRadius:4}}>None</button>
+                              <button onClick={()=> toggleGroupCollapse(setCollapsedGroupsSuggested, collapsedGroupsSuggested, org)} style={{marginLeft:6, border:'1px solid #3a3f45', background:'#22272e', color:'#e6edf3', borderRadius:4}}>{collapsedGroupsSuggested[org]?'Expand':'Collapse'}</button>
+                            </div>
+                          </div>
+                          {!collapsedGroupsSuggested[org] && (
+                            <div style={{padding:'6px 8px', color:'#e6edf3'}}>
+                              {items.map((b:any)=> (
+                                <label key={b.id} style={{display:'block'}}>
+                                  <input type="checkbox" checked={!!selBullets[b.id]} onChange={e=>setBulletSelected(b.id, e.target.checked, 'suggested')} /> {b.text.slice(0,100)}{b.text.length>100?'…':''}
+                                </label>
+                              ))}
+                            </div>
+                          )}
+                        </div>
                       ))}
                     </div>
                     <div>
                       <div style={{fontWeight:600}}>Projects</div>
                       {(rawEvidence.projects||[])
-                        .filter((p:any)=> (p.title||'').toLowerCase().includes(evidenceSearch.toLowerCase()) || (p.text||'').toLowerCase().includes(evidenceSearch.toLowerCase()))
+                        .filter((p:any)=> {
+                          const textMatch = (p.title||'').toLowerCase().includes(evidenceSearch.toLowerCase()) || (p.text||'').toLowerCase().includes(evidenceSearch.toLowerCase())
+                          const sel = !!selProjs[p.id] || !!selAllProjs[p.id]
+                          return textMatch && (!showSelectedOnly || sel)
+                        })
                         .map((p:any)=> (
                         <label key={p.id} style={{display:'block'}}>
-                          <input type="checkbox" checked={!!selProjs[p.id]} onChange={e=>setSelProjs({...selProjs, [p.id]: e.target.checked})} /> {p.title || p.id} — {p.text.slice(0,80)}{p.text.length>80?'…':''}
+                          <input type="checkbox" checked={!!selProjs[p.id]} onChange={e=>setProjectSelected(p.id, e.target.checked, 'suggested')} /> {p.title || p.id} — {p.text.slice(0,100)}{p.text.length>100?'…':''}
                         </label>
                       ))}
                       <div style={{fontWeight:600, marginTop:8}}>Achievements</div>
                       {(rawEvidence.achievements||[])
-                        .filter((a:any)=> (a.title||'').toLowerCase().includes(evidenceSearch.toLowerCase()) || (a.text||'').toLowerCase().includes(evidenceSearch.toLowerCase()))
+                        .filter((a:any)=> {
+                          const textMatch = (a.title||'').toLowerCase().includes(evidenceSearch.toLowerCase()) || (a.text||'').toLowerCase().includes(evidenceSearch.toLowerCase())
+                          const sel = !!selAchs[a.id] || !!selAllAchs[a.id]
+                          return textMatch && (!showSelectedOnly || sel)
+                        })
                         .map((a:any)=> (
                         <label key={a.id} style={{display:'block'}}>
-                          <input type="checkbox" checked={!!selAchs[a.id]} onChange={e=>setSelAchs({...selAchs, [a.id]: e.target.checked})} /> {a.title || a.id}
+                          <input type="checkbox" checked={!!selAchs[a.id]} onChange={e=>setAchievementSelected(a.id, e.target.checked, 'suggested')} /> {a.title || a.id}
                         </label>
                       ))}
                     </div>
@@ -566,40 +648,72 @@ export default function Compose() {
             )}
             {filterTab==='all' && (
               !allEvidence ? (
-                <button onClick={loadAllEvidence} disabled={disabled || busy}>Load All</button>
+                <button onClick={loadAllEvidence} disabled={disabled || busy} style={{border:'1px solid #3a3f45', background:'#22272e', color:'#e6edf3', borderRadius:6, padding:'6px 10px'}}>Load All</button>
               ) : (
                 <div>
                   <div className="grid" style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap:12}}>
                     <div>
                       <div style={{fontWeight:600}}>Experience Bullets (All)</div>
-                      {(allEvidence.experience_bullets||[])
-                        .filter((b:any)=> (b.text||'').toLowerCase().includes(evidenceSearch.toLowerCase()) || (b.org||'').toLowerCase().includes(evidenceSearch.toLowerCase()))
-                        .map((b:any)=> (
-                        <label key={b.id} style={{display:'block'}}>
-                          <input type="checkbox" checked={!!selAllBullets[b.id]} onChange={e=>setSelAllBullets({...selAllBullets, [b.id]: e.target.checked})} /> {b.org || ''} — {b.text.slice(0,80)}{b.text.length>80?'…':''}
-                        </label>
+                      {Object.entries(groupBulletsByOrg((allEvidence.experience_bullets||[])
+                        .filter((b:any)=> {
+                          const textMatch = (b.text||'').toLowerCase().includes(evidenceSearch.toLowerCase()) || (b.org||'').toLowerCase().includes(evidenceSearch.toLowerCase())
+                          const sel = !!selAllBullets[b.id] || !!selBullets[b.id]
+                          return textMatch && (!showSelectedOnly || sel)
+                        })
+                      )).map(([org, items]: any) => (
+                        <div key={org} style={{margin:'6px 0 10px 0', border:'1px solid #2a2f35', borderRadius:6, background:'#0f1214'}}>
+                          <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', padding:'6px 8px', background:'#1a1f24', color:'#e6edf3', borderBottom:'1px solid #2a2f35'}}>
+                            <span style={{fontWeight:600, color:'#e6edf3'}}>{org} <span style={{fontWeight:400, opacity:.7}}>({items.filter((b:any)=>!!selAllBullets[b.id]).length}/{items.length})</span></span>
+                            <div>
+                              <button onClick={()=>{ const m={...selAllBullets}; for (const b of items) m[b.id]=true; setSelAllBullets(m) }} style={{marginRight:6, border:'1px solid #3a3f45', background:'#22272e', color:'#e6edf3', borderRadius:4}}>All</button>
+                              <button onClick={()=>{ const m={...selAllBullets}; for (const b of items) m[b.id]=false; setSelAllBullets(m) }} style={{border:'1px solid #3a3f45', background:'#22272e', color:'#e6edf3', borderRadius:4}}>None</button>
+                              <button onClick={()=> toggleGroupCollapse(setCollapsedGroupsAll, collapsedGroupsAll, org)} style={{marginLeft:6, border:'1px solid #3a3f45', background:'#22272e', color:'#e6edf3', borderRadius:4}}>{collapsedGroupsAll[org]?'Expand':'Collapse'}</button>
+                            </div>
+                          </div>
+                          {!collapsedGroupsAll[org] && (
+                            <div style={{padding:'6px 8px', color:'#e6edf3'}}>
+                              {items.map((b:any)=> (
+                                <label key={b.id} style={{display:'block'}}>
+                                  <input type="checkbox" checked={!!selAllBullets[b.id]} onChange={e=>setBulletSelected(b.id, e.target.checked, 'all')} /> {b.text.slice(0,100)}{b.text.length>100?'…':''}
+                                </label>
+                              ))}
+                            </div>
+                          )}
+                        </div>
                       ))}
                     </div>
                     <div>
                       <div style={{fontWeight:600}}>Projects (All)</div>
                       {(allEvidence.projects||[])
-                        .filter((p:any)=> (p.title||'').toLowerCase().includes(evidenceSearch.toLowerCase()) || (p.text||'').toLowerCase().includes(evidenceSearch.toLowerCase()))
+                        .filter((p:any)=> {
+                          const textMatch = (p.title||'').toLowerCase().includes(evidenceSearch.toLowerCase()) || (p.text||'').toLowerCase().includes(evidenceSearch.toLowerCase())
+                          const sel = !!selAllProjs[p.id] || !!selProjs[p.id]
+                          return textMatch && (!showSelectedOnly || sel)
+                        })
                         .map((p:any)=> (
                         <label key={p.id} style={{display:'block'}}>
-                          <input type="checkbox" checked={!!selAllProjs[p.id]} onChange={e=>setSelAllProjs({...selAllProjs, [p.id]: e.target.checked})} /> {p.title || p.id} — {p.text.slice(0,80)}{p.text.length>80?'…':''}
+                          <input type="checkbox" checked={!!selAllProjs[p.id]} onChange={e=>setProjectSelected(p.id, e.target.checked, 'all')} /> {p.title || p.id} — {p.text.slice(0,100)}{p.text.length>100?'…':''}
                         </label>
                       ))}
                       <div style={{fontWeight:600, marginTop:8}}>Achievements (All)</div>
                       {(allEvidence.achievements||[])
-                        .filter((a:any)=> (a.title||'').toLowerCase().includes(evidenceSearch.toLowerCase()) || (a.text||'').toLowerCase().includes(evidenceSearch.toLowerCase()))
+                        .filter((a:any)=> {
+                          const textMatch = (a.title||'').toLowerCase().includes(evidenceSearch.toLowerCase()) || (a.text||'').toLowerCase().includes(evidenceSearch.toLowerCase())
+                          const sel = !!selAllAchs[a.id] || !!selAchs[a.id]
+                          return textMatch && (!showSelectedOnly || sel)
+                        })
                         .map((a:any)=> (
                         <label key={a.id} style={{display:'block'}}>
-                          <input type="checkbox" checked={!!selAllAchs[a.id]} onChange={e=>setSelAllAchs({...selAllAchs, [a.id]: e.target.checked})} /> {a.title || a.id}
+                          <input type="checkbox" checked={!!selAllAchs[a.id]} onChange={e=>setAchievementSelected(a.id, e.target.checked, 'all')} /> {a.title || a.id}
                         </label>
                       ))}
                       <div style={{fontWeight:600, marginTop:8}}>Skills (training/familiarity)</div>
                       {(allSkills||[])
-                        .filter((s:any)=> (s.name||'').toLowerCase().includes(evidenceSearch.toLowerCase()) || (s.id||'').toLowerCase().includes(evidenceSearch.toLowerCase()))
+                        .filter((s:any)=> {
+                          const textMatch = (s.name||'').toLowerCase().includes(evidenceSearch.toLowerCase()) || (s.id||'').toLowerCase().includes(evidenceSearch.toLowerCase())
+                          const sel = !!selSkills[s.id]
+                          return textMatch && (!showSelectedOnly || sel)
+                        })
                         .map((s:any)=> (
                         <label key={s.id} style={{display:'block'}}>
                           <input type="checkbox" checked={!!selSkills[s.id]} onChange={e=>setSelSkills({...selSkills, [s.id]: e.target.checked})} /> {s.name || s.id}
@@ -611,18 +725,24 @@ export default function Compose() {
               )
             )}
             <div style={{marginTop:8}}>
-              <button onClick={applyFilter} style={{marginRight:8}}>Apply Filter</button>
-              <button onClick={clearFilter}>Clear Filter</button>
-              {filterActive && <span style={{marginLeft:8, color:'#0a0'}}>Active</span>}
+              <button onClick={applyFilter} style={{marginRight:8, border:'1px solid #3a3f45', background:'#2d333b', color:'#e6edf3', borderRadius:6, padding:'6px 10px'}}>Apply Filter</button>
+              <button onClick={clearFilter} style={{border:'1px solid #3a3f45', background:'#22272e', color:'#e6edf3', borderRadius:6, padding:'6px 10px'}}>Clear Filter</button>
+              {filterActive && <span style={{marginLeft:8, color:'#4ade80'}}>Active</span>}
             </div>
           </div>
         )}
       </div>
 
         <div className="chat">
-          {messages.map((m, i) => (
-            <div key={i} className={`msg ${m.role==='user'?'user':'bot'}`}>{m.content}</div>
-          ))}
+          {messages.map((m, i) => {
+            const isUser = m.role === 'user'
+            const style: any = isUser
+              ? { alignSelf:'flex-end', background:'#238636', color:'#ffffff', padding:'8px 10px', borderRadius:8, margin:'4px 0', maxWidth:'95%' }
+              : { alignSelf:'flex-start', background:'#1a1f24', color:'#e6edf3', padding:'8px 10px', borderRadius:8, margin:'4px 0', border:'1px solid #2a2f35', maxWidth:'95%' }
+            return (
+              <div key={i} style={style}>{m.content}</div>
+            )
+          })}
         </div>
       </div>
       <div className="right">
