@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cover Letter</title>
+  <link rel="stylesheet" href="../assets/styles/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="sheet">
+    <header class="letter-header">
+      <div class="sender-info">
+        <div class="sender-name">{{SENDER_NAME}}</div>
+        <div class="sender-details">{{SENDER_DETAILS}}</div>
+      </div>
+    </header>
+    <main class="letter-main-content">
+      <div class="recipient-info">
+        <strong>{{RECIPIENT_NAME}}</strong><br>
+        {{RECIPIENT_COMPANY}}<br>
+        {{RECIPIENT_ADDRESS}}
+      </div>
+      <div class="letter-date">{{DATE}}</div>
+      <div class="letter-body">
+        {{LETTER_BODY}}
+      </div>
+    </main>
+  </div>
+</body>
+</html>

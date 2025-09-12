@@ -177,8 +177,6 @@ p, li, .desc { hyphens: auto; }
 .ico-contact { width: 11pt; height: 11pt; margin-right: 2mm; color: var(--side-icon); }
 .ico-bullet { width: 11pt; height: 11pt; margin-right: 3mm; color: var(--side-icon); }
 
-/* Fallback for browsers without CSS masks (e.g., strict readers) */
-/* (Old mask-based icon fallback removed; using inline SVG icons now) */
 
 .section { margin-bottom: 6.2mm; }
 
@@ -284,3 +282,35 @@ p, li, .desc { hyphens: auto; }
 
 /* Divider */
 .divider { height: 0; border-top: 1px solid #e0e5ee; margin: 6mm 0; }
+
+/* --- Cover Letter Specific Styles --- */
+.cover-letter-sheet .sheet__grid {
+  grid-template-columns: 124mm 86mm;
+}
+.letter-main {
+  padding: 14mm;
+}
+.letter-date {
+  text-align: right;
+  margin-bottom: 10mm;
+  color: var(--main-muted);
+}
+.letter-content {
+  white-space: pre-wrap; /* To respect newlines from JSON */
+  font-size: 10pt;
+  line-height: 1.6;
+}
+.sidebar .sender-info p,
+.sidebar .recipient-info p {
+  line-height: 1.5;
+  font-size: 9.5pt;
+}
+.sidebar .sender-info a,
+.sidebar .recipient-info a {
+  color: var(--side-body);
+  text-decoration: none;
+}
+.sidebar .sender-info a:hover,
+.sidebar .recipient-info a:hover {
+  color: var(--accent);
+}

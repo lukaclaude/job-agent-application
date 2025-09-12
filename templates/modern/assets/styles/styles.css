@@ -121,5 +121,39 @@ html, body {
 .education .period { font-family: var(--font-mono); font-size: 8pt; color: var(--muted-text-color); flex-shrink: 0; margin-left: 2mm; }
 .education .description { font-size: 8.5pt; margin-top: 0.5mm; }
 
+/* --- Cover Letter Specific Styles --- */
+.letter-header {
+  text-align: center;
+  padding-bottom: 8mm;
+  border-bottom: 1px dotted var(--muted-text-color);
+  margin-bottom: 10mm;
+}
+.sender-name {
+  font-family: var(--font-mono);
+  font-size: 18pt;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 1mm;
+}
+.sender-details {
+  font-size: 9pt;
+  color: var(--muted-text-color);
+}
+.letter-main-content {
+  font-size: 10pt;
+  line-height: 1.6;
+}
+.recipient-info {
+  margin-bottom: 10mm;
+}
+.letter-date {
+  margin-bottom: 10mm;
+  font-style: italic;
+  color: var(--muted-text-color);
+}
+.letter-body {
+  white-space: pre-wrap;
+}
+
 /* Print reset */
 @media print { body { background: transparent; } .sheet { box-shadow: none; } }

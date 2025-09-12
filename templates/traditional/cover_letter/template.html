@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="{{LANG}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cover Letter</title>
+    <link rel="stylesheet" href="../assets/styles/styles.css" />
+  </head>
+  <body>
+    <div class="sheet cover-letter-sheet">
+      <div class="sheet__grid">
+        <main class="main letter-main">
+          <div class="letter-body">
+            <div class="letter-date">{{DATE}}</div>
+            <div class="letter-content">{{LETTER_BODY}}</div>
+          </div>
+        </main>
+        <aside class="sidebar">
+          <section class="section sender-info">
+            <h2 class="section-title">FROM</h2>
+            <p>
+              <strong>{{SENDER_NAME}}</strong><br>
+              {{SENDER_ADDRESS_LINE_1}}<br>
+              {{SENDER_ADDRESS_LINE_2}}<br>
+              {{SENDER_PHONE}}<br>
+              <a href="mailto:{{SENDER_EMAIL}}">{{SENDER_EMAIL}}</a><br>
+              <a href="https://{{SENDER_WEBSITE}}" target="_blank">{{SENDER_WEBSITE}}</a>
+            </p>
+          </section>
+          <section class="section recipient-info">
+            <h2 class="section-title">TO</h2>
+            <p>
+              <strong>{{RECIPIENT_NAME}}</strong><br>
+              {{RECIPIENT_TITLE}}<br>
+              {{RECIPIENT_COMPANY}}<br>
+              {{RECIPIENT_ADDRESS}}
+            </p>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "lang": "en",
+  "sender_info": {
+    "name": "Luka Claudewitz",
+    "address": "Some Street 123, 4th floor, 2100 Copenhagen Ø",
+    "phone": "+45 28688343",
+    "email": "luka@claudewitz.dk",
+    "website": "lukalike.com"
+  },
+  "recipient_info": {
+    "name": "{{RECIPIENT_NAME}}",
+    "title": "{{RECIPIENT_TITLE}}",
+    "company": "{{COMPANY_NAME}}",
+    "address": "{{COMPANY_ADDRESS}}"
+  },
+  "date": "{{DATE}}",
+  "letter_body": "Lorem ipsum dolor sit amet,\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas diam lorem, consequat id nisi et, luctus molestie purus. Maecenas convallis dictum metus sit amet ornare. Nunc vitae dignissim ipsum, eget placerat est. In et risus eu diam rutrum finibus eu quis elit. Maecenas vitae neque placerat, egestas sem eget, varius mauris. Praesent congue at nisi non tincidunt. Aliquam augue velit, tincidunt vitae lobortis at, molestie rhoncus sem.\n\nAliquam erat volutpat. Cras vitae bibendum massa, id lacinia nisi. Morbi quis nisi nisl. Nunc sed tortor sed augue eleifend iaculis. Integer consequat posuere turpis sed ornare. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Pellentesque vitae magna tempus, porttitor quam sodales, consequat sem. Praesent nibh augue, rhoncus ac malesuada id, tincidunt in tellus. Nulla ultricies lacus lacinia neque volutpat, ac porta eros lacinia. Morbi accumsan a justo a elementum. Nullam id justo nisi.\n\nNulla facilisi. Curabitur vulputate justo lacus, sed posuere urna sodales vel. Morbi imperdiet condimentum nulla condimentum sagittis. Donec erat est, vestibulum sed quam id, euismod lacinia ante. Maecenas at semper justo. Sed lectus augue, dignissim a libero ac, luctus vulputate nunc. Vivamus efficitur et mi nec tincidunt. Nulla ut nisi posuere, imperdiet lectus vitae, imperdiet tellus. Pellentesque id ante velit. Etiam sed facilisis nisi. Proin sit amet ultricies dui. Duis id lectus et lacus faucibus sollicitudin in vitae massa. Praesent mattis lacus sit amet ligula tincidunt rhoncus. Suspendisse maximus lacus eu nisl aliquam, eu euismod mauris venenatis.\n\nVestibulum id sagittis risus. Quisque accumsan rutrum iaculis. Nunc egestas sapien sit amet consectetur varius. In bibendum lorem et egestas porta. Cras a nunc at ipsum porta ultricies vitae vitae nisi. Aliquam rutrum leo et ullamcorper vestibulum. Proin tincidunt neque velit, sed iaculis metus ornare ac.\n\nMauris tincidunt mauris vitae libero porttitor, ac lobortis leo luctus. Proin condimentum, turpis mollis venenatis fringilla, dolor metus porttitor nisi, id placerat diam leo at dui. Maecenas at nunc maximus, consectetur lacus quis, iaculis erat. Nulla nec tincidunt lacus. Nulla vehicula, ex vitae consectetur consequat, elit massa feugiat lorem, malesuada aliquam ex orci vitae nunc. In sit amet semper massa. Integer semper tincidunt mi vitae iaculis. Mauris consectetur, enim nec commodo finibus, velit odio dapibus nunc, a pellentesque quam magna ut lorem.\n\nLorem ipsum dolor sit amet.\n\nLorem,\nLorem ipsum dolor"
+}
