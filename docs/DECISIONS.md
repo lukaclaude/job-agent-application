@@ -56,3 +56,7 @@ Decisions (keep updated)
 014 — Portfolio Links
 - Status: Decided
 - If a project claim has `portfolio_link`, include a concise parenthetical link on first mention; otherwise, optionally add a single "Selected work: <portfolio_site>" at the end for creative/technical roles.
+
+015 — Angle + Suggestion
+- Status: Decided
+- Angle bridge: one sentence derived from validated AI/prototyping claims; context‑aware (copy/PM/UX/strategy/ops). Suggestion line: optional one sentence proposing a surprising, outcome‑focused tactic, only when additive and supported by claims; intensity configurable (Off/Subtle/Auto/Bold).

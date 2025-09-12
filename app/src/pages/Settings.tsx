@@ -5,6 +5,7 @@ export default function Settings() {
   const [strictMode, setStrictMode] = useState(true)
   const [languageAuto, setLanguageAuto] = useState(true)
   const [model, setModel] = useState('gpt-5')
+  const [suggestionIntensity, setSuggestionIntensity] = useState<'off'|'subtle'|'bold'|'auto'>('subtle')
 
   useEffect(() => {
     const saved = localStorage.getItem('settings')
@@ -14,11 +15,12 @@ export default function Settings() {
       setStrictMode(s.strictMode ?? true)
       setLanguageAuto(s.languageAuto ?? true)
       setModel(s.model ?? 'gpt-5')
+      setSuggestionIntensity(s.suggestionIntensity ?? 'subtle')
     }
   }, [])
 
   function save() {
-    localStorage.setItem('settings', JSON.stringify({ apiKey, strictMode, languageAuto, model }))
+    localStorage.setItem('settings', JSON.stringify({ apiKey, strictMode, languageAuto, model, suggestionIntensity }))
     alert('Saved settings')
   }
 
@@ -47,6 +49,15 @@ export default function Settings() {
           <option value="gpt-5">gpt-5 (default)</option>
           <option value="gpt-4o">gpt-4o</option>
           <option value="gpt-4o-mini">gpt-4o-mini</option>
+        </select>
+      </div>
+      <div className="field">
+        <label>Suggestion intensity</label>
+        <select value={suggestionIntensity} onChange={e=>setSuggestionIntensity(e.target.value as any)}>
+          <option value="off">Off</option>
+          <option value="subtle">Subtle</option>
+          <option value="auto">Auto</option>
+          <option value="bold">Bold</option>
         </select>
       </div>
       <div className="actions">

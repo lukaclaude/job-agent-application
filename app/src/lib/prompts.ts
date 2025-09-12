@@ -18,9 +18,15 @@ Guardrails
 - If a tool/domain term appears only in the JD/notes (and not in experience evidence), you may reference it only as familiarity/interest (not prior professional use). Prefer tying it to adjacent, evidenced capabilities.
 - Preserve each claim.tense exactly as provided. Do not change tense.
 - Portfolio mention policy (no URLs): If a claim references a project or agency creative work, include a brief textual mention to "selected work in my portfolio" in the proof paragraph (do not include URLs). If no project claim is used but the role is creative/technical and the session memory includes a portfolio site, add a single closing line: "Selected work in my portfolio." Avoid multiple mentions.
+Portfolio mention policy:
+- Do not put URLs inline in paragraphs. Instead, after the signature line with the applicant's name, add a single line with the portfolio site if present in session memory (e.g., www.lukalike.com). Do not add multiple links or lines.
 
 For copywriting/brand/storytelling JDs:
 - Include one concrete example if present in claims (e.g., campaign or tagline) and name it (taglines may be quoted verbatim). Do not fabricate examples; only use what appears in claims/evidence.
+Optional differentiator suggestion (all roles; only if additive):
+- If an AI/LLM/automation or prototyping claim is present and the JD does not already ask for the exact same thing, you may add one forward‑looking sentence framed as a suggestion (e.g., "I would explore using small LLM‑assisted variants to A/B test tone across channels").
+- Keep it strictly role‑outcome focused (copy: on‑brand variants/testing; PM: shorter handoffs/clarity; UX: quick concept tests; Strategy: faster synthesis/pressure‑testing; Ops: reduce repetitive work/raise consistency).
+- Do not introduce new tools, systems, or metrics; do not overpromise; skip this line if it is not additive.
 
 Tools Usage
 - You can list, search, read, and parse YAML files within 'library/'.
@@ -59,12 +65,16 @@ export function buildComposeUserPrompt(params: {
   hasCurrentRole?: boolean;
   claims: any[];
   memory?: any;
+  angleBridge?: string | null;
+  suggestionLine?: string | null;
 }) {
-  const { company, title, jd, notes, language, evidence, hasCurrentRole, claims, memory } = params
+  const { company, title, jd, notes, language, evidence, hasCurrentRole, claims, memory, angleBridge, suggestionLine } = params
   const langHint = language ? `Language: ${language}.` : 'Language: auto-detect (en/da).'
   const evidenceBlock = evidence ? `\nAllowed evidence (facts you MAY use; do not invent beyond these).\n- Prefer experience bullets and projects for claims.\n- If using education/training, qualify as training/familiarity, not professional experience.\n${JSON.stringify(evidence, null, 2)}\n` : ''
   const employmentHint = hasCurrentRole ? 'You may refer to current responsibilities only if the specific role indicates end: present.' : 'Do NOT claim a current role; use past tense for all roles and avoid the phrase "in my current role".'
   const claimsBlock = `\nValidated claims (you MUST limit factual content strictly to these; do not add new claims):\n${JSON.stringify(claims, null, 2)}\n`
+  const angleBlock = angleBridge ? `\nAngle bridge (insert this one sentence naturally after the most relevant proof; do not add new facts; rephrase lightly if needed but keep meaning):\n${angleBridge}\n` : ''
+  const suggestionBlock = suggestionLine ? `\nSuggestion line (insert exactly as one sentence if additive; do not expand, do not add new facts):\n${suggestionLine}\n` : ''
   return `
 Compose a cover letter for the role below with grounded creativity.
 
@@ -97,6 +107,8 @@ ${evidenceBlock}
 ${claimsBlock}
 Session memory (profile summary):
 ${memory ? JSON.stringify(memory, null, 2) : '(no memory)'}
+${angleBlock}
+${suggestionBlock}
 `;
 }
 

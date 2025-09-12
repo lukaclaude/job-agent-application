@@ -28,7 +28,12 @@ Outputs
 - `cover_letter.md` (draft)
 - `evidence_map.json` (machine‑readable citations)
 - Warnings for unsupported claims with suggestions to remove or confirm.
-- `debug.json` (session memory, raw/validated claims, violations, per-claim tense allowance, model used)
+- `debug.json` (session memory, raw/validated claims, violations, per-claim tense allowance, angleBridge, suggestionLine, model used)
+
+Prompting & Composition
+- Claims JSON → per‑claim validation (tense, tool provenance) → compose strictly from validated claims.
+- Angle bridge insertion after the most relevant proof; no new facts.
+- Suggestion line: optional one‑sentence tactic (surprising but practical), chosen from a small tactic library per context (copy/PM/UX/strategy/ops), only when claims support it and JD doesn’t already ask for it; intensity is configurable (Off/Subtle/Auto/Bold).
 
 Logging
 - Every tool call recorded to `retrieval_log.json` with timestamp, args, and brief reason.

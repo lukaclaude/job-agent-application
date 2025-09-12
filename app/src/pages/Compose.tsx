@@ -5,6 +5,8 @@ import { composeWithChatGPT, buildClaimsWithChatGPT, sanitizeDraftWithChatGPT } 
 import { retrieveEvidence } from '@/services/retrieval'
 import { buildProfileMemory } from '@/services/memory'
 import { validateClaims } from '@/services/validate'
+import { buildAngleBridge } from '@/services/angle'
+import { buildSuggestion } from '@/services/suggest'
 
 type Message = { role: 'user'|'assistant'; content: string }
 
@@ -91,8 +93,11 @@ export default function Compose() {
         return
       }
 
+      // Build angle bridge (one-sentence differentiator) if eligible
+      const angleBridge = buildAngleBridge(jd, notes, validated)
+      const suggestionLine = buildSuggestion(jd, notes, validated, (settings.suggestionIntensity || 'subtle'))
       // Stage 2: Compose strictly from validated claims
-      const composeUser = buildComposeUserPrompt({ company, title, jd, notes, evidence, hasCurrentRole, claims: validated, memory: memory || undefined })
+      const composeUser = buildComposeUserPrompt({ company, title, jd, notes, evidence, hasCurrentRole, claims: validated, memory: memory || undefined, angleBridge, suggestionLine })
       const out = await composeWithChatGPT({
         apiKey: settings.apiKey,
         systemPrompt: composeSystemPrompt,
@@ -118,7 +123,7 @@ export default function Compose() {
       setRetrievalLog([...(log||[]), ...(out.retrievalLog||[])])
       const chatDump = out.chat.map(m => JSON.stringify(m))
       setChatLines(chatDump)
-      setDebug({ memory: memory || null, rawClaims: claimsOut.claims, validatedClaims: validated, violations, perClaimDebug, model: { claims: claimsOut.modelUsed, compose: out.modelUsed } })
+      setDebug({ memory: memory || null, rawClaims: claimsOut.claims, validatedClaims: validated, violations, perClaimDebug, angleBridge, suggestionLine, model: { claims: claimsOut.modelUsed, compose: out.modelUsed } })
       setMessages(m => [...m, { role:'assistant', content: 'Draft generated. Review on the right and export when ready.' }])
     } catch (e: any) {
       setMessages(m => [...m, { role:'assistant', content: `Error: ${e.message || e}` }])
