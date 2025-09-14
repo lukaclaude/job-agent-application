@@ -41,3 +41,10 @@ Legend: [ ] pending, [~] in progress, [x] done
 
 Next (pending)
 - [ ] Persona/Observations: add `identity/observations.yaml` (traits, value patterns, micro‑bridges). Gate to one sentence, evidence‑neutral, additive only.
+
+2025-09-14
+- [x] Decide HTML export asset strategy (copy variant assets; path rewrite)
+- [x] Define employer‑facing filename convention per language and doc type
+- [x] Document cover letter HTML export (plan, exports layout, running) without code changes
+- [ ] Implement Export HTML button + modal (template, language, open)
+- [ ] Implement `exportHtmlCoverLetter` service (render, copy assets, sanitize, write)

@@ -84,3 +84,15 @@ Decisions (keep updated)
 021 — Persona/Observations (Planned)
 - Status: Pending
 - Add `identity/observations.yaml` capturing traits, value patterns, and micro‑bridges (non‑factual) to infuse voice without adding facts. Gate to one sentence and only when additive. To be discussed and integrated after Suggest Plan/Filter stabilize.
+
+022 — Asset Copy Strategy (HTML Export)
+- Status: Decided
+- Rationale: For employer‑facing HTML exports, copy only the chosen template variant’s assets into the session export folder instead of inlining. This preserves template fidelity (including fonts fallbacks and images) and keeps outputs portable without external dependencies. Paths in the rendered HTML are rewritten from `../assets/...` to `assets/...` to match the export layout. Space/case in `CV files/` is preserved per variant.
+
+023 — Employer Filename Convention (HTML Export)
+- Status: Decided
+- Rule: `<Role> - <Company> - <DocType> - Luka Claudewitz.html` (no template variant suffix). DocType mapping: EN cover letter → “Cover Letter”; DA cover letter → “Ansøgning”; EN resume → “Resume”; DA resume → “CV”. Overwrites prompt for confirmation when the same name exists.
+
+024 — Markdown Rendering for Letter Body
+- Status: Decided
+- Rationale: Compose yields Markdown; exports render it to sanitized HTML for `LETTER_BODY` to preserve headings/lists and improve readability. Portfolio/footer policy is enforced during rendering (no in‑paragraph URLs; footer normalization; in‑body textual portfolio mention only when JD explicitly requests it).

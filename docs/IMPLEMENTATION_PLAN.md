@@ -38,6 +38,17 @@ Phase 6 — Export & History
 - Create session folder with naming scheme; write Markdown + logs + transcript.
 - Acceptance: Correct file names and structure; openable in editor.
 
+HTML Export (Cover Letter)
+- Add export service to render an employer‑facing HTML cover letter from the composed draft and identity/contact data.
+  - Copy variant assets: copy `templates/<variant>/assets/` to `applications/<session>/export/cover-letter/assets/`.
+  - Render template: load `templates/<variant>/cover_letter/template.html`; replace placeholders from a small JSON built from session state (language, name, contact, tagline, location, letter_body).
+  - Letter body: convert composed Markdown → sanitized HTML for `{{LETTER_BODY}}`; enforce portfolio footer policy.
+  - Path rewrite: change `../assets/...` → `assets/...` in the exported HTML.
+  - Trace: save the exact JSON used as `data.cover_letter.<lang>.json` next to the HTML (optional, for transparency).
+  - Naming: `<Role> - <Company> - <DocType> - Luka Claudewitz.html` (per decisions).
+- UI: add “Export HTML” button with modal options (Template: Modern/Traditional; Language: Auto/EN/DA; Open after export). Keep existing “Export Draft” and “Export Inputs” unchanged.
+- Acceptance: Opening the exported HTML renders correctly with styles and images; correct DocType label per language; no broken links; portfolio policy intact; assets present in `assets/`.
+
 Phase 7 — Quality & UX Polish
 - Loading states, error handling, network failures, retry.
 - Optional: redact PII in logs; copy‑to‑clipboard; markdown preview.
@@ -56,4 +67,3 @@ Acceptance Criteria (MVP)
 - Enforces novelty and style rules; no fabrication of facts.
 - Exports with correct naming and complete logs.
 - Chat loop supports iterative refinement and quick transforms.
-

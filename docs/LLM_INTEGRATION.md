@@ -31,6 +31,7 @@ Outputs
 - `evidence_map.json` (machine‑readable citations)
 - Warnings for unsupported claims with suggestions to remove or confirm.
 - `debug.json` (session memory, raw/validated claims, violations, per-claim tense allowance, angleBridge, suggestionLine, model used)
+ - HTML export (cover letter): rendered from composed Markdown → sanitized HTML inside the selected template; portfolio/footer policy enforced; assets copied per variant (see Exports).
 
 Prompting & Composition
 - Claims JSON → per‑claim validation (tense, tool provenance) → compose strictly from validated claims.

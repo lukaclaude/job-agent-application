@@ -49,6 +49,15 @@ Prerequisites (macOS)
 9) Export
 - Click "Export Draft" to create `applications/<title>-<company>-<YYYY-MM-DD>/`
 
+10) Export HTML (Cover Letter)
+- Click "Export HTML" to produce an employer‑facing cover letter as HTML with assets.
+  - Choose Template: Modern or Traditional
+  - Choose Language: Auto (from JD) / EN / DA
+  - Option: Open after export
+- Output folder: `applications/<title>-<company>-<YYYY-MM-DD>/export/cover-letter/`
+  - File name: `<Role> - <Company> - <DocType> - Luka Claudewitz.html`
+  - Assets copied under `assets/`; paths are rewritten automatically
+
 Utilities
 - Reset Session: clears inputs, memory, draft, logs, and filter selections (with confirmation panel under the header).
 - Refine Draft: type a short instruction to apply minimal edits without changing validated facts or footer policy.
@@ -61,3 +70,4 @@ Troubleshooting
 - If the window stays blank, stop dev, then run `npm run build` once, then `npm run tauri:dev`.
 - If you see OpenAI/network errors, check your API key in Settings and internet access.
 - If drafts are too AI‑forward for Admin/CS roles, set Suggestion intensity to Off and/or use the Evidence Filter to exclude creative/tech projects.
+- If exported HTML is missing styles or images, ensure you selected a template and that the `assets/` folder exists inside `export/cover-letter/`. The app rewrites `../assets/` paths to `assets/` during export.
