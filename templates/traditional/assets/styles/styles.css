@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;700;800&display=swap');
+
 /*
   Resume template stylesheet
   How to customize:
@@ -5,7 +7,6 @@
   - Icon colors: icons follow currentColor; main column uses --main-icon, sidebar uses --side-icon.
   - Timelines: Experience timeline is enabled; Education uses dot markers (remove class `timeline-dots` to hide).
   - Overlay debug: add `debug-en` or `debug-da` to <body> to overlay PNG previews for pixel alignment.
-  - Fonts: currently system fonts; add @font-face for Kozuka if licensed files are provided.
 */
 
 :root {
@@ -53,9 +54,9 @@ html, body {
 /* For on-screen preview: center the sheet */
 body {
   background: #f3f4f7;
-  font-family: "Kozuka Gothic Pr6N", "Montserrat", "Inter", system-ui, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Lora", "Kozuka Gothic Pr6N", "Inter", system-ui, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 9.3pt; /* compact but readable */
-  line-height: 1.32;
+  line-height: 1.4;
   color: var(--main-body);
 }
 
@@ -103,7 +104,7 @@ p, li, .desc { hyphens: auto; }
   color: #fff;
   padding: 12mm 8mm 14mm 8mm; /* more content width */
   font-size: 9.1pt; /* sidebar slightly smaller to fit */
-  line-height: 1.32;
+  line-height: 1.4;
 }
 
 /* Header area */
@@ -124,7 +125,7 @@ p, li, .desc { hyphens: auto; }
 }
 
 .cv-label {
-  font-family: Montserrat, Inter, Arial, Helvetica, sans-serif;
+  font-family: "Montserrat", Inter, Arial, Helvetica, sans-serif;
   letter-spacing: 3.8px;
   color: var(--main-muted);
   font-size: 9.4pt;
@@ -132,7 +133,7 @@ p, li, .desc { hyphens: auto; }
 }
 
 .name {
-  font-family: Montserrat, Inter, Arial, Helvetica, sans-serif;
+  font-family: "Montserrat", Inter, Arial, Helvetica, sans-serif;
   font-weight: 800;
   font-size: 19.2pt;
   line-height: 1.02;
@@ -141,7 +142,7 @@ p, li, .desc { hyphens: auto; }
 
 .tagline {
   text-transform: uppercase;
-  font-size: 8.2pt;
+  font-size: 9pt;
   color: var(--main-muted);
   letter-spacing: 0.6px;
   margin: 0 0 3mm 0; /* add breathing room before contacts */
@@ -149,7 +150,7 @@ p, li, .desc { hyphens: auto; }
 
 /* Section titles */
 .section-title {
-  font-family: Montserrat, Inter, Arial, Helvetica, sans-serif;
+  font-family: "Montserrat", Inter, Arial, Helvetica, sans-serif;
   font-weight: 800;
   font-size: 11pt;
   margin: 0 0 3mm 0;
@@ -187,7 +188,10 @@ p, li, .desc { hyphens: auto; }
 .role .employer { font-weight: 700; color: var(--main-title); }
 
 .role .title {
-  font-weight: 600;
+  font-family: "Montserrat", Inter, Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--main-muted);
 }
 
 .role .line1 {
@@ -201,14 +205,18 @@ p, li, .desc { hyphens: auto; }
 
 .role .desc {
   margin-top: 1.4mm;
-  line-height: 1.32;
+  line-height: 1.4;
   font-size: 9.6pt;
   color: #222;
 }
 
 /* Education list */
 .edu .item { margin-bottom: 2.8mm; }
-.edu .inst { font-weight: 600; }
+.edu .inst {
+  font-family: "Montserrat", Inter, Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  color: var(--main-title);
+}
 .edu .period { color: var(--main-muted); font-size: 9.2pt; }
 
 /* Sidebar styles */
@@ -228,7 +236,7 @@ p, li, .desc { hyphens: auto; }
 .sidebar .muted { color: var(--side-muted); }
 
 .sidebar p, .sidebar li { color: var(--side-body); }
-.sidebar p { margin: 0 0 2.2mm 0; line-height: 1.36; }
+.sidebar p { margin: 0 0 2.2mm 0; line-height: 1.4; }
 .sidebar .section-title .ico-title { color: var(--side-icon); margin-left: 0; margin-right: 3mm; }
 
 .sidebar .section { margin-bottom: 5.6mm; }
@@ -285,38 +293,67 @@ p, li, .desc { hyphens: auto; }
 .divider { height: 0; border-top: 1px solid #e0e5ee; margin: 6mm 0; }
 
 /* --- Cover Letter Specific Styles --- */
-.cover-letter-sheet .sheet__grid {
-  grid-template-columns: 124mm 86mm;
+.letter-header {
+  background: linear-gradient(170deg, var(--blue) 0%, var(--blue-darker) 100%);
+  color: var(--side-body);
+  padding: 10mm 14mm;
 }
+
+.letter-header .header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.letter-header .name {
+  color: var(--side-title);
+  font-size: 19.2pt;
+  margin: 0 0 1mm 0;
+}
+
+.letter-header .tagline {
+  color: var(--side-muted);
+  font-size: 9pt;
+  text-transform: none;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.letter-header .contact {
+  font-size: 9.5pt;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5mm;
+}
+
+.letter-header .contact li {
+  margin: 0;
+  gap: 2.5mm;
+}
+
+.letter-header .contact a {
+  color: var(--side-body);
+}
+
+.letter-header .contact .ico-contact {
+  color: var(--side-title);
+}
+
+/* Directly setting the stroke color for icons in the letter header to bypass inheritance issues */
+.letter-header .contact .ico-contact path,
+.letter-header .contact .ico-contact rect,
+.letter-header .contact .ico-contact circle,
+.letter-header .contact .ico-contact line {
+  stroke: var(--side-title);
+}
+
 .letter-main {
   padding: 14mm;
 }
-.letter-date {
-  text-align: right;
-  margin-bottom: 10mm;
-  color: var(--main-muted);
-}
+
 .letter-content {
   white-space: pre-wrap; /* To respect newlines from JSON */
   font-size: 10pt;
-  line-height: 1.6;
+  line-height: 1.4; /* Reduced from 1.6 */
 }
-.sidebar .sender-info p,
-.sidebar .recipient-info p {
-  line-height: 1.5;
-  font-size: 9.5pt;
-}
-.sidebar .sender-info a,
-.sidebar .recipient-info a {
-  color: var(--side-body);
-  text-decoration: none;
-}
-.sidebar .sender-info a:hover,
-.sidebar .recipient-info a:hover {
-  color: var(--accent);
-}
-
-/* Cover letter header contact list on light background */
-.contact-main a { color: var(--main-body); text-decoration: none; }
-.contact-main a:hover { color: var(--accent); }
-.contact-main .ico-contact { color: var(--main-icon); }
