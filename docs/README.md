@@ -47,11 +47,14 @@ Outputs & Naming
   - `evidence_map.json`
   - `retrieval_log.json`
   - `chat.jsonl`
-  - `debug.json`
+ - `debug.json`
   - Plan step: retrieval_log includes a `plan` step and tool calls; debug.json includes the plan text and model.
  - Optional HTML export (cover letter):
    - `export/cover-letter/assets/` (copied from chosen template variant)
    - `<Role> - <Company> - <DocType> - Luka Claudewitz.html` (employer‑facing)
+  - Optional HTML export (resume):
+    - `export/resume/assets/` (copied from chosen template variant)
+    - `<Role> - <Company> - Resume|CV - Luka Claudewitz.html` (EN=Resume; DA=CV)
 
 Extensibility
 - Tabs/Views: add Resume and HTML Export tabs without changing core services.

@@ -49,6 +49,19 @@ HTML Export (Cover Letter)
 - UI: add “Export HTML” button with modal options (Template: Modern/Traditional; Language: Auto/EN/DA; Open after export). Keep existing “Export Draft” and “Export Inputs” unchanged.
 - Acceptance: Opening the exported HTML renders correctly with styles and images; correct DocType label per language; no broken links; portfolio policy intact; assets present in `assets/`.
 
+HTML Export (Resume)
+- Scope: Export employer‑facing resumes using the same template suites (Traditional, then Modern), guided by the current cover‑letter’s angle.
+  - Gating: Show the Resume export only if a cover‑letter draft exists in the session.
+  - Data mapping: Build JSON from `library/` (identity/contact/headshot, experience, education, skills) and the session (angle/categorization) to populate placeholders.
+  - Summary: Two short paragraphs (2–3 sentences each), broad + angle‑aware, novelty vs cover‑letter phrasing; fully editable in the modal.
+  - Strengths: Fixed icons; copy within icon themes; concise title+sentence; editable toggle.
+  - Experience: Use one‑liners from `library/experience/*.yaml` with small style‑only rewrites; fallback to originals if checks fail.
+  - Technical skills (Modern): Keep curated categories/meters stable by default; optional edit.
+  - Assets: Copy `templates/<variant>/assets/` to `applications/<session>/export/resume/assets/`; rewrite template paths to `assets/...` if needed.
+  - Headshot: Traditional uses `{{HEADSHOT}}`; Modern references a fixed asset path under `assets/CV files/...`.
+  - Naming: `<Role> - <Company> - Resume|CV - Luka Claudewitz.html` (EN=Resume; DA=CV).
+- Acceptance: Placeholders fully resolved, assets load, lengths match template expectations, and output is angle‑aware but general.
+
 Phase 7 — Quality & UX Polish
 - Loading states, error handling, network failures, retry.
 - Optional: redact PII in logs; copy‑to‑clipboard; markdown preview.

@@ -71,3 +71,14 @@ Troubleshooting
 - If you see OpenAI/network errors, check your API key in Settings and internet access.
 - If drafts are too AI‑forward for Admin/CS roles, set Suggestion intensity to Off and/or use the Evidence Filter to exclude creative/tech projects.
 - If exported HTML is missing styles or images, ensure you selected a template and that the `assets/` folder exists inside `export/cover-letter/`. The app rewrites `../assets/` paths to `assets/` during export.
+
+11) Export HTML (Resume)
+- Visible only after a cover‑letter draft exists (to guide summary/angle).
+- Click "Export Resume HTML" and choose:
+  - Template: Modern or Traditional
+  - Language: Auto (from JD) / EN / DA
+  - Edit the Summary if desired (two short paragraphs)
+  - Options: Include strengths (default on); Include technical skills (Modern only); Overwrite if file exists
+- Output folder: `applications/<title>-<company>-<YYYY-MM-DD>/export/resume/`
+  - File name: `<Role> - <Company> - Resume|CV - Luka Claudewitz.html`
+  - Assets copied under `assets/`; paths are rewritten automatically

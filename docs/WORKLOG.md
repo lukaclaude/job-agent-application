@@ -48,3 +48,5 @@ Next (pending)
 - [x] Document cover letter HTML export (plan, exports layout, running) without code changes
 - [ ] Implement Export HTML button + modal (template, language, open)
 - [ ] Implement `exportHtmlCoverLetter` service (render, copy assets, sanitize, write)
+ - [x] Document resume HTML export plan (angle‑aware summary, strengths icon mapping, experience micro‑rewrites, gating on cover‑letter)
+ - [ ] Implement Resume HTML export (Traditional first, Modern next)

@@ -30,7 +30,18 @@ HTML Exports (Cover Letter)
   - Template: `templates/<variant>/cover_letter/template.html`
   - Placeholder replacement from session: `{{LANG}}`, `{{NAME}}`, `{{TAGLINE}}`, `{{LOCATION}}`, `{{PHONE_TEXT}}`, `{{PHONE_HREF}}`, `{{EMAIL_TEXT}}`, `{{EMAIL_HREF}}`, `{{PORTFOLIO_TEXT}}`, `{{PORTFOLIO_HREF}}`, `{{LETTER_BODY}}`
   - `LETTER_BODY` is composed Markdown rendered to sanitized HTML; portfolio/footer policy enforced (no in‑paragraph URLs; footer normalization; in‑body mention only when JD requests it)
-  - Asset path rewrite: `../assets/...` → `assets/...`
+- Asset path rewrite: `../assets/...` → `assets/...`
+
+HTML Exports (Resume)
+- Path: `applications/<title>-<company>-<YYYY-MM-DD>/export/resume/`
+- Contents:
+  - `assets/` — copied from `templates/<variant>/assets/`
+  - `<Role> - <Company> - Resume|CV - Luka Claudewitz.html` — rendered employer‑facing HTML (EN=Resume; DA=CV)
+  - `data.resume.<lang>.json` — the JSON used to populate placeholders (optional; for transparency)
+- Behavior:
+  - Template: `templates/<variant>/resume/template.html` (Traditional or Modern)
+  - Placeholders: `{{LANG}}`, `{{CV_LABEL}}`, `{{NAME}}`, `{{TAGLINE}}`, `{{CONTACT_LIST}}`, `{{SUMMARY_LIST}}`, `{{EXPERIENCE_LIST}}`, `{{EDUCATION_LIST}}`, `{{SKILLS_LIST}}`, `{{STRENGTHS_LIST}}`, and Modern’s `{{TECHNICAL_SKILLS_LIST}}`. Traditional also uses `{{HEADSHOT}}`.
+  - Path rewrite: asset links in the template are rewritten to `assets/...` when needed (e.g., CSS, images). Modern headshot uses a fixed asset path under `assets/CV files/...`.
 
 Naming Rules
 - Cover letter: `title-company-cover-letter-luka_claudewitz-<HHMM>.md`

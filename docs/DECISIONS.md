@@ -96,3 +96,23 @@ Decisions (keep updated)
 024 — Markdown Rendering for Letter Body
 - Status: Decided
 - Rationale: Compose yields Markdown; exports render it to sanitized HTML for `LETTER_BODY` to preserve headings/lists and improve readability. Portfolio/footer policy is enforced during rendering (no in‑paragraph URLs; footer normalization; in‑body textual portfolio mention only when JD explicitly requests it).
+
+025 — Resume Export Strategy
+- Status: Decided
+- Rationale: Build resume strictly from `library/` while lightly tailoring Summary and phrasing using the current cover‑letter angle and validated claims, without introducing new facts. Export as HTML using the existing template suites (Traditional/Modern) with asset copy strategy.
+
+026 — Angle‑Aware Summary (Length‑Bound)
+- Status: Decided
+- Rule: Generate a two‑paragraph summary (2–3 sentences each) matching the length/shape of the template examples, broad in scope and subtly aligned with the active cover‑letter’s angle. Enforce novelty vs cover‑letter phrasing and forbid new facts.
+
+027 — Strengths Icon Mapping
+- Status: Decided
+- Icons remain fixed (i‑puzzle, i‑ai, i‑heart). The associated copy is tailored within the icon’s theme only (structure/delivery; applied AI/automation; human‑centered clarity). No off‑theme text.
+
+028 — Experience Micro‑Rewrites
+- Status: Decided
+- Rule: Allow small, style‑only rewrites to the experience one‑liners (≤ ~20% delta), preserving meaning and facts; fallback to original text if checks fail. No new tools, responsibilities, or metrics.
+
+029 — Resume Export Gating
+- Status: Decided
+- Rule: Show the Resume HTML export only after a cover‑letter draft exists in the session so the angle and validated claims can guide summary/phrasing.

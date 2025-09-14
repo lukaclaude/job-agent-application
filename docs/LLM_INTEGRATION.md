@@ -31,13 +31,15 @@ Outputs
 - `evidence_map.json` (machine‑readable citations)
 - Warnings for unsupported claims with suggestions to remove or confirm.
 - `debug.json` (session memory, raw/validated claims, violations, per-claim tense allowance, angleBridge, suggestionLine, model used)
- - HTML export (cover letter): rendered from composed Markdown → sanitized HTML inside the selected template; portfolio/footer policy enforced; assets copied per variant (see Exports).
+- HTML export (cover letter): rendered from composed Markdown → sanitized HTML inside the selected template; portfolio/footer policy enforced; assets copied per variant (see Exports).
+ - HTML export (resume): populated from `library/` with angle‑aware, length‑bound generation for Summary/Strengths/experience micro‑rewrites; assets copied per variant.
 
 Prompting & Composition
 - Claims JSON → per‑claim validation (tense, tool provenance) → compose strictly from validated claims.
 - Angle bridge: one‑sentence differentiator derived from validated AI/prototyping claims; context‑aware (Copy/PM/UX/Strategy/Ops); inserts after the most relevant proof; no new facts.
 - Suggestion line: optional one‑sentence tactic (surprising but practical), chosen from a small tactic library per context (copy/PM/UX/strategy/ops), only when claims support it and JD doesn’t already ask for it; intensity is configurable (Off/Subtle/Auto/Bold).
 - Suggest Plan (pre‑compose): separate system prompt with tool‑calling that browses `library/` and returns a short, plain‑text plan to seed the Notes field. Plan tone: Minimal/Guided/Expressive.
+ - Resume fields: field‑specific prompts with strict novelty and length constraints. Summary uses two short paragraphs; strengths copy adheres to icon themes; experience rephrases within a small delta (fallback to original on violations).
 
 Logging
 - Every tool call recorded to `retrieval_log.json` with timestamp, args, and brief reason.
