@@ -51,6 +51,10 @@ export default function Compose() {
   const [resumeSummary1, setResumeSummary1] = useState<string>('')
   const [resumeSummary2, setResumeSummary2] = useState<string>('')
   const [includeStrengths, setIncludeStrengths] = useState<boolean>(true)
+  const [busyAction, setBusyAction] = useState<'plan'|'draft'|'sanitize'|'refine'|null>(null)
+  // Fine-grained busy flags for resume modal actions
+  const [busyResumeSummary, setBusyResumeSummary] = useState<boolean>(false)
+  const [busyResumeExport, setBusyResumeExport] = useState<boolean>(false)
   // Evidence filter state
   const [filterOpen, setFilterOpen] = useState<boolean>(false)
   const [filterTab, setFilterTab] = useState<'suggested'|'all'>('suggested')
@@ -92,6 +96,7 @@ export default function Compose() {
   async function suggestPlan() {
     if (disabled) return
     setBusy(true)
+    setBusyAction('plan')
     setMessages(m => [...m, { role:'user', content: 'Suggest a plan for this JD.' }])
     try {
       const settings = JSON.parse(localStorage.getItem('settings') || '{}')
@@ -127,6 +132,7 @@ export default function Compose() {
       setMessages(m => [...m, { role:'assistant', content: `Plan error: ${e.message || e}` }])
     } finally {
       setBusy(false)
+      setBusyAction(null)
     }
   }
 
@@ -191,48 +197,59 @@ export default function Compose() {
         setResumeSummary2('I apply LLMs and automation to streamline workflows and enhance content quality, paired with training in digital marketing and a creative communication degree. I’m detail‑oriented and outcomes‑focused.')
       }
     }
-    // Attempt LLM summary generation (two paragraphs), facts-only and length-bound
-    ;(async()=>{
-      try {
-        const settings = JSON.parse(localStorage.getItem('settings') || '{}')
-        if (!settings.apiKey) { setResumeOpen(true); return }
-        setBusy(true)
-        // Gather roles timeline (org/title/current)
-        const expFiles = (await listFiles('experience')).filter(p => p.endsWith('.yaml'))
-        const roles: { org?: string; title?: string; is_current?: boolean }[] = []
-        for (const f of expFiles) {
-          const data = await parseYaml(f)
-          roles.push({ org: data?.org, title: data?.title, is_current: (data?.period?.end === 'present' || data?.period?.end_year === 'present') })
-        }
-        // Skills snapshot (names only)
-        let topSkills: string[] = []
-        try {
-          const s = await parseYaml('skills/skills.yaml')
-          if (Array.isArray(s?.skills)) topSkills = (s.skills as any[]).map(x => x?.name_en || x?.name_da).filter(Boolean).slice(0, 12)
-        } catch {}
-        // Exemplars from template JSON
-        const exemplars = (lang === 'da')
-          ? [
-              'Med en baggrund i IT, serviceledelse og kreativ kommunikation arbejder jeg i krydsfeltet mellem teknologi, proces og menneskelig forståelse. Jeg har erfaring med at omsætte komplekse idéer til konkrete løsninger, der skaber værdi – både for brugere og organisation.',
-              'Gennem arbejde med generativ AI og sprogmodeller har jeg oparbejdet praktisk forståelse for automatisering, integration og optimering, og jeg holder mig naturligt opdateret på teknologiske trends. Min erfaring som Service Manager og afdelingsansvarlig har givet mig stærke kompetencer i koordinering, brobygning og implementering.'
-            ]
-          : [
-              'With a background in IT coordination, creative strategy, and content development, I work at the intersection of digital structure and human relevance. My experience managing change projects for large clients like Arla and DSB has honed my ability to align stakeholders, simplify complexity, and drive reliable outcomes across teams and systems.',
-              'Holding a bachelor’s in Creative Communication and trained in SEO and digital marketing, I bring a strong foundation in crafting engaging, high‑quality content that performs. I combine this with practical experience using LLMs, automation tools, and light coding (Python, SQL) to streamline workflows and enhance content value. I’m curious, detail‑oriented, and driven by the belief that great content isn’t just compliant — it connects.'
-            ]
-        const angleText = (debug?.angleBridge || '').toString()
-        const jdText = jd
-        const out = await generateResumeSummary({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', lang: (lang as any), angleText, jdText, roles, topSkills, exemplars, targetPerPara: 300, maxPerPara: 360, targetCompany: company, targetRole: title })
-        if (out?.paragraphs?.[0]) setResumeSummary1(out.paragraphs[0])
-        if (out?.paragraphs?.[1]) setResumeSummary2(out.paragraphs[1])
-      } catch (e) {
-        console.warn('LLM summary generation failed; keeping defaults', e)
-      } finally {
-        setResumeOpen(true)
-        setBusy(false)
-      }
-    })()
+    // Do not auto-call LLM; let user pick language and click Generate Summary
     setResumeOpen(true)
+  }
+
+  function Spinner({ size = 12, color = '#e6edf3' }: { size?: number; color?: string }) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 50 50" style={{ marginLeft: 6, verticalAlign: '-2px' }}>
+        <circle cx="25" cy="25" r="20" stroke={color} strokeWidth="5" fill="none" strokeDasharray="31.4 31.4">
+          <animateTransform attributeName="transform" type="rotate" from="0 25 25" to="360 25 25" dur="0.8s" repeatCount="indefinite" />
+        </circle>
+      </svg>
+    )
+  }
+
+  async function generateResumeSummaryNow() {
+    try {
+      const settings = JSON.parse(localStorage.getItem('settings') || '{}')
+      if (!settings.apiKey) { return }
+      setBusyResumeSummary(true)
+      const lang = resumeLang === 'auto' ? detectLangFromJd(jd) : resumeLang
+      // Gather roles timeline (org/title/current)
+      const expFiles = (await listFiles('experience')).filter(p => p.endsWith('.yaml'))
+      const roles: { org?: string; title?: string; is_current?: boolean }[] = []
+      for (const f of expFiles) {
+        const data = await parseYaml(f)
+        roles.push({ org: data?.org, title: data?.title, is_current: (data?.period?.end === 'present' || data?.period?.end_year === 'present') })
+      }
+      // Skills snapshot (names only)
+      let topSkills: string[] = []
+      try {
+        const s = await parseYaml('skills/skills.yaml')
+        if (Array.isArray(s?.skills)) topSkills = (s.skills as any[]).map(x => x?.name_en || x?.name_da).filter(Boolean).slice(0, 12)
+      } catch {}
+      // Exemplars from template JSON
+      const exemplars = (lang === 'da')
+        ? [
+            'Med en baggrund i IT, serviceledelse og kreativ kommunikation arbejder jeg i krydsfeltet mellem teknologi, proces og menneskelig forståelse. Jeg har erfaring med at omsætte komplekse idéer til konkrete løsninger, der skaber værdi – både for brugere og organisation.',
+            'Gennem arbejde med generativ AI og sprogmodeller har jeg oparbejdet praktisk forståelse for automatisering, integration og optimering, og jeg holder mig naturligt opdateret på teknologiske trends. Min erfaring som Service Manager og afdelingsansvarlig har givet mig stærke kompetencer i koordinering, brobygning og implementering.'
+          ]
+        : [
+            'With a background in IT coordination, creative strategy, and content development, I work at the intersection of digital structure and human relevance. My experience managing change projects for large clients like Arla and DSB has honed my ability to align stakeholders, simplify complexity, and drive reliable outcomes across teams and systems.',
+            'Holding a bachelor’s in Creative Communication and trained in SEO and digital marketing, I bring a strong foundation in crafting engaging, high‑quality content that performs. I combine this with practical experience using LLMs, automation tools, and light coding (Python, SQL) to streamline workflows and enhance content value. I’m curious, detail‑oriented, and driven by the belief that great content isn’t just compliant — it connects.'
+          ]
+      const angleText = (debug?.angleBridge || '').toString()
+      const jdText = jd
+      const out = await generateResumeSummary({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', lang: (lang as any), angleText, jdText, roles, topSkills, exemplars, targetPerPara: 300, maxPerPara: 360, targetCompany: company, targetRole: title })
+      if (out?.paragraphs?.[0]) setResumeSummary1(out.paragraphs[0])
+      if (out?.paragraphs?.[1]) setResumeSummary2(out.paragraphs[1])
+    } catch (e) {
+      console.warn('LLM summary generation failed; keeping current entries', e)
+    } finally {
+      setBusyResumeSummary(false)
+    }
   }
 
   async function doExportHtml() {
@@ -339,6 +356,7 @@ export default function Compose() {
   async function draftNow() {
     if (disabled) return
     setBusy(true)
+    setBusyAction('draft')
     setMessages(m => [...m, { role:'user', content: `Generate draft for ${title} at ${company}.` }])
     try {
       const settings = JSON.parse(localStorage.getItem('settings') || '{}')
@@ -446,6 +464,7 @@ export default function Compose() {
       setMessages(m => [...m, { role:'assistant', content: `Error: ${e.message || e}` }])
     } finally {
       setBusy(false)
+      setBusyAction(null)
     }
   }
 
@@ -613,6 +632,7 @@ export default function Compose() {
   async function doExportResume() {
     try {
       setBusy(true)
+      setBusyResumeExport(true)
       const lang = resumeLang === 'auto' ? detectLangFromJd(jd) : resumeLang
       const cvLabel = 'CURRICULUM VITAE'
 
@@ -709,16 +729,18 @@ export default function Compose() {
       const jdTokens = new Set<string>(tokenize(jd))
       const factsLexicon = new Set<string>()
       Object.values(factsByOrg).forEach(txt => tokenize(txt).forEach(t => factsLexicon.add(t)))
+      const stop = new Set<string>(['and','the','with','from','for','that','this','into','across','over','under','also','plus','using','while','among','amongst','their','there','these','those','within','without','about','above','below'])
       const expItems = curated.map(item => {
         const employer = item.employer
         let desc = llmByOrg[employer] || defaultDesc[employer] || ''
-        // Lexical validator: reject if generated desc contains tokens not present in role facts and present in JD
+        // Lexical validator: reject only if too many tokens are out-of-facts AND present in JD (reduce false fallbacks)
         if (desc && factsByOrg[employer]) {
           const factsTokens = new Set<string>(tokenize(factsByOrg[employer]))
           const genTokens = tokenize(desc)
           const oov = genTokens.filter(t => !factsTokens.has(t))
-          const jdLeak = oov.some(t => jdTokens.has(t))
-          if (jdLeak) desc = defaultDesc[employer] || desc
+          const overlap = oov.filter(t => jdTokens.has(t) && t.length > 3 && !stop.has(t))
+          const tooMuchLeak = overlap.length > 3
+          if (tooMuchLeak) desc = defaultDesc[employer] || desc
         }
         return { employer, title: item.title, period: item.period, description: desc }
       })
@@ -855,6 +877,7 @@ export default function Compose() {
       alert(e?.message || String(e))
     } finally {
       setBusy(false)
+      setBusyResumeExport(false)
     }
   }
 
@@ -896,6 +919,7 @@ export default function Compose() {
   async function sanitizeNow() {
     if (!draft || !claims) return
     setBusy(true)
+    setBusyAction('sanitize')
     try {
       const settings = JSON.parse(localStorage.getItem('settings') || '{}')
       let rewritten = await sanitizeDraftWithChatGPT({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', draft, claims })
@@ -907,6 +931,7 @@ export default function Compose() {
       setMessages(m => [...m, { role:'assistant', content: `Sanitize failed: ${e.message || e}` }])
     } finally {
       setBusy(false)
+      setBusyAction(null)
     }
   }
 
@@ -919,6 +944,7 @@ export default function Compose() {
   async function refineNow() {
     if (!draft) return
     setBusy(true)
+    setBusyAction('refine')
     try {
       const settings = JSON.parse(localStorage.getItem('settings') || '{}')
       const rewritten = await refineDraftWithChatGPT({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', draft, claims: claims || [], instruction: refineText || '' })
@@ -928,6 +954,7 @@ export default function Compose() {
       setMessages(m => [...m, { role:'assistant', content: `Refine failed: ${e.message || e}` }])
     } finally {
       setBusy(false)
+      setBusyAction(null)
     }
   }
 
@@ -999,11 +1026,17 @@ export default function Compose() {
         </div>
         <div className="toolbar">
           <button onClick={initialize} disabled={busy}>Initialize</button>
-          <button onClick={suggestPlan} disabled={disabled || busy}>Suggest Plan</button>
-          <button onClick={draftNow} disabled={disabled || busy}>{busy ? 'Generating…' : 'Generate Draft'}</button>
+          <button onClick={suggestPlan} disabled={disabled || busy}>
+            {busyAction==='plan' ? (<span>Generating… <Spinner /></span>) : 'Suggest Plan'}
+          </button>
+          <button onClick={draftNow} disabled={disabled || busy}>
+            {busyAction==='draft' ? (<span>Generating… <Spinner /></span>) : 'Generate Draft'}
+          </button>
           <button onClick={exportInputs} disabled={disabled || busy}>Export Inputs</button>
           <button onClick={exportAll} disabled={disabled || !draft || busy}>Export Draft</button>
-          <button onClick={sanitizeNow} disabled={!draft || !claims || busy}>Sanitize Draft</button>
+          <button onClick={sanitizeNow} disabled={!draft || !claims || busy}>
+            {busyAction==='sanitize' ? (<span>Generating… <Spinner /></span>) : 'Sanitize Draft'}
+          </button>
           <button onClick={()=> setHtmlOpen(true)} disabled={!draft || busy}>Export HTML</button>
           <button onClick={()=> openResumeModal()} disabled={!draft || busy}>Export Resume HTML</button>
         </div>
@@ -1012,7 +1045,9 @@ export default function Compose() {
           <label style={{display:'block', fontSize:12, opacity:.8}}>Refine request (minimal changes)</label>
           <div style={{display:'flex', gap:8}}>
             <input style={{flex:1}} value={refineText} onChange={e=>setRefineText(e.target.value)} placeholder="e.g., add a light touch of humor in the opening" />
-            <button onClick={refineNow} disabled={!draft || busy}>Refine Draft</button>
+            <button onClick={refineNow} disabled={!draft || busy}>
+              {busyAction==='refine' ? (<span>Generating… <Spinner /></span>) : 'Refine Draft'}
+            </button>
           </div>
         </div>
 
@@ -1328,7 +1363,7 @@ export default function Compose() {
               <label><input type="checkbox" checked={overwriteHtml} onChange={e=> setOverwriteHtml(e.target.checked)} /> Overwrite if file exists</label>
             </div>
             <div style={{display:'flex', justifyContent:'flex-end', gap:8, marginTop:8}}>
-              <button onClick={doExportHtml} disabled={!nameInput || busy} style={{background:'#238636', color:'#fff', border:'none', borderRadius:6, padding:'6px 12px'}}>Export</button>
+              <button onClick={doExportHtml} disabled={!nameInput || busy} style={{background: busy ? '#2a2f35' : '#238636', color:'#fff', border:'none', borderRadius:6, padding:'6px 12px'}}>Export</button>
             </div>
           </div>
         </div>
@@ -1345,6 +1380,7 @@ export default function Compose() {
                 <label>Template</label>
                 <select value={resumeVariant} onChange={e=> setResumeVariant(e.target.value as any)} style={{background:'#0f1214', color:'#e6edf3', border:'1px solid #2a2f35', borderRadius:6, padding:'6px 8px', width:'100%'}}>
                   <option value="traditional">Traditional</option>
+                  <option value="modern">Modern</option>
                 </select>
               </div>
               <div className="field" style={{flex:1}}>
@@ -1367,8 +1403,17 @@ export default function Compose() {
             <div className="row" style={{display:'flex', alignItems:'center', gap:12}}>
               <label><input type="checkbox" checked={includeStrengths} onChange={e=> setIncludeStrengths(e.target.checked)} /> Include strengths</label>
             </div>
-            <div style={{display:'flex', justifyContent:'flex-end', gap:8, marginTop:8}}>
-              <button onClick={doExportResume} disabled={!nameInput || busy} style={{background:'#238636', color:'#fff', border:'none', borderRadius:6, padding:'6px 12px'}}>Export Resume</button>
+            <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', gap:8, marginTop:8}}>
+              <div>
+                <button onClick={generateResumeSummaryNow} disabled={busyResumeSummary || busyResumeExport} style={{background: (busyResumeSummary||busyResumeExport) ? '#2a2f35' : '#30363d', color:'#e6edf3', border:'1px solid #3a3f45', borderRadius:6, padding:'6px 12px'}}>
+                  {busyResumeSummary ? (<span>Generating… <Spinner /></span>) : 'Generate Summary'}
+                </button>
+              </div>
+              <div>
+                <button onClick={doExportResume} disabled={!nameInput || busyResumeSummary || busyResumeExport} style={{background: (busyResumeSummary||busyResumeExport) ? '#2a2f35' : '#238636', color:'#fff', border:'none', borderRadius:6, padding:'6px 12px'}}>
+                  {busyResumeExport ? (<span>Exporting… <Spinner /></span>) : 'Export Resume'}
+                </button>
+              </div>
             </div>
           </div>
         </div>

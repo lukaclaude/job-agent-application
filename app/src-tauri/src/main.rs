@@ -377,6 +377,24 @@ fn build_contact_list(c: &ResumeContact) -> String {
     out
 }
 
+fn build_contact_list_modern(c: &ResumeContact) -> String {
+    // For Modern, place text first then icon, right-aligned via CSS
+    let mut out = String::new();
+    if let (Some(text), Some(href)) = (c.phone_text.as_ref(), c.phone_href.as_ref()) {
+        out.push_str(&format!("<li><a href=\"{}\">{}</a> <svg class=\"ico\" aria-hidden=\"true\"><use href=\"#i-phone\"/></svg></li>", html_escape(href), html_escape(text)));
+    }
+    if let (Some(text), Some(href)) = (c.email_text.as_ref(), c.email_href.as_ref()) {
+        out.push_str(&format!("<li><a href=\"{}\">{}</a> <svg class=\"ico\" aria-hidden=\"true\"><use href=\"#i-email\"/></svg></li>", html_escape(href), html_escape(text)));
+    }
+    if let (Some(text), Some(href)) = (c.website_text.as_ref(), c.website_href.as_ref()) {
+        out.push_str(&format!("<li><a href=\"{}\">{}</a> <svg class=\"ico\" aria-hidden=\"true\"><use href=\"#i-link\"/></svg></li>", html_escape(href), html_escape(text)));
+    }
+    if let Some(loc) = c.location.as_ref() {
+        out.push_str(&format!("<li>{} <svg class=\"ico\" aria-hidden=\"true\"><use href=\"#i-location\"/></svg></li>", html_escape(loc)));
+    }
+    out
+}
+
 fn build_summary_list(paragraphs: &[String]) -> String {
     let mut out = String::new();
     for p in paragraphs {
@@ -396,11 +414,33 @@ fn build_experience_list(items: &[ResumeExperienceItem]) -> String {
     out
 }
 
+fn build_experience_list_modern(items: &[ResumeExperienceItem]) -> String {
+    let mut out = String::new();
+    for it in items {
+        out.push_str(&format!(
+            "<div class=\"timeline-item\"><div class=\"item-header\"><div class=\"employer-title\"><span class=\"employer\">{}</span> / <span class=\"title\">{}</span></div><div class=\"period\">{}</div></div><div class=\"description\">{}</div></div>",
+            html_escape(&it.employer), html_escape(&it.title), html_escape(&it.period), html_escape(&it.description)
+        ));
+    }
+    out
+}
+
 fn build_education_list(items: &[ResumeEducationItem]) -> String {
     let mut out = String::new();
     for it in items {
         out.push_str(&format!(
             "<div class=\"item\"><div class=\"inst\">{}</div><div class=\"period\">{}</div><div class=\"desc muted\">{}</div></div>",
+            html_escape(&it.institution), html_escape(&it.period), html_escape(&it.description)
+        ));
+    }
+    out
+}
+
+fn build_education_list_modern(items: &[ResumeEducationItem]) -> String {
+    let mut out = String::new();
+    for it in items {
+        out.push_str(&format!(
+            "<div class=\"timeline-item\"><div class=\"institution-period\"><div class=\"institution\">{}</div><div class=\"period\">{}</div></div><div class=\"desc muted\">{}</div></div>",
             html_escape(&it.institution), html_escape(&it.period), html_escape(&it.description)
         ));
     }
@@ -418,6 +458,17 @@ fn build_strengths_list(items: &[ResumeStrengthItem]) -> String {
     for it in items {
         out.push_str(&format!(
             "<li class=\"tight\"><svg class=\"ico ico-bullet\" aria-hidden=\"true\"><use href=\"#{}\"/></svg> <strong>{}</strong><br/><span class=\"muted small\">{}</span></li>",
+            html_escape(&it.icon), html_escape(&it.title), html_escape(&it.description)
+        ));
+    }
+    out
+}
+
+fn build_strengths_list_modern(items: &[ResumeStrengthItem]) -> String {
+    let mut out = String::new();
+    for it in items {
+        out.push_str(&format!(
+            "<li class=\"strength-item\"><svg class=\"ico\" aria-hidden=\"true\"><use href=\"#{}\"/></svg><div><strong>{}</strong><span class=\"muted small\">{}</span></div></li>",
             html_escape(&it.icon), html_escape(&it.title), html_escape(&it.description)
         ));
     }
@@ -455,12 +506,12 @@ fn export_html_resume(args: ExportHtmlResumeArgs) -> Result<ExportHtmlResumeResu
     let headshot_rel = args.headshot.unwrap_or_else(|| "assets/CV files/Images/Luka headshot.png".to_string());
 
     // Build lists
-    let contact_list = build_contact_list(&args.contact);
+    let contact_list = if variant == "modern" { build_contact_list_modern(&args.contact) } else { build_contact_list(&args.contact) };
     let summary_list = build_summary_list(&args.summary);
-    let experience_list = build_experience_list(&args.experience);
-    let education_list = build_education_list(&args.education);
+    let experience_list = if variant == "modern" { build_experience_list_modern(&args.experience) } else { build_experience_list(&args.experience) };
+    let education_list = if variant == "modern" { build_education_list_modern(&args.education) } else { build_education_list(&args.education) };
     let skills_list = build_skills_list(&args.skills);
-    let strengths_list = build_strengths_list(&args.strengths);
+    let strengths_list = if variant == "modern" { build_strengths_list_modern(&args.strengths) } else { build_strengths_list(&args.strengths) };
 
     // Replace placeholders
     rendered = rendered
@@ -483,6 +534,57 @@ fn export_html_resume(args: ExportHtmlResumeArgs) -> Result<ExportHtmlResumeResu
 
     // Rewrite asset paths
     rendered = rendered.replace("../assets/", "assets/");
+    if variant == "modern" {
+        // Fix headshot relative path in modern template
+        rendered = rendered.replace("src=\"CV files/", "src=\"assets/CV files/");
+    }
+
+    // Modern technical skills support
+    if variant == "modern" {
+        // Title
+        let tech_title = if args.lang == "da" { "TEKNISKE KOMPETENCER" } else { "TECHNICAL SKILLS" };
+        rendered = rendered.replace("{{TECHNICAL_SKILLS_TITLE}}", tech_title);
+        // Curated list rendered from template defaults
+        let mut tech_html = String::new();
+        if args.lang == "da" {
+            tech_html.push_str("<div class=\"skills-group\"><h3>Kernekompetencer</h3><ul class=\"skills-list\">");
+            for n in ["Forretningsstrategi","Teknisk Excellence","Kreativ Retning","Projektledelse"].iter() {
+                tech_html.push_str(&format!("<li class=\"skill-item\"><span class=\"skill-name\">{}</span></li>", html_escape(n)));
+            }
+            tech_html.push_str("</ul></div>");
+            tech_html.push_str("<div class=\"skills-group\"><h3>AI & Prototyping</h3><ul class=\"skills-list\">");
+            for n in ["AI & Automatisering","Rapid Prototyping"].iter() {
+                tech_html.push_str(&format!("<li class=\"skill-item\"><span class=\"skill-name\">{}</span></li>", html_escape(n)));
+            }
+            tech_html.push_str("</ul></div>");
+            tech_html.push_str("<div class=\"skills-group\"><h3>Design & CX</h3><ul class=\"skills-list\">");
+            for n in ["UX/UI Design","CX/CRM Excellence"].iter() {
+                tech_html.push_str(&format!("<li class=\"skill-item\"><span class=\"skill-name\">{}</span></li>", html_escape(n)));
+            }
+            tech_html.push_str("</ul></div>");
+        } else {
+            tech_html.push_str("<div class=\"skills-group\"><h3>Core Competencies</h3><ul class=\"skills-list\">");
+            for n in ["Business Strategy","Technology Excellence","Creative Direction","Project Management"].iter() {
+                tech_html.push_str(&format!("<li class=\"skill-item\"><span class=\"skill-name\">{}</span></li>", html_escape(n)));
+            }
+            tech_html.push_str("</ul></div>");
+            tech_html.push_str("<div class=\"skills-group\"><h3>AI & Prototyping</h3><ul class=\"skills-list\">");
+            for n in ["AI & Automation","Rapid Prototyping"].iter() {
+                tech_html.push_str(&format!("<li class=\"skill-item\"><span class=\"skill-name\">{}</span></li>", html_escape(n)));
+            }
+            tech_html.push_str("</ul></div>");
+            tech_html.push_str("<div class=\"skills-group\"><h3>Design & CX</h3><ul class=\"skills-list\">");
+            for n in ["UX/UI Design","CX/CRM Excellence"].iter() {
+                tech_html.push_str(&format!("<li class=\"skill-item\"><span class=\"skill-name\">{}</span></li>", html_escape(n)));
+            }
+            tech_html.push_str("</ul></div>");
+        }
+        rendered = rendered.replace("{{TECHNICAL_SKILLS_LIST}}", &tech_html);
+    } else {
+        rendered = rendered
+            .replace("{{TECHNICAL_SKILLS_TITLE}}", "")
+            .replace("{{TECHNICAL_SKILLS_LIST}}", "");
+    }
 
     // Set document title to employer-facing filename stem for better PDF naming
     let doc_type = match args.lang.as_str() { "da" => "CV", _ => "Resume" };

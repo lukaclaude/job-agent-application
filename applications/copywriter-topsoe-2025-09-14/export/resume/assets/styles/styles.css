@@ -1,379 +1,242 @@
-@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;700;800&display=swap');
-
 /*
-  Resume template stylesheet
-  How to customize:
-  - Theme colors: edit :root variables below (main + sidebar + accent).
-  - Icon colors: icons follow currentColor; main column uses --main-icon, sidebar uses --side-icon.
-  - Timelines: Experience timeline is enabled; Education uses dot markers (remove class `timeline-dots` to hide).
-  - Overlay debug: add `debug-en` or `debug-da` to <body> to overlay PNG previews for pixel alignment.
+  Modern Resume Template Stylesheet V6
+  "The Dev Folio" - Final
 */
 
 :root {
-  /* Page size */
   --page-w: 210mm;
   --page-h: 297mm;
-
-  /* Core palette */
-  --blue: #0f2d63;
-  --blue-darker: #0b224a;
-  --accent: #2ac1cc;
-
-  /* Main column theme */
-  --main-title: #0f2d63;
-  --main-subtitle: #103b7a;
-  --main-body: #1b1b1b;
-  --main-muted: #6b6f76;
-  --main-icon: var(--main-title);
-
-  /* Sidebar theme */
-  --side-title: #ffffff;
-  --side-body: #d7e1f6;
-  --side-muted: #b8c3d9;
-  --side-icon: #ffffff;
+  --primary-color: #0f2d63;
+  --accent-color: #2ac1cc;
+  --body-text-color: #333;
+  --muted-text-color: #6c757d;
+  --background-color: #fff;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Fira Code", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
-/* Page setup */
-@page {
-  size: A4;
-  margin: 0;
-}
-
+@page { size: A4; margin: 0; }
 * { box-sizing: border-box; }
-*::before, *::after { box-sizing: inherit; }
 
 html, body {
-  padding: 0;
-  margin: 0;
-  width: 100%;
-  height: 100%;
-  -webkit-print-color-adjust: exact;
-  print-color-adjust: exact;
-}
-
-/* For on-screen preview: center the sheet */
-body {
-  background: #f3f4f7;
-  font-family: "Lora", "Kozuka Gothic Pr6N", "Inter", system-ui, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 9.3pt; /* compact but readable */
+  padding: 0; margin: 0; width: 100%; height: 100%;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  background: #f0f2f5;
+  font-family: var(--font-sans);
+  font-size: 9pt;
   line-height: 1.4;
-  color: var(--main-body);
+  color: var(--body-text-color);
 }
-
-p, li, .desc { hyphens: auto; }
 
 .sheet {
-  width: var(--page-w);
-  height: var(--page-h);
+  width: var(--page-w); height: var(--page-h);
   margin: 0 auto;
-  background: #fff;
-  box-shadow: 0 2mm 6mm rgba(0,0,0,0.12);
+  background: var(--background-color);
+  box-shadow: 0 2mm 6mm rgba(0,0,0,0.1);
   overflow: hidden;
   position: relative;
-}
-
-/* Optional: overlay a rasterized PDF preview for alignment checks.
-   Add class to <body>: `class="debug-en"` or `class="debug-da"`. */
-.debug-en .sheet::after,
-.debug-da .sheet::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-repeat: no-repeat;
-  background-size: cover;
-  opacity: 0.25; /* tweak during alignment */
-  pointer-events: none;
-}
-.debug-en .sheet::after { background-image: url("previews/en-1.png"); }
-.debug-da .sheet::after { background-image: url("previews/da-1.png"); }
-
-/* Two-column grid layout */
-.sheet__grid {
-  display: grid;
-  /* Fixed millimeter columns for print certainty */
-  grid-template-columns: 124mm 86mm; /* give sidebar more width to reduce wraps */
-  height: 100%;
-}
-
-.main {
-  padding: 12mm 10mm 14mm 14mm; /* more content width */
-}
-
-.sidebar {
-  background: linear-gradient(170deg, var(--blue) 0%, var(--blue-darker) 100%);
-  color: #fff;
-  padding: 12mm 8mm 14mm 8mm; /* more content width */
-  font-size: 9.1pt; /* sidebar slightly smaller to fit */
-  line-height: 1.4;
-}
-
-/* Header area */
-.hdr {
-  display: grid;
-  grid-template-columns: 28mm 1fr;
-  grid-gap: 6mm;
-  align-items: center;
-  margin-bottom: 6mm;
-}
-
-.headshot {
-  width: 28mm;
-  height: 28mm;
-  object-fit: cover;
-  border-radius: 2mm;
-  box-shadow: 0 1mm 3mm rgba(0,0,0,0.2);
-}
-
-.cv-label {
-  font-family: "Montserrat", Inter, Arial, Helvetica, sans-serif;
-  letter-spacing: 3.8px;
-  color: var(--main-muted);
-  font-size: 9.4pt;
-  margin-bottom: 1mm;
-}
-
-.name {
-  font-family: "Montserrat", Inter, Arial, Helvetica, sans-serif;
-  font-weight: 800;
-  font-size: 19.2pt;
-  line-height: 1.02;
-  margin: 0 0 1mm 0;
-}
-
-.tagline {
-  text-transform: uppercase;
-  font-size: 9pt;
-  color: var(--main-muted);
-  letter-spacing: 0.6px;
-  margin: 0 0 3mm 0; /* add breathing room before contacts */
-}
-
-/* Section titles */
-.section-title {
-  font-family: "Montserrat", Inter, Arial, Helvetica, sans-serif;
-  font-weight: 800;
-  font-size: 11pt;
-  margin: 0 0 3mm 0;
+  padding: 10mm;
   display: flex;
-  align-items: center; /* center icon with text */
-  letter-spacing: 0.3px;
-  color: var(--main-title);
+  flex-direction: column;
 }
 
-/* Unified inline SVG icon style (stroke-based) */
-.ico {
-  width: 12pt;
-  height: 12pt;
-  vertical-align: middle;
-  position: relative;
-  top: 0.02em; /* fine alignment to text */
-  color: var(--main-icon);
-}
-.ico path, .ico circle, .ico rect, .ico polyline, .ico line { 
-  stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; 
-}
-.section-title { gap: 2mm; }
-.ico-title { margin-left: 0; width: 12pt; height: 12pt; }
-.main .section-title .ico-title { color: var(--main-icon); }
-.sidebar .section-title .ico-title { color: var(--side-icon); }
-.ico-contact { width: 11pt; height: 11pt; margin-right: 2mm; color: var(--side-icon); }
-.ico-bullet { width: 11pt; height: 11pt; margin-right: 3mm; color: var(--side-icon); }
+/* --- ICONS --- */
+.ico { width: 1em; height: 1em; vertical-align: -0.15em; }
+.ico path, .ico circle, .ico rect, .ico line, .ico polyline { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-
-.section { margin-bottom: 6.2mm; }
-
-/* Experience list */
-.role { margin-bottom: 3.6mm; }
-
-.role .employer { font-weight: 700; color: var(--main-title); }
-
-.role .title {
-  font-family: "Montserrat", Inter, Arial, Helvetica, sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  color: var(--main-muted);
-}
-
-.line1 {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  grid-gap: 2mm;
-  align-items: baseline;
-}
-
-.role .period { color: var(--main-muted); font-size: 9.2pt; }
-
-.role .desc {
-  margin-top: 1.4mm;
-  line-height: 1.4;
-  font-size: 9.6pt;
-  color: #222;
-}
-
-/* Education list */
-.edu .item {
-  margin-bottom: 2.8mm;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-rows: auto auto;
-  align-items: baseline;
-  row-gap: 1.4mm;
-}
-.edu .inst {
-  grid-column: 1;
-  grid-row: 1;
-  font-family: "Montserrat", Inter, Arial, Helvetica, sans-serif;
-  font-weight: 700;
-  color: var(--main-title);
-}
-.edu .period {
-  grid-column: 2;
-  grid-row: 1;
-  color: var(--main-muted);
-  font-size: 9.2pt;
-}
-.edu .desc {
-  grid-column: 1 / span 2;
-  grid-row: 2;
-  margin-top: 0;
-}
-.edu .period { color: var(--main-muted); font-size: 9.2pt; }
-
-/* Sidebar styles */
-.contact { margin: 0; padding: 0; }
-.contact li {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  margin-bottom: 2.4mm;
-  font-size: 9.6pt;
-}
-
-.contact a { color: var(--side-body); text-decoration: none; white-space: nowrap; }
-.contact a:hover { color: var(--accent); }
-
-.sidebar .section-title { color: var(--side-title); font-size: 10.6pt; margin-bottom: 2.6mm; padding-bottom: 1.2mm; border-bottom: 1px solid rgba(255,255,255,0.22); }
-.sidebar .muted { color: var(--side-muted); }
-
-.sidebar p, .sidebar li { color: var(--side-body); }
-.sidebar p { margin: 0 0 2.2mm 0; line-height: 1.4; }
-.sidebar .section-title .ico-title { color: var(--side-icon); margin-left: 0; margin-right: 3mm; }
-
-.sidebar .section { margin-bottom: 5.6mm; }
-
-.bullet-list { padding: 0; margin: 1mm 0 0 0; }
-.bullet-list li { list-style: none; margin: 0.9mm 0; position: relative; padding-left: 4mm; }
-.bullet-list li::before {
-  content: "•";
-  position: absolute; left: 0; top: 0.2em;
-  color: var(--accent);
-}
-/* Sidebar bullets are white for contrast */
-.sidebar .bullet-list li::before { color: var(--side-icon); }
-
-/* Utility */
-.muted { color: var(--main-muted); }
-.small { font-size: 9.5pt; }
-.tight { margin-bottom: 2mm; }
-
-/* Strengths items: block layout with inline icon bullet */
-.sidebar .tight { display: block; }
-.sidebar .tight .ico-bullet { display: inline-block; margin-right: 2mm; vertical-align: middle; position: relative; top: 0.02em; }
-.sidebar .tight strong { display: inline; color: var(--side-title); margin: 0; }
-
-/* Print reset (no shadows) */
-@media print {
-  body { background: transparent; }
-  .sheet { box-shadow: none; }
-  /* Prevent accidental scaling or margins by print UI */
-  .sheet { -webkit-margin-before: 0; -webkit-margin-after: 0; }
-}
-
-/* Optional: subtle timeline for Experience in main column */
-.experience { position: relative; padding-left: 0; }
-.experience::before { content: ""; position: absolute; left: -6mm; top: 3mm; bottom: 0; width: 1px; background: #e8eaf0; }
-.experience .role { position: relative; }
-.experience .role::before { content: ""; position: absolute; left: -6mm; top: 3px; width: 4.5px; height: 4.5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px #fff inset; }
-
-/* Education: optional dotted timeline aligned with Experience start, no continuous line */
-.edu.timeline-dots { position: relative; }
-.edu.timeline-dots .item { position: relative; padding-left: 0; }
-.edu.timeline-dots .item::before {
-  content: "";
-  position: absolute; left: -6mm; top: 0.85em;
-  width: 4.5px; height: 4.5px; border-radius: 50%;
-  background: var(--accent); box-shadow: 0 0 0 1px #fff inset;
-}
-
-/* Contact grid for better space usage */
-.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm 5mm; justify-items: start; align-items: center; }
-.contact-grid li { margin: 0; }
-
-/* Divider */
-.divider { height: 0; border-top: 1px solid #e0e5ee; margin: 6mm 0; }
-
-/* --- Cover Letter Specific Styles --- */
-.letter-header {
-  background: linear-gradient(170deg, var(--blue) 0%, var(--blue-darker) 100%);
-  color: var(--side-body);
-  padding: 10mm 14mm;
-}
-
-.letter-header .header-content {
+/* --- LAYOUT GRID --- */
+.header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding-bottom: 5mm;
+  border-bottom: 1px dotted var(--muted-text-color);
+  margin-bottom: 5mm;
 }
 
-.letter-header .name {
-  color: var(--side-title);
-  font-size: 19.2pt;
-  margin: 0 0 1mm 0;
-}
+.header-left { display: flex; align-items: center; gap: 5mm; }
+.headshot { width: 22mm; height: 22mm; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); object-fit: cover; }
+.header-left .name { font-family: var(--font-mono); font-size: 22pt; font-weight: 700; color: var(--primary-color); margin: 0 0 1mm; letter-spacing: -1px; }
+.header-left .tagline { font-size: 9.5pt; font-weight: 500; color: var(--muted-text-color); margin: 0; }
 
-.letter-header .tagline {
-  color: var(--side-muted);
-  font-size: 9pt;
-  text-transform: none;
-  letter-spacing: 0;
-  margin: 0;
-}
+.contact-list { list-style: none; padding: 0; margin: 0; text-align: right; font-size: 8.5pt; }
+.contact-list li { display: flex; justify-content: flex-end; align-items: center; gap: 2mm; margin-bottom: 0.5mm; }
+.contact-list a { color: var(--body-text-color); text-decoration: none; }
+.contact-list a:hover { color: var(--accent-color); }
+.contact-list .ico { color: var(--primary-color); }
 
-.letter-header .contact {
-  font-size: 9.5pt;
+.main-grid { display: grid; grid-template-columns: 112mm 1fr; gap: 8mm; flex-grow: 1; min-height: 0; }
+.main-content { display: flex; flex-direction: column; gap: 5mm; }
+.sidebar { display: flex; flex-direction: column; gap: 4mm; font-size: 9pt; }
+
+/* --- SECTION TITLES --- */
+.section-title { font-family: var(--font-mono); font-size: 12pt; font-weight: 600; color: var(--primary-color); margin: 0 0 2.5mm 0; }
+.section-title span { color: var(--accent-color); }
+
+/* --- MAIN CONTENT --- */
+.summary p { margin: 0 0 2mm; font-size: 9.5pt; }
+.experience .timeline-item:not(:last-child) { margin-bottom: 3mm; }
+.experience .item-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5mm; }
+.experience .employer-title .employer { font-size: 10.5pt; font-weight: 700; color: var(--primary-color); }
+.experience .employer-title .title { font-weight: 500; color: var(--body-text-color); font-size: 10pt; }
+.experience .period { font-family: var(--font-mono); font-size: 8pt; color: var(--muted-text-color); }
+.experience .description { font-size: 9pt; }
+
+.qr-section {
+  margin-top: auto; /* Pushes to the bottom of the flex container */
+  padding-top: 4mm;
+  border-top: 1px dotted var(--muted-text-color);
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  gap: 5mm;
+}
+.qr-section .ico-qrcode { width: 28mm; height: 28mm; color: var(--primary-color); flex-shrink: 0; }
+.qr-section a:hover .ico-qrcode { color: var(--accent-color); }
+.ico-qrcode path { stroke: currentColor; }
+.qr-text h4 { font-family: var(--font-mono); font-size: 10pt; margin: 0 0 1mm; color: var(--primary-color); }
+.qr-text p { font-size: 9pt; margin: 0 0 1mm; }
+.qr-text a { font-family: var(--font-mono); font-size: 9pt; color: var(--accent-color); text-decoration: none; }
+
+/* --- SIDEBAR --- */
+.sidebar .section { border-top: 1px dotted var(--muted-text-color); padding-top: 3mm; }
+.sidebar .section:first-child { border-top: none; padding-top: 0; }
+.sidebar .section-title { font-size: 10pt; margin-bottom: 2mm; }
+
+.strengths-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 1.5mm; }
+.strengths-list .strength-item { display: flex; align-items: flex-start; gap: 2mm; }
+.strengths-list .ico { color: var(--accent-color); width: 11pt; height: 11pt; flex-shrink: 0; margin-top: 0.2em; }
+.strengths-list strong { font-weight: 600; color: var(--primary-color); display: block; line-height: 1.2; margin-bottom: 0.5mm; }
+
+/* --- Technical Skills - Code Block Aesthetic --- */
+.technical-skills {
+  background-color: #f0f2f5;
+  border: 1px solid #e0e5ee;
+  border-radius: 4px;
+  padding: 3mm;
+  padding-top: 0;
+}
+
+.technical-skills .section-title {
+  position: relative;
+  padding: 2mm 0;
+  padding-left: 20px; /* Space for dots */
+  margin-bottom: 3mm;
+  border-bottom: 1px solid #e0e5ee;
+}
+
+/* macOS-style window dots */
+.technical-skills .section-title::before {
+  content: '•••';
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  letter-spacing: 3.5px;
+  font-family: system-ui, sans-serif;
+  font-size: 12pt;
+  color: #ddd;
+}
+
+.skills-group:not(:last-child) { margin-bottom: 4mm; }
+
+.skills-group h3 {
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  font-weight: 700;
+  margin: 0 0 2mm;
+  color: var(--muted-text-color);
+}
+.skills-group h3::before {
+  content: '// ';
+  color: var(--muted-text-color);
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
   gap: 1.5mm;
-}
-
-.letter-header .contact li {
+  padding: 0;
   margin: 0;
-  gap: 2.5mm;
+  list-style: none;
 }
 
-.letter-header .contact a {
-  color: var(--side-body);
+.skill-item {
+  background-color: #fff;
+  padding: 1mm 2.5mm;
+  border-radius: 3px;
+  font-size: 8.5pt;
+  font-weight: 500;
+  color: var(--primary-color);
+  border: 1px solid #e0e5ee;
 }
 
-.letter-header .contact .ico-contact {
-  color: var(--side-title);
-}
+.skill-item .skill-bar-container { display: none; }
+.skill-item .skill-name { flex: 0 0 auto; }
 
-/* Directly setting the stroke color for icons in the letter header to bypass inheritance issues */
-.letter-header .contact .ico-contact path,
-.letter-header .contact .ico-contact rect,
-.letter-header .contact .ico-contact circle,
-.letter-header .contact .ico-contact line {
-  stroke: var(--side-title);
-}
+.education .timeline-item { line-height: 1.3; }
+.education .timeline-item:not(:last-child) { margin-bottom: 1.5mm; }
+.education .institution-period { display: flex; justify-content: space-between; align-items: baseline; }
+.education .institution { font-weight: 600; }
+.education .period { font-family: var(--font-mono); font-size: 8pt; color: var(--muted-text-color); flex-shrink: 0; margin-left: 2mm; }
+.education .description { font-size: 8.5pt; margin-top: 0.5mm; }
 
-.letter-main {
-  padding: 14mm;
+/* --- Cover Letter Specific Styles --- */
+.letter-header {
+  text-align: center;
+  padding-bottom: 8mm;
+  border-bottom: 1px dotted var(--muted-text-color);
+  margin-bottom: 10mm;
 }
+.sender-name {
+  font-family: var(--font-mono);
+  font-size: 18pt;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 1mm;
+}
+.sender-tagline {
+  font-size: 9.5pt;
+  font-weight: 500;
+  color: var(--muted-text-color);
+  margin: 0 0 2mm 0;
+}
+.sender-details { font-size: 9pt; color: var(--muted-text-color); }
 
-.letter-content {
-  white-space: pre-wrap; /* To respect newlines from JSON */
+/* Minimal styling for code-like contact preamble */
+.code-preamble { 
+  font-family: var(--font-mono); 
+  font-size: 9pt; 
+  text-align: left; 
+  display: grid; 
+  grid-template-columns: 12mm 1fr; 
+  row-gap: 1.5mm; 
+  column-gap: 3mm; 
+  justify-content: start;
+}
+.code-line { display: contents; }
+.code-preamble .line-no { color: var(--muted-text-color); text-align: right; }
+.code-preamble .kv { color: var(--body-text-color); }
+.code-preamble .kv-key { color: var(--primary-color); }
+.code-preamble .kv-val { color: var(--accent-color); }
+.code-preamble a { color: var(--accent-color); text-decoration: none; }
+.code-preamble a:hover { text-decoration: underline; }
+.code-preamble .code-comment { color: var(--muted-text-color); }
+.letter-main-content {
   font-size: 10pt;
-  line-height: 1.4; /* Reduced from 1.6 */
+  line-height: 1.4;
 }
+.recipient-info {
+  margin-bottom: 10mm;
+}
+.letter-date {
+  margin-bottom: 10mm;
+  font-style: italic;
+  color: var(--muted-text-color);
+}
+.letter-body {
+  white-space: pre-wrap;
+}
+
+
+/* Print reset */
+@media print { body { background: transparent; } .sheet { box-shadow: none; } }

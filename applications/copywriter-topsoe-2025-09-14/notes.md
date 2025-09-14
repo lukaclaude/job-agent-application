@@ -1,20 +1,10 @@
-- **Key JD Details to Address:**
-  - Proven B2B Copywriting Experience: Emphasize your role in developing campaign concepts and crafting copy at agencies like Nord DDB and Pong.
-  - Digital Marketing Acumen: Highlight your AP Degree in Digital Marketing as a foundational credential.
-  - Collaborative and Organizational Skills: Demonstrate experience managing complex change initiatives at Novo Nordisk IT, which required cross-team alignment.
-  - Analytical Approach: While specific evidence wasn't found, emphasize your experience in change management and IT project coordination, suggesting an analytical focus.
-  - Proficiency in English: With roles centered on communication at agencies like Nord DDB, your proficiency in English is implicit.
+- Showcase my proven B2B copywriting experience, notably at Nord DDB and Pong, emphasizing campaign concepts and engaging copy creation. (evidence: phrasing/creative_communication.yaml)
+- Highlight my digital marketing acumen, leveraging my AP Degree in Digital Marketing to craft effective digital content.
+- Demonstrate my ability to understand user needs and translate complex systems into intuitive experiences, blending creative clarity with practical outcomes. (evidence: phrasing/ux_ui_design.yaml)
+- Emphasize my focus on merging data-driven insights with creative storytelling to align with strategic goals and deliver cohesive brand narratives. (evidence: phrasing/business_strategy.yaml)
+- Note my experience experimenting with AI in workflows for brainstorming, automation, and problem-solving, which aligns with Topsoe's innovative spirit. (evidence: phrasing/ai_and_automation.yaml)
 
-- **Suggested Evidence References:**
-  - experience/nord-ddb_creative.yaml
-  - experience/pong_creative-concept-developer.yaml
-  - phrasing/creative_communication.yaml
-  - experience/novo-nordisk-it_change-manager.yaml
-  - achievements/nnit_rejsekort_integration.yaml
+- Optional Differentiator: Propose leveraging my skills in AI & Automation to contribute to innovative marketing strategies, showcasing adaptability and forward-thinking. (evidence: phrasing/ai_and_automation.yaml)
 
-- **Optional Differentiator Idea:**
-  - AI and Automation in Marketing: Although not explicitly found, leverage your existing skills in AI & Automation to suggest innovation capabilities.
-
-- **Cautions:**
-  - Ensure the tone aligns with Topsoe's brand voice, particularly for technical content.
-  - Be clear about your availability for the temporary maternity cover role.
+- Caution: Ensure my tone aligns with Topsoe's brand voice, especially for technical content.
+- Caution: Be clear about my availability and commitment for the temporary maternity cover role.

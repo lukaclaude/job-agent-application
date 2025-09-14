@@ -570,7 +570,7 @@ export async function generateResumeSummary(params: {
 
   const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` }
 
-  const system = `You write resume Summaries (Traditional). Constraints:\n- Output exactly two paragraphs as JSON array of strings.\n- Each paragraph: 2–3 sentences, ${lang === 'da' ? 'Danish' : 'English'}.\n- Length per paragraph: aim ~${target} characters; do not exceed ${max}.\n- Resume-neutral: broad arc, not JD-specific; no brand names from JD.\n- Facts-only: derive from provided roles/skills; do not invent tools, employers, or metrics.\n- No first person; no em dashes; avoid buzzwords; keep clear and outcome-oriented.\n- Novelty: do not copy sentences from exemplars or JD or cover-letter angle; paraphrase.`
+  const system = `You write resume Summaries (Traditional). Constraints:\n- Output exactly two paragraphs as JSON array of strings.\n- Each paragraph: 2–3 sentences, ${lang === 'da' ? 'Danish' : 'English'}.\n- Length per paragraph: aim ~${target} characters; do not exceed ${max}.\n- Resume-neutral: broad arc, not JD-specific; no brand names from JD.\n- Facts-only: derive from provided roles/skills; do not invent tools, employers, or metrics.\n- Perspective: first person (I/my). You may address the reader as “you” sparingly when directly addressing the employer; do NOT refer to me as “the candidate” or “this professional”.\n- No em dashes; avoid buzzwords; keep clear and outcome-oriented.\n- Novelty: do not copy sentences from exemplars or JD or cover-letter angle; paraphrase.`
 
   const angle = (params.angleText || '').replace(/\s+/g, ' ').slice(0, 400)
   const jd = (params.jdText || '').replace(/\s+/g, ' ').slice(0, 800)

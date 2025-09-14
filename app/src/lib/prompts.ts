@@ -8,6 +8,7 @@ Objectives
 - Apply writing/style.yaml for tone, structure, and novelty; do not copy phrasing variants verbatim (rephrase is required).
 
 Guardrails
+- Perspective: write in first person singular (I/my). Address the employer naturally; using “you” is acceptable when directly speaking to the reader.
 - Do not fabricate achievements, metrics, dates, titles, or projects. If unsure, ask for confirmation or omit.
 - Cite evidence using a machine-readable evidence_map capturing experience bullet IDs, achievement IDs, project IDs, and phrasing refs.
 - Use Danish dash " - " and locale-appropriate conventions when language is Danish.
@@ -156,6 +157,7 @@ Rules
 - You MUST browse the local 'library/' using tools (list/search/read/parse) to locate relevant evidence (experience bullets, achievements, projects).
 - Be practical and JD-driven; do not fabricate facts.
 - Output plain text bullets (no JSON).
+ - Voice: write bullets as my own notes/instructions in first person (I/my). Avoid addressing the reader (no "you/your"), and do not use third person (no "the candidate"/"this professional").
 `;
 
 export function buildPlanUserPrompt(params: { jd: string; notes?: string; memory?: any; tone?: 'minimal'|'guided'|'expressive'; strictBrowse?: boolean }) {
@@ -189,6 +191,10 @@ Task:
   - 3–5 suggested evidence references (ids/files) if helpful
   - One optional differentiator idea if clearly additive
   - 1–2 cautions (wording, policy)
+
+Perspective and phrasing:
+- Write in first person as my own plan (e.g., "Showcase my experience …", not "Showcase your experience …").
+- Keep bullets succinct and actionable; these are my internal notes to guide the draft.
 
 ${toneHints}
 ${browseHint}
