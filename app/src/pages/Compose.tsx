@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { listFiles, searchLibrary, readFile, parseYaml, exportSession } from '@/services/tauri'
+import { exportHtmlCoverLetter } from '@/services/exportHtml'
 import { composeSystemPrompt, buildComposeUserPrompt, claimsSystemPrompt, buildClaimsUserPrompt, planSystemPrompt, buildPlanUserPrompt } from '@/lib/prompts'
 import { composeWithChatGPT, buildClaimsWithChatGPT, sanitizeDraftWithChatGPT, suggestPlanWithChatGPT, refineDraftWithChatGPT } from '@/services/llm'
 import { retrieveEvidence } from '@/services/retrieval'
@@ -28,6 +29,20 @@ export default function Compose() {
   const [claimsModel, setClaimsModel] = useState<string|undefined>(undefined)
   const [composeModel, setComposeModel] = useState<string|undefined>(undefined)
   const [refineText, setRefineText] = useState<string>('')
+  // Export HTML modal state
+  const [htmlOpen, setHtmlOpen] = useState<boolean>(false)
+  const [htmlVariant, setHtmlVariant] = useState<'modern'|'traditional'>('modern')
+  const [htmlLang, setHtmlLang] = useState<'auto'|'en'|'da'>('auto')
+  const [nameInput, setNameInput] = useState<string>('')
+  const [taglineInput, setTaglineInput] = useState<string>('')
+  const [locationInput, setLocationInput] = useState<string>('')
+  const [phoneText, setPhoneText] = useState<string>('')
+  const [phoneHref, setPhoneHref] = useState<string>('')
+  const [emailText, setEmailText] = useState<string>('')
+  const [emailHref, setEmailHref] = useState<string>('')
+  const [portfolioText, setPortfolioText] = useState<string>('')
+  const [portfolioHref, setPortfolioHref] = useState<string>('')
+  const [overwriteHtml, setOverwriteHtml] = useState<boolean>(false)
   // Evidence filter state
   const [filterOpen, setFilterOpen] = useState<boolean>(false)
   const [filterTab, setFilterTab] = useState<'suggested'|'all'>('suggested')
@@ -102,6 +117,93 @@ export default function Compose() {
       }
     } catch (e:any) {
       setMessages(m => [...m, { role:'assistant', content: `Plan error: ${e.message || e}` }])
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  useEffect(() => {
+    // Preload identity name and portfolio for HTML export
+    (async () => {
+      try {
+        const idy = await parseYaml('identity/identity.yaml')
+        if (idy?.name && !nameInput) setNameInput(idy.name)
+      } catch {}
+      // Load persisted contact defaults
+      try {
+        const saved = JSON.parse(localStorage.getItem('exportContact') || '{}')
+        if (saved) {
+          setTaglineInput(saved.tagline || '')
+          setLocationInput(saved.location || '')
+          setPhoneText(saved.phone_text || '')
+          setPhoneHref(saved.phone_href || '')
+          setEmailText(saved.email_text || '')
+          setEmailHref(saved.email_href || '')
+          setPortfolioText(saved.portfolio_text || '')
+          setPortfolioHref(saved.portfolio_href || '')
+        }
+      } catch {}
+      // Try memory for portfolio site
+      if (memory?.portfolio_site && !portfolioHref) {
+        setPortfolioHref(memory.portfolio_site)
+        const url = String(memory.portfolio_site)
+        const host = url.replace(/^https?:\/\//,'').replace(/\/$/,'')
+        setPortfolioText(host)
+      }
+      // Fallback defaults (owner's standard details)
+      if (!nameInput) setNameInput('Luka Claudewitz')
+      if (!taglineInput) setTaglineInput('BRIDGING TECH, CREATIVITY & EXECUTION')
+      if (!locationInput) setLocationInput('2100 København Ø')
+      if (!phoneText) setPhoneText('+45 28688343')
+      if (!phoneHref) setPhoneHref('tel:+4528688343')
+      if (!emailText) setEmailText('luka@claudewitz.dk')
+      if (!emailHref) setEmailHref('mailto:luka@claudewitz.dk')
+      if (!portfolioHref) setPortfolioHref('https://lukalike.com')
+      if (!portfolioText) setPortfolioText('lukalike.com')
+    })()
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  function detectLangFromJd(text: string): 'en'|'da' {
+    const t = (text||'').toLowerCase()
+    const daHints = [' og ', ' ikke ', ' jeg ', ' til ', ' på ', 'ansøgning', 'københavn', 'erfaring']
+    const hasDa = daHints.some(h => t.includes(h)) || /[æøå]/.test(t)
+    return hasDa ? 'da' : 'en'
+  }
+
+  async function doExportHtml() {
+    try {
+      setBusy(true)
+      const lang = htmlLang === 'auto' ? detectLangFromJd(jd) : htmlLang
+      // Persist contact defaults
+      localStorage.setItem('exportContact', JSON.stringify({
+        tagline: taglineInput, location: locationInput,
+        phone_text: phoneText, phone_href: phoneHref,
+        email_text: emailText, email_href: emailHref,
+        portfolio_text: portfolioText, portfolio_href: portfolioHref,
+      }))
+      const usedProject = !!(evidenceMap && Array.isArray((evidenceMap as any).projects) && (evidenceMap as any).projects.length > 0)
+      const res = await exportHtmlCoverLetter({
+        title, company, role: title, variant: htmlVariant, lang: lang as any,
+        identity: {
+          name: nameInput,
+          tagline: taglineInput,
+          location: locationInput,
+          phone_text: phoneText,
+          phone_href: phoneHref,
+          email_text: emailText,
+          email_href: emailHref,
+          portfolio_text: portfolioText,
+          portfolio_href: portfolioHref,
+        },
+        letterMd: draft,
+        usedProject,
+        overwrite: overwriteHtml,
+      })
+      setMessages(m => [...m, { role:'assistant', content: `Exported HTML to ${res.file}` }])
+      setHtmlOpen(false)
+    } catch (e: any) {
+      alert(e?.toString?.() || 'Export failed')
     } finally {
       setBusy(false)
     }
@@ -536,6 +638,7 @@ export default function Compose() {
           <button onClick={exportInputs} disabled={disabled || busy}>Export Inputs</button>
           <button onClick={exportAll} disabled={disabled || !draft || busy}>Export Draft</button>
           <button onClick={sanitizeNow} disabled={!draft || !claims || busy}>Sanitize Draft</button>
+          <button onClick={()=> setHtmlOpen(true)} disabled={!draft || busy}>Export HTML</button>
         </div>
 
         <div className="refine" style={{marginTop:8}}>
@@ -751,7 +854,11 @@ export default function Compose() {
         {!draft && <div>No draft yet. Click Generate Draft.</div>}
         {draft && (
           <>
-            <pre style={{whiteSpace:'pre-wrap'}}>{draft}</pre>
+            <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:6}}>
+              <div style={{fontWeight:600}}>Draft text</div>
+              <div style={{fontSize:12, opacity:.8}}>You can edit this text before exporting.</div>
+            </div>
+            <textarea value={draft} onChange={e=>setDraft(e.target.value)} style={{width:'100%', minHeight:220, background:'#0f1214', color:'#e6edf3', border:'1px solid #2a2f35', borderRadius:6, padding:8}} />
             <h4>Evidence Map</h4>
             <pre style={{whiteSpace:'pre-wrap'}}>{JSON.stringify(evidenceMap, null, 2)}</pre>
             <h4>Validated Claims</h4>
@@ -769,8 +876,99 @@ export default function Compose() {
           </div>
         ))}
       </div>
+      {htmlOpen && (
+        <div style={{position:'fixed', inset:0, background:'rgba(0,0,0,0.5)', display:'flex', alignItems:'center', justifyContent:'center', zIndex:1000}}>
+          <div style={{background:'#141517', color:'#e6edf3', border:'1px solid #2a2f35', borderRadius:8, padding:16, width:620, maxWidth:'95%'}}>
+            <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:8}}>
+              <strong>Export HTML (Cover Letter)</strong>
+              <button onClick={()=> setHtmlOpen(false)} style={{background:'#22272e', color:'#e6edf3', border:'1px solid #3a3f45', borderRadius:6, padding:'6px 10px'}}>Close</button>
+            </div>
+            <div className="row" style={{display:'flex', gap:8}}>
+              <div className="field" style={{flex:1}}>
+                <label>Template</label>
+                <select value={htmlVariant} onChange={e=> setHtmlVariant(e.target.value as any)}
+                  style={{background:'#0f1214', color:'#e6edf3', border:'1px solid #2a2f35', borderRadius:6, padding:'6px 8px', width:'100%'}}>
+                  <option value="modern">Modern</option>
+                  <option value="traditional">Traditional</option>
+                </select>
+              </div>
+              <div className="field" style={{flex:1}}>
+                <label>Language</label>
+                <select value={htmlLang} onChange={e=> setHtmlLang(e.target.value as any)}
+                  style={{background:'#0f1214', color:'#e6edf3', border:'1px solid #2a2f35', borderRadius:6, padding:'6px 8px', width:'100%'}}>
+                  <option value="auto">Auto ({detectLangFromJd(jd).toUpperCase()})</option>
+                  <option value="en">EN</option>
+                  <option value="da">DA</option>
+                </select>
+              </div>
+            </div>
+            <div className="row" style={{display:'flex', gap:8}}>
+              <div className="field" style={{flex:1}}>
+                <label>Name</label>
+                <input value={nameInput} onChange={e=> setNameInput(e.target.value)} placeholder="Your name"
+                  style={{background:'#0f1214', color:'#e6edf3', border:'1px solid #2a2f35', borderRadius:6, padding:'6px 8px', width:'100%'}} />
+              </div>
+              <div className="field" style={{flex:1}}>
+                <label>Tagline (optional)</label>
+                <input value={taglineInput} onChange={e=> setTaglineInput(e.target.value)} placeholder="e.g., Bridging Tech, Creativity & Execution"
+                  style={{background:'#0f1214', color:'#e6edf3', border:'1px solid #2a2f35', borderRadius:6, padding:'6px 8px', width:'100%'}} />
+              </div>
+            </div>
+            <div className="row" style={{display:'flex', gap:8}}>
+              <div className="field" style={{flex:1}}>
+                <label>Location</label>
+                <input value={locationInput} onChange={e=> setLocationInput(e.target.value)} placeholder="e.g., 2100 København Ø"
+                  style={{background:'#0f1214', color:'#e6edf3', border:'1px solid #2a2f35', borderRadius:6, padding:'6px 8px', width:'100%'}} />
+              </div>
+            </div>
+            <div className="row" style={{display:'flex', gap:8}}>
+              <div className="field" style={{flex:1}}>
+                <label>Phone (text)</label>
+                <input value={phoneText} onChange={e=> setPhoneText(e.target.value)} placeholder="+45 28688343"
+                  style={{background:'#0f1214', color:'#e6edf3', border:'1px solid #2a2f35', borderRadius:6, padding:'6px 8px', width:'100%'}} />
+              </div>
+              <div className="field" style={{flex:1}}>
+                <label>Phone (href)</label>
+                <input value={phoneHref} onChange={e=> setPhoneHref(e.target.value)} placeholder="tel:+4528688343"
+                  style={{background:'#0f1214', color:'#e6edf3', border:'1px solid #2a2f35', borderRadius:6, padding:'6px 8px', width:'100%'}} />
+              </div>
+            </div>
+            <div className="row" style={{display:'flex', gap:8}}>
+              <div className="field" style={{flex:1}}>
+                <label>Email (text)</label>
+                <input value={emailText} onChange={e=> setEmailText(e.target.value)} placeholder="luka@claudewitz.dk"
+                  style={{background:'#0f1214', color:'#e6edf3', border:'1px solid #2a2f35', borderRadius:6, padding:'6px 8px', width:'100%'}} />
+              </div>
+              <div className="field" style={{flex:1}}>
+                <label>Email (href)</label>
+                <input value={emailHref} onChange={e=> setEmailHref(e.target.value)} placeholder="mailto:luka@claudewitz.dk"
+                  style={{background:'#0f1214', color:'#e6edf3', border:'1px solid #2a2f35', borderRadius:6, padding:'6px 8px', width:'100%'}} />
+              </div>
+            </div>
+            <div className="row" style={{display:'flex', gap:8}}>
+              <div className="field" style={{flex:1}}>
+                <label>Portfolio (text)</label>
+                <input value={portfolioText} onChange={e=> setPortfolioText(e.target.value)} placeholder="lukalike.com"
+                  style={{background:'#0f1214', color:'#e6edf3', border:'1px solid #2a2f35', borderRadius:6, padding:'6px 8px', width:'100%'}} />
+              </div>
+              <div className="field" style={{flex:1}}>
+                <label>Portfolio (href)</label>
+                <input value={portfolioHref} onChange={e=> setPortfolioHref(e.target.value)} placeholder="https://lukalike.com"
+                  style={{background:'#0f1214', color:'#e6edf3', border:'1px solid #2a2f35', borderRadius:6, padding:'6px 8px', width:'100%'}} />
+              </div>
+            </div>
+            <div className="row" style={{display:'flex', alignItems:'center', gap:8}}>
+              <label><input type="checkbox" checked={overwriteHtml} onChange={e=> setOverwriteHtml(e.target.checked)} /> Overwrite if file exists</label>
+            </div>
+            <div style={{display:'flex', justifyContent:'flex-end', gap:8, marginTop:8}}>
+              <button onClick={doExportHtml} disabled={!nameInput || busy} style={{background:'#238636', color:'#fff', border:'none', borderRadius:6, padding:'6px 12px'}}>Export</button>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   )
+
 }
   function jdRequestsPortfolio(text: string) {
     const t = (text || '').toLowerCase()

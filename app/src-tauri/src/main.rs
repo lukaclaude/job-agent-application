@@ -7,6 +7,9 @@ use std::fs;
 use std::io::{BufRead, BufReader};
 use std::path::{Path, PathBuf};
 use walkdir::WalkDir;
+use pulldown_cmark::{html, Options, Parser};
+use ammonia::Builder as AmmoniaBuilder;
+use std::collections::HashSet;
 
 fn find_repo_root(start: &Path) -> Option<PathBuf> {
     let mut cur = start.to_path_buf();
@@ -167,6 +170,20 @@ fn sanitize_component(s: &str) -> String {
     if trimmed.is_empty() { "untitled".to_string() } else { trimmed }
 }
 
+fn safe_filename_component_pretty(s: &str) -> String {
+    // Preserve spaces and capitalization, but remove unsafe characters
+    let forbidden = ['/', '\\', ':', '*', '?', '"', '<', '>', '|'];
+    let mut out = String::with_capacity(s.len());
+    for ch in s.chars() {
+        if forbidden.contains(&ch) { continue; }
+        // Normalize weird control characters
+        if ch.is_control() { continue; }
+        out.push(ch);
+    }
+    let trimmed = out.trim();
+    if trimmed.is_empty() { "Untitled".to_string() } else { trimmed.to_string() }
+}
+
 #[derive(Deserialize)]
 struct ExportArgs {
     title: String,
@@ -248,9 +265,177 @@ fn export_session(args: ExportArgs) -> Result<ExportResult, String> {
     })
 }
 
+fn copy_dir_all(src: &Path, dst: &Path) -> Result<()> {
+    fs::create_dir_all(dst)?;
+    for entry in WalkDir::new(src).into_iter().filter_map(|e| e.ok()) {
+        let path = entry.path();
+        let rel = path.strip_prefix(src).unwrap_or(path);
+        let target = dst.join(rel);
+        if entry.file_type().is_dir() {
+            fs::create_dir_all(&target)?;
+        } else if entry.file_type().is_file() {
+            if let Some(parent) = target.parent() { fs::create_dir_all(parent)?; }
+            fs::copy(path, &target)?;
+        }
+    }
+    Ok(())
+}
+
+#[allow(dead_code)]
+fn md_to_html_sanitized(md: &str) -> String {
+    let mut opts = Options::empty();
+    opts.insert(Options::ENABLE_TABLES);
+    opts.insert(Options::ENABLE_STRIKETHROUGH);
+    opts.insert(Options::ENABLE_SMART_PUNCTUATION);
+    let parser = Parser::new_ext(md, opts);
+    let mut html_out = String::new();
+    html::push_html(&mut html_out, parser);
+    // Sanitize to avoid any dangerous HTML
+    let schemes: HashSet<&'static str> = ["http","https","mailto","tel"].into_iter().collect();
+    let mut builder = AmmoniaBuilder::default();
+    builder.url_schemes(schemes);
+    builder.clean(&html_out).to_string()
+}
+
+fn sanitize_dashes(s: &str) -> String {
+    let mut out = s.replace('—', " - ").replace('–', " - ").replace('−', " - ");
+    while out.contains("  -  ") { out = out.replace("  -  ", " - "); }
+    out
+}
+
+fn html_escape(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    for ch in s.chars() {
+        match ch {
+            '&' => out.push_str("&amp;"),
+            '<' => out.push_str("&lt;"),
+            '>' => out.push_str("&gt;"),
+            '"' => out.push_str("&quot;"),
+            '\'' => out.push_str("&#39;"),
+            _ => out.push(ch),
+        }
+    }
+    out
+}
+
+#[derive(Deserialize)]
+struct ExportHtmlCoverArgs {
+    title: String,
+    company: String,
+    role: String,
+    variant: String, // 'modern' | 'traditional'
+    lang: String,    // 'en' | 'da'
+    name: String,
+    tagline: Option<String>,
+    location: Option<String>,
+    phone_text: Option<String>,
+    phone_href: Option<String>,
+    email_text: Option<String>,
+    email_href: Option<String>,
+    portfolio_text: Option<String>,
+    portfolio_href: Option<String>,
+    letter_md: String,
+    used_project: Option<bool>,
+    overwrite: Option<bool>,
+}
+
+#[derive(Serialize)]
+struct ExportHtmlCoverResult { folder: String, file: String }
+
+#[tauri::command]
+fn export_html_cover_letter(args: ExportHtmlCoverArgs) -> Result<ExportHtmlCoverResult, String> {
+    let (repo, _lib_root) = repo_and_library_root().map_err(|e| e.to_string())?;
+    let apps = repo.join("applications");
+    let now = chrono::Local::now();
+    let date = now.format("%Y-%m-%d").to_string();
+    let title_s = sanitize_component(&args.title);
+    let company_s = sanitize_component(&args.company);
+    let session_folder = apps.join(format!("{}-{}-{}", title_s, company_s, date));
+    fs::create_dir_all(&session_folder).map_err(|e| e.to_string())?;
+
+    // Export subfolder
+    let export_folder = session_folder.join("export").join("cover-letter");
+    fs::create_dir_all(&export_folder).map_err(|e| e.to_string())?;
+
+    // Copy assets for selected variant
+    let variant = if args.variant.to_lowercase().contains("modern") { "modern" } else { "traditional" };
+    let tpl_assets = repo.join("templates").join(variant).join("assets");
+    if tpl_assets.is_dir() {
+        let dst_assets = export_folder.join("assets");
+        copy_dir_all(&tpl_assets, &dst_assets).map_err(|e| e.to_string())?;
+    }
+
+    // Load template
+    let template_path = repo.join("templates").join(variant).join("cover_letter").join("template.html");
+    let html_tpl = fs::read_to_string(&template_path).map_err(|e| e.to_string())?;
+
+    // Build data JSON for trace and letter body (plain text => HTML-escaped, preserve newlines via template CSS pre-wrap)
+    let _used_project = args.used_project.unwrap_or(false);
+    let body_raw = sanitize_dashes(&args.letter_md);
+    let body_html = html_escape(&body_raw);
+
+    // Placeholder replacements
+    let name = args.name;
+    let tagline = args.tagline.unwrap_or_default();
+    let location = args.location.unwrap_or_default();
+    let phone_text = args.phone_text.unwrap_or_default();
+    let phone_href = args.phone_href.unwrap_or_default();
+    let email_text = args.email_text.unwrap_or_default();
+    let email_href = args.email_href.unwrap_or_default();
+    let portfolio_text = args.portfolio_text.unwrap_or_else(|| "lukalike.com".to_string());
+    let portfolio_href = args.portfolio_href.unwrap_or_else(|| "https://lukalike.com".to_string());
+
+    // Replace placeholders
+    let mut rendered = html_tpl
+        .replace("{{LANG}}", &args.lang)
+        .replace("{{NAME}}", &name)
+        .replace("{{TAGLINE}}", &tagline)
+        .replace("{{LOCATION}}", &location)
+        .replace("{{PHONE_TEXT}}", &phone_text)
+        .replace("{{PHONE_HREF}}", &phone_href)
+        .replace("{{EMAIL_TEXT}}", &email_text)
+        .replace("{{EMAIL_HREF}}", &email_href)
+        .replace("{{PORTFOLIO_TEXT}}", &portfolio_text)
+        .replace("{{PORTFOLIO_HREF}}", &portfolio_href)
+        .replace("{{LETTER_BODY}}", &body_html);
+
+    // Rewrite asset paths for export layout
+    rendered = rendered.replace("../assets/", "assets/");
+
+    // No export-time CSS overrides; templates control spacing (pre-wrap preserves editor newlines)
+
+    // Compute employer-facing filename
+    let doc_type = match args.lang.as_str() { "da" => "Ansøgning", _ => "Cover Letter" };
+    let fname = format!("{} - {} - {} - Luka Claudewitz.html", safe_filename_component_pretty(&args.role), safe_filename_component_pretty(&args.company), doc_type);
+    let out_path = export_folder.join(&fname);
+    if out_path.exists() && !args.overwrite.unwrap_or(false) {
+        return Err("File already exists; set overwrite to true to replace".to_string());
+    }
+    fs::write(&out_path, rendered).map_err(|e| e.to_string())?;
+
+    // Write trace JSON
+    let trace = serde_json::json!({
+        "lang": args.lang,
+        "name": name,
+        "tagline": tagline,
+        "location": location,
+        "phone_text": phone_text,
+        "phone_href": phone_href,
+        "email_text": email_text,
+        "email_href": email_href,
+        "portfolio_text": portfolio_text,
+        "portfolio_href": portfolio_href,
+        "letter_body": body_raw,
+    });
+    let trace_name = format!("data.cover_letter.{}.json", args.lang);
+    fs::write(export_folder.join(trace_name), serde_json::to_string_pretty(&trace).unwrap_or("{}".to_string())).map_err(|e| e.to_string())?;
+
+    Ok(ExportHtmlCoverResult { folder: export_folder.to_string_lossy().to_string(), file: out_path.to_string_lossy().to_string() })
+}
+
 fn main() {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![list_files, search_library, read_file, parse_yaml, export_session])
+        .invoke_handler(tauri::generate_handler![list_files, search_library, read_file, parse_yaml, export_session, export_html_cover_letter])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

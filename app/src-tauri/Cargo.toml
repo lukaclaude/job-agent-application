@@ -21,3 +21,5 @@ thiserror = "1"
 regex = "1"
 pathdiff = "0.2"
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
+pulldown-cmark = "0.9"
+ammonia = "4"
