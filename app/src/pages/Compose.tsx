@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { listFiles, searchLibrary, readFile, parseYaml, exportSession } from '@/services/tauri'
-import { exportHtmlCoverLetter } from '@/services/exportHtml'
+import { exportHtmlCoverLetter, exportHtmlResume } from '@/services/exportHtml'
 import { composeSystemPrompt, buildComposeUserPrompt, claimsSystemPrompt, buildClaimsUserPrompt, planSystemPrompt, buildPlanUserPrompt } from '@/lib/prompts'
-import { composeWithChatGPT, buildClaimsWithChatGPT, sanitizeDraftWithChatGPT, suggestPlanWithChatGPT, refineDraftWithChatGPT } from '@/services/llm'
+import { composeWithChatGPT, buildClaimsWithChatGPT, sanitizeDraftWithChatGPT, suggestPlanWithChatGPT, refineDraftWithChatGPT, generateResumeExperienceLines } from '@/services/llm'
 import { retrieveEvidence } from '@/services/retrieval'
 import { buildProfileMemory } from '@/services/memory'
 import { validateClaims } from '@/services/validate'
@@ -43,6 +43,13 @@ export default function Compose() {
   const [portfolioText, setPortfolioText] = useState<string>('')
   const [portfolioHref, setPortfolioHref] = useState<string>('')
   const [overwriteHtml, setOverwriteHtml] = useState<boolean>(false)
+  // Resume export modal state
+  const [resumeOpen, setResumeOpen] = useState<boolean>(false)
+  const [resumeVariant, setResumeVariant] = useState<'modern'|'traditional'>('traditional')
+  const [resumeLang, setResumeLang] = useState<'auto'|'en'|'da'>('auto')
+  const [resumeSummary1, setResumeSummary1] = useState<string>('')
+  const [resumeSummary2, setResumeSummary2] = useState<string>('')
+  const [includeStrengths, setIncludeStrengths] = useState<boolean>(true)
   // Evidence filter state
   const [filterOpen, setFilterOpen] = useState<boolean>(false)
   const [filterTab, setFilterTab] = useState<'suggested'|'all'>('suggested')
@@ -169,6 +176,21 @@ export default function Compose() {
     const daHints = [' og ', ' ikke ', ' jeg ', ' til ', ' på ', 'ansøgning', 'københavn', 'erfaring']
     const hasDa = daHints.some(h => t.includes(h)) || /[æøå]/.test(t)
     return hasDa ? 'da' : 'en'
+  }
+
+  function openResumeModal() {
+    // Prefill resume summary from template-like defaults (editable)
+    const lang = resumeLang === 'auto' ? detectLangFromJd(jd) : resumeLang
+    if (!resumeSummary1 || !resumeSummary2) {
+      if (lang === 'da') {
+        setResumeSummary1('Med en baggrund i IT, serviceledelse og kreativ kommunikation arbejder jeg i krydsfeltet mellem teknologi, proces og menneskelig forståelse. Jeg omsætter komplekse idéer til konkrete løsninger, der skaber værdi for både brugere og organisationer.')
+        setResumeSummary2('Jeg arbejder praktisk med generativ AI og automatisering til at effektivisere processer og forbedre indholdskvalitet. Samtidig har jeg erfaring med koordinering, brobygning og implementering på tværs af teams og discipliner.')
+      } else {
+        setResumeSummary1('With a background spanning IT coordination, creative strategy, and content development, I work at the intersection of structure and human relevance—aligning stakeholders, simplifying complexity, and supporting reliable delivery.')
+        setResumeSummary2('I apply LLMs and automation to streamline workflows and enhance content quality, paired with training in digital marketing and a creative communication degree. I’m detail‑oriented and outcomes‑focused.')
+      }
+    }
+    setResumeOpen(true)
   }
 
   async function doExportHtml() {
@@ -492,6 +514,199 @@ export default function Compose() {
     setMessages(m => [...m, { role:'assistant', content: `Exported to ${res.folder}` }])
   }
 
+  function buildPeriod(start?: number, end?: number | 'present') {
+    const s = start ? String(start) : ''
+    const e = end === 'present' ? 'present' : (end ? String(end) : '')
+    if (s && e) return `${s} – ${e}`
+    if (s && !e) return `${s} – present`
+    return ''
+  }
+
+  function trimOneLine(s: string, maxChars = 220) {
+    const line = (s || '').replace(/\s+/g, ' ').trim()
+    return line.length > maxChars ? line.slice(0, maxChars) : line
+  }
+
+  function pickDisplayTitle(data: any, lang: 'en'|'da'): string {
+    const aliases: string[] = Array.isArray(data?.role_aliases) ? data.role_aliases : []
+    if (aliases.length > 0) {
+      // Prefer localized alias, then the shortest alias to keep layout tight
+      if (lang === 'da') {
+        const daPref = aliases.find(a => /[æøåÆØÅ]|kreativ|koordinator|teknisk/i.test(a))
+        if (daPref) return daPref
+      } else {
+        const enPref = aliases.find(a => /^[ -~]+$/.test(a)) // ASCII-ish heuristic
+        if (enPref) return enPref
+      }
+      return aliases.slice().sort((a,b)=> a.length - b.length)[0]
+    }
+    return String(data?.title || '')
+  }
+
+  async function doExportResume() {
+    try {
+      setBusy(true)
+      const lang = resumeLang === 'auto' ? detectLangFromJd(jd) : resumeLang
+      const cvLabel = 'CURRICULUM VITAE'
+
+      // Contact + identity
+      const identity = {
+        name: nameInput || 'Luka Claudewitz',
+        tagline: taglineInput || 'BRIDGING TECH, CREATIVITY & EXECUTION',
+        location: locationInput || undefined,
+        phone_text: phoneText || undefined,
+        phone_href: phoneHref || undefined,
+        email_text: emailText || undefined,
+        email_href: emailHref || undefined,
+        website_text: portfolioText || undefined,
+        website_href: portfolioHref || undefined,
+        headshot: 'assets/CV files/Images/Luka headshot.png',
+      }
+
+      // Experience: ONLY adapt descriptions via LLM; keep employer, title, and years as curated
+      const expFiles = (await listFiles('experience')).filter(p => p.endsWith('.yaml'))
+      const factsByOrg: Record<string,string> = {}
+      for (const f of expFiles) {
+        const data = await parseYaml(f)
+        const employer = data?.org || ''
+        if (!employer) continue
+        const parts: string[] = []
+        if (data?.summary) parts.push(String(data.summary))
+        if (Array.isArray(data?.bullets)) {
+          for (const b of data.bullets) if (b?.text) parts.push(String(b.text))
+        }
+        // Keep facts compact
+        const facts = parts.join(' ').replace(/\s+/g, ' ').slice(0, 1200)
+        factsByOrg[employer] = facts
+      }
+      const curatedEn = [
+        { employer: 'Nord DDB Copenhagen', title: 'Junior creative', period: '2024 – 2024' },
+        { employer: 'PONG', title: 'Junior creative', period: '2023 – 2024' },
+        { employer: 'Freelance', title: 'Photographer', period: '2020 – 2021' },
+        { employer: 'Novo Nordisk IT', title: 'Change Manager', period: '2013 – 2019' },
+        { employer: 'ADmire ApS', title: 'Quality and Support Coordinator', period: '2009 – 2013' },
+        { employer: 'IBM Dublin', title: 'Technical representative', period: '2008 – 2009' },
+      ]
+      const curatedDa = [
+        { employer: 'Nord DDB Copenhagen', title: 'Junior creative', period: '2024 – 2024' },
+        { employer: 'PONG', title: 'Junior creative', period: '2023 – 2024' },
+        { employer: 'Freelance', title: 'Fotograf', period: '2020 – 2021' },
+        { employer: 'Novo Nordisk IT', title: 'Change Manager', period: '2013 – 2019' },
+        { employer: 'ADmire ApS', title: 'Quality & Support Coordinator', period: '2009 – 2013' },
+        { employer: 'IBM Dublin', title: 'Technical representative', period: '2008 – 2009' },
+      ]
+      const defaultDescEn: Record<string,string> = {
+        'Nord DDB Copenhagen': 'Developed concepts and campaigns for both existing and new clients. Collaborated closely with creative teams to prepare presentations, focusing on cross-media campaigns, visual identity, and concept development.',
+        'PONG': 'Created campaign concepts rooted in data and audience insight. Collaborated with internal teams and clients to ensure brand-aligned messaging and creative strategy.',
+        'Freelance': 'Portrait, fashion, and street photography with emphasis on lighting, composition, and post-production in Lightroom and Photoshop.',
+        'Novo Nordisk IT': 'Planned and executed complex infrastructure changes for enterprise clients, aligning stakeholders and communicating scope, expectations, and risks.',
+        'ADmire ApS': 'Led service operations with focus on structure, consistency, and user satisfaction. Drove process improvements and documentation quality.',
+        'IBM Dublin': 'Supported operational tech infrastructure across internal and external systems with troubleshooting and technical assistance.',
+      }
+      const defaultDescDa: Record<string,string> = {
+        'Nord DDB Copenhagen': 'Udviklede koncepter og kampagner for eksisterende og nye kunder i tæt samarbejde med kreative teams.',
+        'PONG': 'Koncepter baseret på data og målgruppeindsigt. Understøttede brand-alignment og kreativ strategi.',
+        'Freelance': 'Portræt-, mode- og gadefotografi med fokus på lys, komposition og efterbehandling.',
+        'Novo Nordisk IT': 'Planlagde og eksekverede komplekse infrastrukturændringer og sikrede alignment på tværs af interessenter.',
+        'ADmire ApS': 'Drev serviceprocesser, dokumentation og forbedringer med fokus på struktur og brugertilfredshed.',
+        'IBM Dublin': 'Supporterede interne og eksterne systemer med fejlsøgning og teknisk assistance.',
+      }
+
+      const curated = (lang === 'da') ? curatedDa : curatedEn
+      // Default descriptions (fallbacks)
+      const defaultDesc: Record<string,string> = (lang === 'da') ? defaultDescDa : defaultDescEn
+
+      // Try LLM generation of short lines (facts-only, angle-aware, exemplar-guided)
+      let llmLines: { employer: string; line: string }[] = []
+      try {
+        const settings = JSON.parse(localStorage.getItem('settings') || '{}')
+        if (settings.apiKey) {
+          const angleText = (debug?.angleBridge || '').toString()
+          const roles = curated.map(c => ({ employer: c.employer, facts: factsByOrg[c.employer] || '' }))
+          const exemplars = curated.map(c => ({ employer: c.employer, example: defaultDesc[c.employer] || '' }))
+          llmLines = await generateResumeExperienceLines({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', lang: (lang as any), angleText, roles, exemplars, maxChars: 235 })
+        }
+      } catch (e) {
+        console.warn('Resume LLM lines failed, using defaults', e)
+      }
+      const llmByOrg: Record<string,string> = {}
+      for (const x of llmLines) if (x?.employer && x?.line) llmByOrg[x.employer] = trimOneLine(x.line, 235)
+
+      const expItems = curated.map(item => ({
+        employer: item.employer,
+        title: item.title,
+        period: item.period,
+        description: llmByOrg[item.employer] || defaultDesc[item.employer] || '',
+      }))
+
+      // Education: keep as curated (do not adapt)
+      const education = (lang === 'da')
+        ? [
+            { institution: 'Bachelor i Visuel Kommunikation, DMJX', period: '2021 – 2024', description: 'Struktureret tilgang til konceptudvikling, der bygger bro mellem teknologi og kommunikation.' },
+            { institution: 'AP Degree i Sales & Marketing, Bigum&Co', period: '2019 – 2019', description: 'Salg- og markedsføringsprincipper samt digitale kommunikationsteknikker til at fremme forretningsvækst og styrke brandbevidsthed.' },
+            { institution: 'Data- og kommunikation, TEC', period: '2009 – 2011', description: 'Viden og anvendelse af data og software inden for kommunikationssystemer og netværksteknologier.' },
+          ]
+        : [
+            { institution: 'Bachelor in Visual Communication, DMJX', period: '2021 – 2024', description: 'Structured approach to concept development bridging technology and communication.' },
+            { institution: 'AP Degree in Sales and Marketing, Bigum&Co', period: '2019 – 2019', description: 'Sales strategies, marketing principles, and digital communication techniques to drive business growth and brand awareness.' },
+            { institution: 'Data and communication, TEC', period: '2009 – 2011', description: 'Knowledge and application within data and software in communication systems, and network technologies.' },
+          ]
+
+      // Skills (traditional): conservative defaults
+      const skills = (lang === 'da')
+        ? [
+            'Tværfaglig koordinering og samarbejde',
+            'Anvendt brug af AI/LLMs og automationsværktøjer',
+            'SEO‑principper og digital content‑strategi',
+            'Projektplanlægning og leverancesporing',
+            'Struktureret dokumentation og alignment',
+            'Prompt engineering og generative workflows',
+            'Brugercentreret tænkning på tværs af platforme',
+          ]
+        : [
+            'Cross-functional coordination and collaboration',
+            'Applied use of AI, LLMs, and automation tools',
+            'SEO principles and digital content strategy',
+            'Project planning and delivery tracking',
+            'Structured documentation and alignment',
+            'Prompt engineering and generative workflows',
+            'User-centered thinking across platforms',
+          ]
+
+      // Strengths (fixed icons, localized text)
+      const strengths = (lang === 'da')
+        ? [
+            { icon:'i-puzzle', title:'Datadrevet problemløsning', description:'Oversætter brugerbehov til effektive, dataunderstøttede løsninger og sikrer fælles retning.' },
+            { icon:'i-ai', title:'Anvendt AI‑kompetence', description:'Praktisk erfaring med LLMs og automatisering til at accelerere research, levering og eksperimenter.' },
+            { icon:'i-heart', title:'Menneskecentreret teknologi', description:'Fokus på klarhed og tilgængelighed, så teknologi gavner både brugeroplevelse og forretning.' },
+          ]
+        : [
+            { icon:'i-puzzle', title:'Technology-driven problem-solving', description:'Adept at translating user needs into effective, data-informed solutions and aligning cross-functional stakeholders.' },
+            { icon:'i-ai', title:'Applied AI literacy', description:'Hands-on experience applying LLMs and automation to accelerate research, delivery, and experimentation.' },
+            { icon:'i-heart', title:'Humanizing technology', description:'A focus on clarity and accessibility so systems and content serve both user experience and business outcomes.' },
+          ]
+
+      const summary = [resumeSummary1, resumeSummary2].map(s=> s.trim()).filter(Boolean)
+
+      const res = await exportHtmlResume({
+        title, company, role: title, variant: resumeVariant, lang: lang as any, cvLabel: 'CURRICULUM VITAE',
+        identity,
+        summary,
+        experience: expItems.map(({employer,title,period,description})=>({ employer, title, period, description })),
+        education,
+        skills,
+        strengths: includeStrengths ? strengths : [],
+        overwrite: true,
+      })
+      setMessages(m => [...m, { role:'assistant', content: `Exported Resume HTML to ${res.file}` }])
+      setResumeOpen(false)
+    } catch (e:any) {
+      alert(e?.message || String(e))
+    } finally {
+      setBusy(false)
+    }
+  }
+
   function normalizePortfolioRendering(md: string, site?: string, portfolioRequested?: boolean, evidenceMap?: any): string {
     try {
       let out = md || ''
@@ -639,6 +854,7 @@ export default function Compose() {
           <button onClick={exportAll} disabled={disabled || !draft || busy}>Export Draft</button>
           <button onClick={sanitizeNow} disabled={!draft || !claims || busy}>Sanitize Draft</button>
           <button onClick={()=> setHtmlOpen(true)} disabled={!draft || busy}>Export HTML</button>
+          <button onClick={()=> openResumeModal()} disabled={!draft || busy}>Export Resume HTML</button>
         </div>
 
         <div className="refine" style={{marginTop:8}}>
@@ -962,6 +1178,46 @@ export default function Compose() {
             </div>
             <div style={{display:'flex', justifyContent:'flex-end', gap:8, marginTop:8}}>
               <button onClick={doExportHtml} disabled={!nameInput || busy} style={{background:'#238636', color:'#fff', border:'none', borderRadius:6, padding:'6px 12px'}}>Export</button>
+            </div>
+          </div>
+        </div>
+      )}
+      {resumeOpen && (
+        <div style={{position:'fixed', inset:0, background:'rgba(0,0,0,0.5)', display:'flex', alignItems:'center', justifyContent:'center', zIndex:1000}}>
+          <div style={{background:'#141517', color:'#e6edf3', border:'1px solid #2a2f35', borderRadius:8, padding:16, width:720, maxWidth:'95%'}}>
+            <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:8}}>
+              <strong>Export Resume (HTML)</strong>
+              <button onClick={()=> setResumeOpen(false)} style={{background:'#22272e', color:'#e6edf3', border:'1px solid #3a3f45', borderRadius:6, padding:'6px 10px'}}>Close</button>
+            </div>
+            <div className="row" style={{display:'flex', gap:8}}>
+              <div className="field" style={{flex:1}}>
+                <label>Template</label>
+                <select value={resumeVariant} onChange={e=> setResumeVariant(e.target.value as any)} style={{background:'#0f1214', color:'#e6edf3', border:'1px solid #2a2f35', borderRadius:6, padding:'6px 8px', width:'100%'}}>
+                  <option value="traditional">Traditional</option>
+                </select>
+              </div>
+              <div className="field" style={{flex:1}}>
+                <label>Language</label>
+                <select value={resumeLang} onChange={e=> setResumeLang(e.target.value as any)} style={{background:'#0f1214', color:'#e6edf3', border:'1px solid #2a2f35', borderRadius:6, padding:'6px 8px', width:'100%'}}>
+                  <option value="auto">Auto ({detectLangFromJd(jd).toUpperCase()})</option>
+                  <option value="en">EN</option>
+                  <option value="da">DA</option>
+                </select>
+              </div>
+            </div>
+            <div className="field">
+              <label>Summary paragraph 1 (keep concise)</label>
+              <textarea value={resumeSummary1} onChange={e=> setResumeSummary1(e.target.value)} style={{width:'100%', minHeight:80, background:'#0f1214', color:'#e6edf3', border:'1px solid #2a2f35', borderRadius:6, padding:8}} />
+            </div>
+            <div className="field">
+              <label>Summary paragraph 2 (keep concise)</label>
+              <textarea value={resumeSummary2} onChange={e=> setResumeSummary2(e.target.value)} style={{width:'100%', minHeight:80, background:'#0f1214', color:'#e6edf3', border:'1px solid #2a2f35', borderRadius:6, padding:8}} />
+            </div>
+            <div className="row" style={{display:'flex', alignItems:'center', gap:12}}>
+              <label><input type="checkbox" checked={includeStrengths} onChange={e=> setIncludeStrengths(e.target.checked)} /> Include strengths</label>
+            </div>
+            <div style={{display:'flex', justifyContent:'flex-end', gap:8, marginTop:8}}>
+              <button onClick={doExportResume} disabled={!nameInput || busy} style={{background:'#238636', color:'#fff', border:'none', borderRadius:6, padding:'6px 12px'}}>Export Resume</button>
             </div>
           </div>
         </div>

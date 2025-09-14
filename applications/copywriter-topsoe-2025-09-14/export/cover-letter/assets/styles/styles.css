@@ -188,8 +188,10 @@ p, li, .desc { hyphens: auto; }
 .role .employer { font-weight: 700; color: var(--main-title); }
 
 .role .title {
-  font-weight: 700;
-  font-style: italic;
+  font-family: "Montserrat", Inter, Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--main-muted);
 }
 
 .role .line1 {
@@ -210,7 +212,11 @@ p, li, .desc { hyphens: auto; }
 
 /* Education list */
 .edu .item { margin-bottom: 2.8mm; }
-.edu .inst { font-weight: 700; }
+.edu .inst {
+  font-family: "Montserrat", Inter, Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  color: var(--main-title);
+}
 .edu .period { color: var(--main-muted); font-size: 9.2pt; }
 
 /* Sidebar styles */

@@ -319,6 +319,190 @@ fn html_escape(s: &str) -> String {
 }
 
 #[derive(Deserialize)]
+struct ResumeContact {
+    phone_text: Option<String>,
+    phone_href: Option<String>,
+    email_text: Option<String>,
+    email_href: Option<String>,
+    website_text: Option<String>,
+    website_href: Option<String>,
+    location: Option<String>,
+}
+
+#[derive(Deserialize)]
+struct ResumeExperienceItem { employer: String, title: String, period: String, description: String }
+#[derive(Deserialize)]
+struct ResumeEducationItem { institution: String, period: String, description: String }
+#[derive(Deserialize)]
+struct ResumeStrengthItem { icon: String, title: String, description: String }
+
+#[derive(Deserialize)]
+struct ExportHtmlResumeArgs {
+    title: String,
+    company: String,
+    role: String,
+    variant: String, // 'traditional' | 'modern'
+    lang: String,    // 'en' | 'da'
+    cv_label: String,
+    name: String,
+    tagline: String,
+    headshot: Option<String>, // only used by Traditional
+    contact: ResumeContact,
+    summary: Vec<String>,
+    experience: Vec<ResumeExperienceItem>,
+    education: Vec<ResumeEducationItem>,
+    skills: Vec<String>,
+    strengths: Vec<ResumeStrengthItem>,
+    overwrite: Option<bool>,
+}
+
+#[derive(Serialize)]
+struct ExportHtmlResumeResult { folder: String, file: String }
+
+fn build_contact_list(c: &ResumeContact) -> String {
+    let mut out = String::new();
+    if let (Some(text), Some(href)) = (c.phone_text.as_ref(), c.phone_href.as_ref()) {
+        out.push_str(&format!("<li><svg class=\"ico ico-contact\" aria-hidden=\"true\"><use href=\"#i-phone\"/></svg> <a href=\"{}\">{}</a></li>", html_escape(href), html_escape(text)));
+    }
+    if let (Some(text), Some(href)) = (c.email_text.as_ref(), c.email_href.as_ref()) {
+        out.push_str(&format!("<li><svg class=\"ico ico-contact\" aria-hidden=\"true\"><use href=\"#i-email\"/></svg> <a href=\"{}\">{}</a></li>", html_escape(href), html_escape(text)));
+    }
+    if let (Some(text), Some(href)) = (c.website_text.as_ref(), c.website_href.as_ref()) {
+        out.push_str(&format!("<li><svg class=\"ico ico-contact\" aria-hidden=\"true\"><use href=\"#i-link\"/></svg> <a href=\"{}\">{}</a></li>", html_escape(href), html_escape(text)));
+    }
+    if let Some(loc) = c.location.as_ref() {
+        out.push_str(&format!("<li><svg class=\"ico ico-contact\" aria-hidden=\"true\"><use href=\"#i-location\"/></svg> {}</li>", html_escape(loc)));
+    }
+    out
+}
+
+fn build_summary_list(paragraphs: &[String]) -> String {
+    let mut out = String::new();
+    for p in paragraphs {
+        out.push_str(&format!("<p>{}</p>", html_escape(p)));
+    }
+    out
+}
+
+fn build_experience_list(items: &[ResumeExperienceItem]) -> String {
+    let mut out = String::new();
+    for it in items {
+        out.push_str(&format!(
+            "<div class=\"role\"><div class=\"line1\"><div><span class=\"employer\">{}</span> <span class=\"title\">{}</span></div><div class=\"period\">{}</div></div><div class=\"desc\">{}</div></div>",
+            html_escape(&it.employer), html_escape(&it.title), html_escape(&it.period), html_escape(&it.description)
+        ));
+    }
+    out
+}
+
+fn build_education_list(items: &[ResumeEducationItem]) -> String {
+    let mut out = String::new();
+    for it in items {
+        out.push_str(&format!(
+            "<div class=\"item\"><div class=\"inst\">{}</div><div class=\"period\">{}</div><div class=\"desc muted\">{}</div></div>",
+            html_escape(&it.institution), html_escape(&it.period), html_escape(&it.description)
+        ));
+    }
+    out
+}
+
+fn build_skills_list(items: &[String]) -> String {
+    let mut out = String::new();
+    for s in items { out.push_str(&format!("<li>{}</li>", html_escape(s))); }
+    out
+}
+
+fn build_strengths_list(items: &[ResumeStrengthItem]) -> String {
+    let mut out = String::new();
+    for it in items {
+        out.push_str(&format!(
+            "<li class=\"tight\"><svg class=\"ico ico-bullet\" aria-hidden=\"true\"><use href=\"#{}\"/></svg> <strong>{}</strong><br/><span class=\"muted small\">{}</span></li>",
+            html_escape(&it.icon), html_escape(&it.title), html_escape(&it.description)
+        ));
+    }
+    out
+}
+
+#[tauri::command]
+fn export_html_resume(args: ExportHtmlResumeArgs) -> Result<ExportHtmlResumeResult, String> {
+    let (repo, _lib_root) = repo_and_library_root().map_err(|e| e.to_string())?;
+    let apps = repo.join("applications");
+    let now = chrono::Local::now();
+    let date = now.format("%Y-%m-%d").to_string();
+    let title_s = sanitize_component(&args.title);
+    let company_s = sanitize_component(&args.company);
+    let session_folder = apps.join(format!("{}-{}-{}", title_s, company_s, date));
+    fs::create_dir_all(&session_folder).map_err(|e| e.to_string())?;
+
+    // Export subfolder
+    let export_folder = session_folder.join("export").join("resume");
+    fs::create_dir_all(&export_folder).map_err(|e| e.to_string())?;
+
+    // Copy assets
+    let variant = if args.variant.to_lowercase().contains("modern") { "modern" } else { "traditional" };
+    let tpl_assets = repo.join("templates").join(variant).join("assets");
+    if tpl_assets.is_dir() {
+        let dst_assets = export_folder.join("assets");
+        copy_dir_all(&tpl_assets, &dst_assets).map_err(|e| e.to_string())?;
+    }
+
+    // Load template
+    let template_path = repo.join("templates").join(variant).join("resume").join("template.html");
+    let mut rendered = fs::read_to_string(&template_path).map_err(|e| e.to_string())?;
+
+    // Headshot: only Traditional has {{HEADSHOT}} placeholder; point to copied assets path by default
+    let headshot_rel = args.headshot.unwrap_or_else(|| "assets/CV files/Images/Luka headshot.png".to_string());
+
+    // Build lists
+    let contact_list = build_contact_list(&args.contact);
+    let summary_list = build_summary_list(&args.summary);
+    let experience_list = build_experience_list(&args.experience);
+    let education_list = build_education_list(&args.education);
+    let skills_list = build_skills_list(&args.skills);
+    let strengths_list = build_strengths_list(&args.strengths);
+
+    // Replace placeholders
+    rendered = rendered
+        .replace("{{LANG}}", &args.lang)
+        .replace("{{CV_LABEL}}", &html_escape(&args.cv_label))
+        .replace("{{EXPERIENCE_TITLE}}", if args.lang == "da" { "ERFARING" } else { "EXPERIENCE" })
+        .replace("{{EDUCATION_TITLE}}", if args.lang == "da" { "UDDANNELSE" } else { "EDUCATION" })
+        .replace("{{SUMMARY_TITLE}}", if args.lang == "da" { "OPSUMMERING" } else { "SUMMARY" })
+        .replace("{{SKILLS_TITLE}}", if args.lang == "da" { "KOMPETENCER" } else { "SKILLS" })
+        .replace("{{STRENGTHS_TITLE}}", if args.lang == "da" { "STYRKER" } else { "STRENGTHS" })
+        .replace("{{NAME}}", &html_escape(&args.name))
+        .replace("{{TAGLINE}}", &html_escape(&args.tagline))
+        .replace("{{CONTACT_LIST}}", &contact_list)
+        .replace("{{SUMMARY_LIST}}", &summary_list)
+        .replace("{{EXPERIENCE_LIST}}", &experience_list)
+        .replace("{{EDUCATION_LIST}}", &education_list)
+        .replace("{{SKILLS_LIST}}", &skills_list)
+        .replace("{{STRENGTHS_LIST}}", &strengths_list)
+        .replace("{{HEADSHOT}}", &headshot_rel);
+
+    // Rewrite asset paths
+    rendered = rendered.replace("../assets/", "assets/");
+
+    // Set document title to employer-facing filename stem for better PDF naming
+    let doc_type = match args.lang.as_str() { "da" => "CV", _ => "Resume" };
+    let title_text = format!("{} - {} - {} - Luka Claudewitz", safe_filename_component_pretty(&args.role), safe_filename_component_pretty(&args.company), doc_type);
+    if let Some(start) = rendered.find("<title>") { if let Some(end) = rendered[start..].find("</title>") {
+        let end_idx = start + end + "</title>".len();
+        rendered.replace_range(start..end_idx, &format!("<title>{}</title>", title_text));
+    }}
+
+    // Filename
+    let fname = format!("{} - {} - {} - Luka Claudewitz.html", safe_filename_component_pretty(&args.role), safe_filename_component_pretty(&args.company), doc_type);
+    let out_path = export_folder.join(&fname);
+    if out_path.exists() && !args.overwrite.unwrap_or(false) {
+        return Err("File already exists; set overwrite to true to replace".to_string());
+    }
+    fs::write(&out_path, rendered).map_err(|e| e.to_string())?;
+
+    Ok(ExportHtmlResumeResult { folder: export_folder.to_string_lossy().to_string(), file: out_path.to_string_lossy().to_string() })
+}
+
+#[derive(Deserialize)]
 struct ExportHtmlCoverArgs {
     title: String,
     company: String,
@@ -402,10 +586,17 @@ fn export_html_cover_letter(args: ExportHtmlCoverArgs) -> Result<ExportHtmlCover
     // Rewrite asset paths for export layout
     rendered = rendered.replace("../assets/", "assets/");
 
+    // Set document title to employer-facing filename stem for better PDF naming
+    let doc_type = match args.lang.as_str() { "da" => "Ansøgning", _ => "Cover Letter" };
+    let title_text = format!("{} - {} - {} - Luka Claudewitz", safe_filename_component_pretty(&args.role), safe_filename_component_pretty(&args.company), doc_type);
+    if let Some(start) = rendered.find("<title>") { if let Some(end) = rendered[start..].find("</title>") {
+        let end_idx = start + end + "</title>".len();
+        rendered.replace_range(start..end_idx, &format!("<title>{}</title>", title_text));
+    }}
+
     // No export-time CSS overrides; templates control spacing (pre-wrap preserves editor newlines)
 
     // Compute employer-facing filename
-    let doc_type = match args.lang.as_str() { "da" => "Ansøgning", _ => "Cover Letter" };
     let fname = format!("{} - {} - {} - Luka Claudewitz.html", safe_filename_component_pretty(&args.role), safe_filename_component_pretty(&args.company), doc_type);
     let out_path = export_folder.join(&fname);
     if out_path.exists() && !args.overwrite.unwrap_or(false) {
@@ -435,7 +626,7 @@ fn export_html_cover_letter(args: ExportHtmlCoverArgs) -> Result<ExportHtmlCover
 
 fn main() {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![list_files, search_library, read_file, parse_yaml, export_session, export_html_cover_letter])
+        .invoke_handler(tauri::generate_handler![list_files, search_library, read_file, parse_yaml, export_session, export_html_cover_letter, export_html_resume])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

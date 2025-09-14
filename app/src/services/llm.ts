@@ -469,3 +469,82 @@ export async function composeWithChatGPT(params: {
     msgs.push(out)
   }
 }
+
+// Generate concise, facts-only experience description lines for resume (Traditional).
+// Does not alter employer/title/years — only returns one short line per employer.
+export async function generateResumeExperienceLines(params: {
+  apiKey: string
+  model?: string
+  lang: 'en'|'da'
+  angleText?: string
+  roles: { employer: string; facts: string }[]
+  exemplars?: { employer: string; example: string }[]
+  maxChars?: number // hard cap per line (default 100)
+}): Promise<{ employer: string; line: string }[]> {
+  const { apiKey, lang, roles } = params
+  let model = params.model || 'gpt-5'
+  // Allow larger caps for spacious templates
+  const maxChars = Math.min(Math.max(params.maxChars || 100, 60), 300)
+
+  const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` }
+
+  const system = `You write short resume description lines for Experience entries. Constraints:
+- Facts-only: Use only the provided facts per employer. Do not add tools, metrics, or claims not present there.
+- Keep employer, title, and years untouched (omit them). Return only the description line.
+- Language: ${lang === 'da' ? 'Danish' : 'English'}.
+- Length: <= ${maxChars} characters (target around 225; ok if 210–235). Single line of text.
+- Tone: concise, outcome-oriented, resume-neutral (not JD-specific).
+- No em dashes; use basic punctuation; avoid jargon; no first person.
+- Novelty: Do NOT copy sentences from the facts or from the exemplars. Paraphrase and compress.
+- Use the angle hint only to bias verb choice; do not copy any phrase from it.`
+
+  const angle = (params.angleText || '').replace(/\s+/g, ' ').slice(0, 400)
+  const rolesBlock = roles.map(r => `Employer: ${r.employer}\nFacts:\n${r.facts}`).join('\n\n')
+  const exBlock = (params.exemplars||[]).map(e => `Employer: ${e.employer}\nExample (style only; do not copy): ${e.example}`).join('\n')
+  const user = `Angle hint (do not copy):\n${angle}\n\nStyle exemplars (emulate structure/voice/length; do not copy):\n${exBlock}\n\nFor each employer below, write exactly one short description line that fits the constraints. Keep entries in the same order. Return JSON array of {"employer","line"}.\n\n${rolesBlock}`
+
+  const body = JSON.stringify({ model, messages: [ { role:'system', content: system }, { role:'user', content: user } ], temperature: 0.3 })
+  async function roundtrip(payload: string) {
+    let resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body: payload })
+    if (!resp.ok) {
+      const text = await resp.text()
+      if (String(text).toLowerCase().includes('model') || resp.status === 404 || resp.status === 400) {
+        model = 'gpt-4o'
+        const body2 = JSON.stringify({ model, messages: [ { role:'system', content: system }, { role:'user', content: user } ], temperature: 0.3 })
+        resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body: body2 })
+      }
+      if (!resp.ok) {
+        const text2 = await resp.text()
+        throw new Error(`OpenAI error ${resp.status}: ${text2}`)
+      }
+    }
+    const json = await resp.json()
+    const content = json?.choices?.[0]?.message?.content || ''
+    return content as string
+  }
+
+  function extractJsonText(s: string): string | null {
+    const trimmed = (s || '').trim()
+    const fenceJson = trimmed.match(/```json\s*([\s\S]*?)```/i)
+    if (fenceJson) return fenceJson[1].trim()
+    const fenceAny = trimmed.match(/```\s*([\s\S]*?)```/)
+    if (fenceAny) return fenceAny[1].trim()
+    const startIdx = Math.min(...[trimmed.indexOf('{'), trimmed.indexOf('[')].filter(x => x >= 0))
+    const endIdx = Math.max(trimmed.lastIndexOf('}'), trimmed.lastIndexOf(']'))
+    if (startIdx >= 0 && endIdx > startIdx) return trimmed.slice(startIdx, endIdx + 1)
+    return null
+  }
+
+  const out = await roundtrip(body)
+  const jsonText = extractJsonText(out) || out
+  let arr: any
+  try {
+    arr = JSON.parse(jsonText)
+  } catch (e) {
+    throw new Error('Model did not return valid JSON for resume experience lines')
+  }
+  const lines: { employer: string; line: string }[] = Array.isArray(arr) ? arr : []
+  // Enforce length cap and basic sanitization
+  const sanitize = (s: string) => s.replace(/[—–−]/g, '-').replace(/\s+/g, ' ').trim().slice(0, maxChars)
+  return lines.map(x => ({ employer: String(x.employer || ''), line: sanitize(String(x.line || '')) }))
+}

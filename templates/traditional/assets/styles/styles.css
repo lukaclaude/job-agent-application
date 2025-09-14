@@ -194,7 +194,7 @@ p, li, .desc { hyphens: auto; }
   color: var(--main-muted);
 }
 
-.role .line1 {
+.line1 {
   display: grid;
   grid-template-columns: 1fr auto;
   grid-gap: 2mm;
@@ -211,11 +211,31 @@ p, li, .desc { hyphens: auto; }
 }
 
 /* Education list */
-.edu .item { margin-bottom: 2.8mm; }
+.edu .item {
+  margin-bottom: 2.8mm;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  align-items: baseline;
+  row-gap: 1.4mm;
+}
 .edu .inst {
+  grid-column: 1;
+  grid-row: 1;
   font-family: "Montserrat", Inter, Arial, Helvetica, sans-serif;
   font-weight: 700;
   color: var(--main-title);
+}
+.edu .period {
+  grid-column: 2;
+  grid-row: 1;
+  color: var(--main-muted);
+  font-size: 9.2pt;
+}
+.edu .desc {
+  grid-column: 1 / span 2;
+  grid-row: 2;
+  margin-top: 0;
 }
 .edu .period { color: var(--main-muted); font-size: 9.2pt; }
 
