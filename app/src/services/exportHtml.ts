@@ -66,8 +66,9 @@ export async function exportHtmlResume(args: {
   skills: string[]
   strengths: { icon: string; title: string; description: string }[]
   overwrite?: boolean
+  debug?: any
 }): Promise<{ folder: string; file: string }> {
-  const { title, company, role, variant, lang, cvLabel, identity, summary, experience, education, skills, strengths, overwrite } = args
+  const { title, company, role, variant, lang, cvLabel, identity, summary, experience, education, skills, strengths, overwrite, debug } = args
   return invoke('export_html_resume', { args: {
     title, company, role, variant, lang,
     cv_label: cvLabel,
@@ -89,5 +90,6 @@ export async function exportHtmlResume(args: {
     skills,
     strengths,
     overwrite: !!overwrite,
+    debug_json: debug ? JSON.stringify(debug) : null,
   } })
 }

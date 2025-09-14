@@ -354,6 +354,7 @@ struct ExportHtmlResumeArgs {
     skills: Vec<String>,
     strengths: Vec<ResumeStrengthItem>,
     overwrite: Option<bool>,
+    debug_json: Option<String>,
 }
 
 #[derive(Serialize)]
@@ -498,6 +499,12 @@ fn export_html_resume(args: ExportHtmlResumeArgs) -> Result<ExportHtmlResumeResu
         return Err("File already exists; set overwrite to true to replace".to_string());
     }
     fs::write(&out_path, rendered).map_err(|e| e.to_string())?;
+
+    // Optional debug log for inspection
+    if let Some(dbg) = args.debug_json {
+        let dbg_path = export_folder.join("resume_debug.json");
+        let _ = fs::write(&dbg_path, dbg);
+    }
 
     Ok(ExportHtmlResumeResult { folder: export_folder.to_string_lossy().to_string(), file: out_path.to_string_lossy().to_string() })
 }

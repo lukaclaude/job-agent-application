@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { listFiles, searchLibrary, readFile, parseYaml, exportSession } from '@/services/tauri'
 import { exportHtmlCoverLetter, exportHtmlResume } from '@/services/exportHtml'
+import { generateResumeSummary, generateResumeSkills, generateResumeStrengths } from '@/services/llm'
 import { composeSystemPrompt, buildComposeUserPrompt, claimsSystemPrompt, buildClaimsUserPrompt, planSystemPrompt, buildPlanUserPrompt } from '@/lib/prompts'
 import { composeWithChatGPT, buildClaimsWithChatGPT, sanitizeDraftWithChatGPT, suggestPlanWithChatGPT, refineDraftWithChatGPT, generateResumeExperienceLines } from '@/services/llm'
 import { retrieveEvidence } from '@/services/retrieval'
@@ -190,6 +191,47 @@ export default function Compose() {
         setResumeSummary2('I apply LLMs and automation to streamline workflows and enhance content quality, paired with training in digital marketing and a creative communication degree. I’m detail‑oriented and outcomes‑focused.')
       }
     }
+    // Attempt LLM summary generation (two paragraphs), facts-only and length-bound
+    ;(async()=>{
+      try {
+        const settings = JSON.parse(localStorage.getItem('settings') || '{}')
+        if (!settings.apiKey) { setResumeOpen(true); return }
+        setBusy(true)
+        // Gather roles timeline (org/title/current)
+        const expFiles = (await listFiles('experience')).filter(p => p.endsWith('.yaml'))
+        const roles: { org?: string; title?: string; is_current?: boolean }[] = []
+        for (const f of expFiles) {
+          const data = await parseYaml(f)
+          roles.push({ org: data?.org, title: data?.title, is_current: (data?.period?.end === 'present' || data?.period?.end_year === 'present') })
+        }
+        // Skills snapshot (names only)
+        let topSkills: string[] = []
+        try {
+          const s = await parseYaml('skills/skills.yaml')
+          if (Array.isArray(s?.skills)) topSkills = (s.skills as any[]).map(x => x?.name_en || x?.name_da).filter(Boolean).slice(0, 12)
+        } catch {}
+        // Exemplars from template JSON
+        const exemplars = (lang === 'da')
+          ? [
+              'Med en baggrund i IT, serviceledelse og kreativ kommunikation arbejder jeg i krydsfeltet mellem teknologi, proces og menneskelig forståelse. Jeg har erfaring med at omsætte komplekse idéer til konkrete løsninger, der skaber værdi – både for brugere og organisation.',
+              'Gennem arbejde med generativ AI og sprogmodeller har jeg oparbejdet praktisk forståelse for automatisering, integration og optimering, og jeg holder mig naturligt opdateret på teknologiske trends. Min erfaring som Service Manager og afdelingsansvarlig har givet mig stærke kompetencer i koordinering, brobygning og implementering.'
+            ]
+          : [
+              'With a background in IT coordination, creative strategy, and content development, I work at the intersection of digital structure and human relevance. My experience managing change projects for large clients like Arla and DSB has honed my ability to align stakeholders, simplify complexity, and drive reliable outcomes across teams and systems.',
+              'Holding a bachelor’s in Creative Communication and trained in SEO and digital marketing, I bring a strong foundation in crafting engaging, high‑quality content that performs. I combine this with practical experience using LLMs, automation tools, and light coding (Python, SQL) to streamline workflows and enhance content value. I’m curious, detail‑oriented, and driven by the belief that great content isn’t just compliant — it connects.'
+            ]
+        const angleText = (debug?.angleBridge || '').toString()
+        const jdText = jd
+        const out = await generateResumeSummary({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', lang: (lang as any), angleText, jdText, roles, topSkills, exemplars, targetPerPara: 300, maxPerPara: 360, targetCompany: company, targetRole: title })
+        if (out?.paragraphs?.[0]) setResumeSummary1(out.paragraphs[0])
+        if (out?.paragraphs?.[1]) setResumeSummary2(out.paragraphs[1])
+      } catch (e) {
+        console.warn('LLM summary generation failed; keeping defaults', e)
+      } finally {
+        setResumeOpen(true)
+        setBusy(false)
+      }
+    })()
     setResumeOpen(true)
   }
 
@@ -236,6 +278,31 @@ export default function Compose() {
       .filter(w => w.length > 3)
       .slice(0, 8)
   }
+
+  function detectCategoryLite(text: string) {
+    const t = (text||'').toLowerCase()
+    const has = (arr: string[]) => arr.some(k => t.includes(k))
+    const hasWord = (re: RegExp) => re.test(t)
+    const pm = ['project manager','delivery','rollout','stakeholder','change manager','program manager','technical program manager']
+    const admincs = ['administrativ','admin','kundeservice','customer service','client success','customer success','support','service']
+    const ux = ['ux','content design','ux writer','ui','product','experience']
+    const strategy = ['strategy','strategic','analysis','research','insight','commercial']
+    const copyHints = ['copywriter','copywriting','branding','brand voice','story','storytelling','campaign','tagline','tone of voice','creative']
+    return {
+      isCopy: has(copyHints),
+      isPM: has(pm),
+      isAdminCS: has(admincs),
+      isUX: has(ux),
+      isStrategy: has(strategy),
+      invitesInnovation: has(['innovation','innovative','experimentation','prototype','prototyping','automation']) || hasWord(/\bai\b/i) || hasWord(/\bllm\b/i)
+    }
+  }
+
+  function tokenize(text: string): string[] {
+    return (text || '').toLowerCase().match(/[a-z0-9æøå]+/gi)?.filter(t => t.length >= 3) || []
+  }
+
+  // Build a dynamic lexicon from role facts, skills candidates, and strengths exemplars to avoid hardcoded lists
 
   async function initialize() {
     setBusy(true)
@@ -621,7 +688,13 @@ export default function Compose() {
       try {
         const settings = JSON.parse(localStorage.getItem('settings') || '{}')
         if (settings.apiKey) {
-          const angleText = (debug?.angleBridge || '').toString()
+          const angleText = (()=>{
+            const ang = (debug?.angleBridge || '').toString()
+            const cat = detectCategoryLite(jd + ' ' + notes)
+            const kws = Array.from(new Set((jd || '').toLowerCase().match(/[a-zæøå0-9A-ZÆØÅ]{4,}/g) ?? [])).slice(0,12).join(', ')
+            const flags = [cat.isCopy?'copy':null, cat.isPM?'pm':null, cat.isAdminCS?'admin/cs':null, cat.isUX?'ux':null, cat.isStrategy?'strategy':null].filter(Boolean).join(', ')
+            return `Angle: ${ang}\nJD focus: categories [${flags}] invitesInnovation=${cat.invitesInnovation}. Keywords: ${kws}`
+          })()
           const roles = curated.map(c => ({ employer: c.employer, facts: factsByOrg[c.employer] || '' }))
           const exemplars = curated.map(c => ({ employer: c.employer, example: defaultDesc[c.employer] || '' }))
           llmLines = await generateResumeExperienceLines({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', lang: (lang as any), angleText, roles, exemplars, maxChars: 235 })
@@ -632,12 +705,23 @@ export default function Compose() {
       const llmByOrg: Record<string,string> = {}
       for (const x of llmLines) if (x?.employer && x?.line) llmByOrg[x.employer] = trimOneLine(x.line, 235)
 
-      const expItems = curated.map(item => ({
-        employer: item.employer,
-        title: item.title,
-        period: item.period,
-        description: llmByOrg[item.employer] || defaultDesc[item.employer] || '',
-      }))
+      // Build lexicons for leak detection
+      const jdTokens = new Set<string>(tokenize(jd))
+      const factsLexicon = new Set<string>()
+      Object.values(factsByOrg).forEach(txt => tokenize(txt).forEach(t => factsLexicon.add(t)))
+      const expItems = curated.map(item => {
+        const employer = item.employer
+        let desc = llmByOrg[employer] || defaultDesc[employer] || ''
+        // Lexical validator: reject if generated desc contains tokens not present in role facts and present in JD
+        if (desc && factsByOrg[employer]) {
+          const factsTokens = new Set<string>(tokenize(factsByOrg[employer]))
+          const genTokens = tokenize(desc)
+          const oov = genTokens.filter(t => !factsTokens.has(t))
+          const jdLeak = oov.some(t => jdTokens.has(t))
+          if (jdLeak) desc = defaultDesc[employer] || desc
+        }
+        return { employer, title: item.title, period: item.period, description: desc }
+      })
 
       // Education: keep as curated (do not adapt)
       const education = (lang === 'da')
@@ -652,8 +736,8 @@ export default function Compose() {
             { institution: 'Data and communication, TEC', period: '2009 – 2011', description: 'Knowledge and application within data and software in communication systems, and network technologies.' },
           ]
 
-      // Skills (traditional): conservative defaults
-      const skills = (lang === 'da')
+      // Skills (Traditional): adapt/reorder from curated candidates via LLM
+      const skillsCandidates = (lang === 'da')
         ? [
             'Tværfaglig koordinering og samarbejde',
             'Anvendt brug af AI/LLMs og automationsværktøjer',
@@ -672,9 +756,28 @@ export default function Compose() {
             'Prompt engineering and generative workflows',
             'User-centered thinking across platforms',
           ]
+      let skills = skillsCandidates
+      try {
+        const settings = JSON.parse(localStorage.getItem('settings') || '{}')
+        if (settings.apiKey) {
+          const sk = await generateResumeSkills({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', lang: (lang as any), jdText: jd, angleText: (debug?.angleBridge||'').toString(), candidates: skillsCandidates, count: 7, maxCharsPerBullet: 75 })
+          if (Array.isArray(sk) && sk.length === 7) {
+            // Lexical check: ensure generated bullets don't introduce JD-only qualifiers outside candidates
+            const candLex = new Set<string>()
+            skillsCandidates.forEach(s => tokenize(s).forEach(t => candLex.add(t)))
+            const filtered = sk.map((b, idx) => {
+              const toks = tokenize(b)
+              const extra = toks.filter(t => !candLex.has(t))
+              const hasLeak = extra.some(t => jdTokens.has(t) && !factsLexicon.has(t))
+              return hasLeak ? skillsCandidates[idx] : b
+            })
+            skills = filtered
+          }
+        }
+      } catch (e) { console.warn('Skills generation failed; using defaults', e) }
 
-      // Strengths (fixed icons, localized text)
-      const strengths = (lang === 'da')
+      // Strengths (Traditional): fixed icons; adapt microcopy via LLM (fallback to localized defaults)
+      const strengthsDefault = (lang === 'da')
         ? [
             { icon:'i-puzzle', title:'Datadrevet problemløsning', description:'Oversætter brugerbehov til effektive, dataunderstøttede løsninger og sikrer fælles retning.' },
             { icon:'i-ai', title:'Anvendt AI‑kompetence', description:'Praktisk erfaring med LLMs og automatisering til at accelerere research, levering og eksperimenter.' },
@@ -685,8 +788,55 @@ export default function Compose() {
             { icon:'i-ai', title:'Applied AI literacy', description:'Hands-on experience applying LLMs and automation to accelerate research, delivery, and experimentation.' },
             { icon:'i-heart', title:'Humanizing technology', description:'A focus on clarity and accessibility so systems and content serve both user experience and business outcomes.' },
           ]
+      let strengths = strengthsDefault
+      try {
+        const settings = JSON.parse(localStorage.getItem('settings') || '{}')
+        if (settings.apiKey && includeStrengths) {
+          const themes = [
+            { icon:'i-puzzle' as const, theme: (lang==='da') ? 'Struktur, leverance, problemløsning' : 'Structure, delivery, problem-solving' },
+            { icon:'i-ai' as const, theme: (lang==='da') ? 'Anvendt AI/LLMs, automation' : 'Applied AI/LLMs, automation' },
+            { icon:'i-heart' as const, theme: (lang==='da') ? 'Klar, menneskecentreret kommunikation' : 'Clear, human-centered communication' },
+          ]
+          const ex = strengthsDefault
+          const gen = await generateResumeStrengths({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', lang: (lang as any), jdText: jd, angleText: (debug?.angleBridge||'').toString(), themes, exemplars: ex, maxDescChars: 140 })
+          if (Array.isArray(gen) && gen.length === 3) {
+            // Lexical check: per entry against exemplar/theme and library lexicon
+            const exLex = ex.map(e => new Set<string>(tokenize(`${e.title} ${e.description}`)))
+            strengths = gen.map((g, i) => {
+              const lex = new Set<string>()
+              tokenize(themes[i].theme).forEach(t => lex.add(t))
+              exLex[i].forEach(t => lex.add(t))
+              factsLexicon.forEach(t => lex.add(t))
+              const toksT = tokenize(g.title)
+              const toksD = tokenize(g.description)
+              const extra = [...toksT, ...toksD].filter(t => !lex.has(t))
+              const hasLeak = extra.some(t => jdTokens.has(t))
+              return hasLeak ? strengthsDefault[i] : g
+            })
+          }
+        }
+      } catch (e) { console.warn('Strengths generation failed; using defaults', e) }
 
       const summary = [resumeSummary1, resumeSummary2].map(s=> s.trim()).filter(Boolean)
+
+      // Build resume debug log
+      const cat = detectCategoryLite(jd + ' ' + notes)
+      const debugLog: any = {
+        jd_keywords: Array.from(new Set(tokenize(jd))).slice(0, 20),
+        category_flags: Object.entries(cat).filter(([,v])=>!!v).map(([k])=>k),
+        angle_hint: (debug?.angleBridge || ''),
+        experience: curated.map(item => {
+          const employer = item.employer
+          const generated = llmByOrg[employer] || ''
+          const factsText = factsByOrg[employer] || ''
+          const factsTokens = new Set<string>(tokenize(factsText))
+          const genTokens = tokenize(generated)
+          const oov = genTokens.filter(t => !factsTokens.has(t))
+          return { employer, facts_used: factsText.slice(0, 480), exemplar: defaultDesc[employer] || '', generated, oov_terms: oov.slice(0, 10) }
+        }),
+        skills: { candidates: skillsCandidates, generated: skills, oov_terms: skills.map(b=> tokenize(b).filter(t=> !new Set<string>(skillsCandidates.flatMap(s=> tokenize(s))).has(t) && jdTokens.has(t)).slice(0,10)) },
+        strengths: { generated: strengths }
+      }
 
       const res = await exportHtmlResume({
         title, company, role: title, variant: resumeVariant, lang: lang as any, cvLabel: 'CURRICULUM VITAE',
@@ -696,6 +846,7 @@ export default function Compose() {
         education,
         skills,
         strengths: includeStrengths ? strengths : [],
+        debug: debugLog,
         overwrite: true,
       })
       setMessages(m => [...m, { role:'assistant', content: `Exported Resume HTML to ${res.file}` }])
