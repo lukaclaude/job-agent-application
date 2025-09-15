@@ -164,10 +164,11 @@ Rules
  - Voice: write bullets as my own notes/instructions in first person (I/my). Avoid addressing the reader (no "you/your"), and do not use third person (no "the candidate"/"this professional").
 `;
 
-export function buildPlanUserPrompt(params: { jd: string; notes?: string; memory?: any; tone?: 'minimal'|'guided'|'expressive'; strictBrowse?: boolean }) {
+export function buildPlanUserPrompt(params: { jd: string; notes?: string; memory?: any; tone?: 'minimal'|'guided'|'expressive'; strictBrowse?: boolean; lang?: 'en'|'da' }) {
   const { jd, notes, memory } = params
   const tone = params.tone || 'guided'
   const strict = params.strictBrowse
+  const lang = params.lang || undefined
   const toneHints = tone === 'minimal'
     ? '- 5–6 bullets max; no citations; keep it very brief.'
     : tone === 'expressive'
@@ -176,7 +177,12 @@ export function buildPlanUserPrompt(params: { jd: string; notes?: string; memory
   const browseHint = strict
     ? '- You MUST use tools to read the library and cite specific ids/files. Do not answer without browsing.'
     : '- Use tools as needed to find specific ids/files to cite.'
+  const langLabel = lang ? (lang === 'da' ? 'Danish' : 'English') : 'auto (EN/DA)'
   return `
+Respond in: ${lang ? (lang === 'da' ? 'Danish' : 'English') : 'the JD language'}.
+Write all bullets in ${lang ? (lang === 'da' ? 'Danish' : 'English') : 'the JD language'}.
+Language: ${langLabel}
+
 Job Description:
 """
 ${jd}

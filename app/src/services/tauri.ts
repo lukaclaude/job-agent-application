@@ -21,3 +21,11 @@ export async function exportSession(params: { title: string; company: string; jd
   const debugAug = debug ? { ...debug, model } : { model }
   return invoke('export_session', { args: { title, company, jd, notes, cover_letter_md: coverLetterMd, evidence_map_json: evidenceMap ? JSON.stringify(evidenceMap) : null, retrieval_log_json: retrievalLog ? JSON.stringify(retrievalLog) : null, chat_jsonl: chatLines ? chatLines.join('\n') : null, claims_json: claims ? JSON.stringify(claims) : null, debug_json: JSON.stringify(debugAug) } })
 }
+
+export async function revealInFinder(path: string): Promise<void> {
+  return invoke('reveal_in_finder', { path })
+}
+
+export async function renderPdf(htmlPath: string): Promise<void> {
+  return invoke('render_pdf', { htmlPath })
+}

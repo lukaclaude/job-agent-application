@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { listFiles, searchLibrary, readFile, parseYaml, exportSession } from '@/services/tauri'
+import { listFiles, searchLibrary, readFile, parseYaml, exportSession, revealInFinder, renderPdf } from '@/services/tauri'
 import { exportHtmlCoverLetter, exportHtmlResume } from '@/services/exportHtml'
 import { generateResumeSummary, generateResumeSkills, generateResumeStrengths } from '@/services/llm'
 import { composeSystemPrompt, buildComposeUserPrompt, claimsSystemPrompt, buildClaimsUserPrompt, planSystemPrompt, buildPlanUserPrompt } from '@/lib/prompts'
@@ -44,6 +44,8 @@ export default function Compose() {
   const [portfolioText, setPortfolioText] = useState<string>('')
   const [portfolioHref, setPortfolioHref] = useState<string>('')
   const [overwriteHtml, setOverwriteHtml] = useState<boolean>(false)
+  const [lastCoverExportFile, setLastCoverExportFile] = useState<string|null>(null)
+  const [renderPdfHtml, setRenderPdfHtml] = useState<boolean>(false)
   // Resume export modal state
   const [resumeOpen, setResumeOpen] = useState<boolean>(false)
   const [resumeVariant, setResumeVariant] = useState<'modern'|'traditional'>('traditional')
@@ -51,6 +53,15 @@ export default function Compose() {
   const [resumeSummary1, setResumeSummary1] = useState<string>('')
   const [resumeSummary2, setResumeSummary2] = useState<string>('')
   const [includeStrengths, setIncludeStrengths] = useState<boolean>(true)
+  // Prefill Strengths edits on modal open
+  const [strengthsEdits, setStrengthsEdits] = useState<{icon:string; title:string; description:string}[]|null>([
+    { icon:'', title:'', description:'' },
+    { icon:'', title:'', description:'' },
+    { icon:'', title:'', description:'' },
+  ])
+  const [lastResumeExportFile, setLastResumeExportFile] = useState<string|null>(null)
+  const [renderPdfResume, setRenderPdfResume] = useState<boolean>(false)
+  const [strengthsHints, setStrengthsHints] = useState<boolean>(false)
   const [busyAction, setBusyAction] = useState<'plan'|'draft'|'sanitize'|'refine'|null>(null)
   // Fine-grained busy flags for resume modal actions
   const [busyResumeSummary, setBusyResumeSummary] = useState<boolean>(false)
@@ -109,12 +120,14 @@ export default function Compose() {
         const mem = await buildProfileMemory()
         setMemory(mem)
       }
-      const user = buildPlanUserPrompt({ jd, notes, memory: memory || undefined, tone: (settings.planTone || 'guided') })
+      const langPlan = detectLangFromJd(jd)
+      const user = buildPlanUserPrompt({ jd, notes, memory: memory || undefined, tone: (settings.planTone || 'guided'), strictBrowse: !!settings.planStrictFirst, lang: langPlan as any })
       let out = await suggestPlanWithChatGPT({ apiKey: settings.apiKey, systemPrompt: planSystemPrompt, userPrompt: user, model: settings.model || 'gpt-5', onToolCall: (entry)=>console.debug('plan.tool', entry) })
       // Enforce browse: if no tool calls were used, re-run once with strictBrowse=true
       const usedTools = (out.retrievalLog || []).some(x => x.tool)
       if (!usedTools) {
-        const user2 = buildPlanUserPrompt({ jd, notes, memory: memory || undefined, tone: (settings.planTone || 'guided'), strictBrowse: true })
+        const langPlan2 = detectLangFromJd(jd)
+        const user2 = buildPlanUserPrompt({ jd, notes, memory: memory || undefined, tone: (settings.planTone || 'guided'), strictBrowse: true, lang: langPlan2 as any })
         out = await suggestPlanWithChatGPT({ apiKey: settings.apiKey, systemPrompt: planSystemPrompt, userPrompt: user2, model: settings.model || 'gpt-5', onToolCall: (entry)=>console.debug('plan.tool', entry) })
       }
       const planText = (out.text || '').trim()
@@ -282,7 +295,12 @@ export default function Compose() {
         overwrite: overwriteHtml,
       })
       setMessages(m => [...m, { role:'assistant', content: `Exported HTML to ${res.file}` }])
+      setLastCoverExportFile(res.file)
       setHtmlOpen(false)
+      if (renderPdfHtml) {
+        try { await renderPdf(res.file); setMessages(m => [...m, { role:'assistant', content: `Also saved PDF next to HTML.` }]) } catch (e:any) { setMessages(m => [...m, { role:'assistant', content: `PDF render failed: ${e?.message||e}` }]) }
+      }
+      if (window.confirm('Open in Finder?')) { try { await revealInFinder(res.file) } catch {} }
     } catch (e: any) {
       alert(e?.toString?.() || 'Export failed')
     } finally {
@@ -798,7 +816,7 @@ export default function Compose() {
             })
             skills = filtered
             // Save raw vs final for debug
-            ;(debug as any) = { ...(debug||{}), skills_raw_generated: sk }
+            setDebug(prev => ({ ...(prev||{}), skills_raw_generated: sk }))
           }
         }
       } catch (e) { console.warn('Skills generation failed; using defaults', e) }
@@ -824,8 +842,15 @@ export default function Compose() {
             { icon:'i-ai' as const, theme: (lang==='da') ? 'Anvendt AI/LLMs, automation' : 'Applied AI/LLMs, automation' },
             { icon:'i-heart' as const, theme: (lang==='da') ? 'Klar, menneskecentreret kommunikation' : 'Clear, human-centered communication' },
           ]
-          const ex = strengthsDefault
-          const gen = await generateResumeStrengths({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', lang: (lang as any), jdText: jd, angleText: (debug?.angleBridge||'').toString(), themes, exemplars: ex, maxDescChars: 140 })
+          const exBase = strengthsDefault
+          const exUsed = (strengthsHints && strengthsEdits && strengthsEdits.length===3)
+            ? exBase.map((e, i) => ({
+                icon: e.icon,
+                title: (strengthsEdits?.[i]?.title || e.title),
+                description: (strengthsEdits?.[i]?.description || e.description)
+              }))
+            : exBase
+          const gen = await generateResumeStrengths({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', lang: (lang as any), jdText: jd, angleText: (debug?.angleBridge||'').toString(), themes, exemplars: exUsed, maxDescChars: 140 })
           if (Array.isArray(gen) && gen.length === 3) {
             // Lexical check: per entry against exemplar/theme and library lexicon
             const exLex = ex.map(e => new Set<string>(tokenize(`${e.title} ${e.description}`)))
@@ -843,12 +868,24 @@ export default function Compose() {
               const tooMuchLeak = overlap.length > 3
               return tooMuchLeak ? strengthsDefault[i] : g
             })
-            ;(debug as any) = { ...(debug||{}), strengths_raw_generated: gen }
+            setDebug(prev => ({ ...(prev||{}), strengths_raw_generated: gen }))
           }
         }
       } catch (e) { console.warn('Strengths generation failed; using defaults', e) }
 
       const summary = [resumeSummary1, resumeSummary2].map(s=> s.trim()).filter(Boolean)
+
+      // Apply Strengths edits if provided
+      if (!strengthsHints && includeStrengths && strengthsEdits && strengthsEdits.length === 3) {
+        const hasEdits = strengthsEdits.some(e => (e.title||'').trim() || (e.description||'').trim())
+        if (hasEdits) {
+          strengths = strengthsEdits.map((e, i) => ({
+            icon: e.icon || strengths[i]?.icon || 'i-puzzle',
+            title: (e.title || strengths[i]?.title || '').trim(),
+            description: (e.description || strengths[i]?.description || '').trim(),
+          }))
+        }
+      }
 
       // Build resume debug log
       const cat = detectCategoryLite(jd + ' ' + notes)
@@ -889,7 +926,12 @@ export default function Compose() {
         overwrite: true,
       })
       setMessages(m => [...m, { role:'assistant', content: `Exported Resume HTML to ${res.file}` }])
+      setLastResumeExportFile(res.file)
       setResumeOpen(false)
+      if (renderPdfResume) {
+        try { await renderPdf(res.file); setMessages(m => [...m, { role:'assistant', content: `Also saved PDF next to HTML.` }]) } catch (e:any) { setMessages(m => [...m, { role:'assistant', content: `PDF render failed: ${e?.message||e}` }]) }
+      }
+      if (window.confirm('Open in Finder?')) { try { await revealInFinder(res.file) } catch {} }
     } catch (e:any) {
       alert(e?.message || String(e))
     } finally {
@@ -1379,6 +1421,9 @@ export default function Compose() {
             <div className="row" style={{display:'flex', alignItems:'center', gap:8}}>
               <label><input type="checkbox" checked={overwriteHtml} onChange={e=> setOverwriteHtml(e.target.checked)} /> Overwrite if file exists</label>
             </div>
+            <div className="row" style={{display:'flex', alignItems:'center', gap:12, marginTop:8}}>
+              <label><input type="checkbox" checked={renderPdfHtml} onChange={e=> setRenderPdfHtml(e.target.checked)} /> Render as PDF (also save HTML)</label>
+            </div>
             <div style={{display:'flex', justifyContent:'flex-end', gap:8, marginTop:8}}>
               <button onClick={doExportHtml} disabled={!nameInput || busy} style={{background: busy ? '#2a2f35' : '#238636', color:'#fff', border:'none', borderRadius:6, padding:'6px 12px'}}>Export</button>
             </div>
@@ -1420,6 +1465,44 @@ export default function Compose() {
             <div className="row" style={{display:'flex', alignItems:'center', gap:12}}>
               <label><input type="checkbox" checked={includeStrengths} onChange={e=> setIncludeStrengths(e.target.checked)} /> Include strengths</label>
             </div>
+            {includeStrengths && (
+              <div style={{border:'1px solid #2a2f35', borderRadius:6, padding:8, marginTop:8}}>
+                <div style={{fontWeight:600, marginBottom:6}}>Strengths (optional edits)</div>
+                <div className="row" style={{display:'flex', alignItems:'center', gap:12, marginBottom:8}}>
+                  <label><input type="checkbox" checked={strengthsHints} onChange={e=> setStrengthsHints(e.target.checked)} /> Interpret edits as hints (regenerate around edits)</label>
+                </div>
+                {(strengthsEdits||[]).map((s, i)=> (
+                  <div key={i} style={{display:'grid', gridTemplateColumns:'140px 1fr', gap:8, alignItems:'center', marginBottom:8}}>
+                    <div>
+                      <label style={{display:'block', fontSize:12, opacity:.8}}>Icon</label>
+                      <select value={s.icon} onChange={e=>{
+                        const v = e.target.value; const arr = [...(strengthsEdits||[])]; arr[i] = { ...arr[i], icon:v }; setStrengthsEdits(arr)
+                      }} style={{background:'#0f1214', color:'#e6edf3', border:'1px solid #2a2f35', borderRadius:6, padding:'6px 8px', width:'100%'}}>
+                        <option value="">auto (from LLM)</option>
+                        <option value="i-puzzle">i-puzzle</option>
+                        <option value="i-ai">i-ai</option>
+                        <option value="i-heart">i-heart</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label style={{display:'block', fontSize:12, opacity:.8}}>Title</label>
+                      <input value={s.title} placeholder={resumeLang==='da'?
+                        (i===0?'Datadrevet problemløsning': i===1?'Anvendt AI‑kompetence':'Menneskecentreret teknologi') :
+                        (i===0?'Technology-driven problem-solving': i===1?'Applied AI literacy':'Humanizing technology')
+                      } onChange={e=>{ const arr=[...(strengthsEdits||[])]; arr[i] = { ...arr[i], title: e.target.value }; setStrengthsEdits(arr) }} style={{width:'100%', background:'#0f1214', color:'#e6edf3', border:'1px solid #2a2f35', borderRadius:6, padding:'6px 8px'}} />
+                    </div>
+                    <div style={{gridColumn:'1 / span 2'}}>
+                      <label style={{display:'block', fontSize:12, opacity:.8}}>Description</label>
+                      <input value={s.description} placeholder={resumeLang==='da'?
+                        (i===0?'Oversætter brugerbehov til effektive, dataunderstøttede løsninger og sikrer fælles retning.' : i===1?'Praktisk erfaring med LLMs og automatisering til at accelerere research, levering og eksperimenter.' : 'Fokus på klarhed og tilgængelighed, så teknologi gavner både brugeroplevelse og forretning.') :
+                        (i===0?'Adept at translating user needs into effective, data‑informed solutions and aligning cross‑functional stakeholders.' : i===1?'Hands‑on experience applying LLMs and automation to accelerate research, delivery, and experimentation.' : 'A focus on clarity and accessibility so systems and content serve both user experience and business outcomes.')
+                      } onChange={e=>{ const arr=[...(strengthsEdits||[])]; arr[i] = { ...arr[i], description: e.target.value }; setStrengthsEdits(arr) }} style={{width:'100%', background:'#0f1214', color:'#e6edf3', border:'1px solid #2a2f35', borderRadius:6, padding:'6px 8px'}} />
+                    </div>
+                  </div>
+                ))}
+                <div style={{fontSize:12, opacity:.75}}>Leave fields empty to use the LLM‑generated strengths. Any field you fill will override that part for the corresponding entry.</div>
+              </div>
+            )}
             <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', gap:8, marginTop:8}}>
               <div>
                 <button onClick={generateResumeSummaryNow} disabled={busyResumeSummary || busyResumeExport} style={{background: (busyResumeSummary||busyResumeExport) ? '#2a2f35' : '#30363d', color:'#e6edf3', border:'1px solid #3a3f45', borderRadius:6, padding:'6px 12px'}}>
@@ -1431,6 +1514,9 @@ export default function Compose() {
                   {busyResumeExport ? (<span>Exporting… <Spinner /></span>) : 'Export Resume'}
                 </button>
               </div>
+            </div>
+            <div className="row" style={{display:'flex', alignItems:'center', gap:12, marginTop:8}}>
+              <label><input type="checkbox" checked={renderPdfResume} onChange={e=> setRenderPdfResume(e.target.checked)} /> Render as PDF (also save HTML)</label>
             </div>
           </div>
         </div>

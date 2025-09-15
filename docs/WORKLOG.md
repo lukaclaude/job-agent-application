@@ -67,3 +67,4 @@ Next (pending)
 - [ ] PDF export: add optional PDF output alongside HTML with A4 fidelity; keep HTML for manual adjustment.
 - [ ] Settings toggle: "Suggest Plan – strict browsing" to force strict tool usage on first run (current behavior retries strict only when tools are not used)
 - [ ] Strengths editor: quick UI in Resume modal to tweak entries (icon/title/description/order) with Reset
+- [ ] Suggestion library review: reduce or rephrase forced tactics (e.g., “pressure‑test voice by simulating specialist vs executive readers”) and A/B testing bias; ensure Danish variants sound natural

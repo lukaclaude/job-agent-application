@@ -7,6 +7,7 @@ export default function Settings() {
   const [model, setModel] = useState('gpt-5')
   const [suggestionIntensity, setSuggestionIntensity] = useState<'off'|'subtle'|'bold'|'auto'>('subtle')
   const [planTone, setPlanTone] = useState<'minimal'|'guided'|'expressive'>('guided')
+  const [planStrictFirst, setPlanStrictFirst] = useState<boolean>(false)
 
   useEffect(() => {
     const saved = localStorage.getItem('settings')
@@ -18,11 +19,12 @@ export default function Settings() {
       setModel(s.model ?? 'gpt-5')
       setSuggestionIntensity(s.suggestionIntensity ?? 'subtle')
       setPlanTone(s.planTone ?? 'guided')
+      setPlanStrictFirst(!!s.planStrictFirst)
     }
   }, [])
 
   function save() {
-    localStorage.setItem('settings', JSON.stringify({ apiKey, strictMode, languageAuto, model, suggestionIntensity, planTone }))
+    localStorage.setItem('settings', JSON.stringify({ apiKey, strictMode, languageAuto, model, suggestionIntensity, planTone, planStrictFirst }))
     alert('Saved settings')
   }
 
@@ -32,6 +34,12 @@ export default function Settings() {
       <div className="field">
         <label>OpenAI API Key</label>
         <input type="password" value={apiKey} onChange={e=>setApiKey(e.target.value)} placeholder="sk-..." />
+      </div>
+      <div className="field">
+        <label>
+          <input type="checkbox" checked={planStrictFirst} onChange={e=>setPlanStrictFirst(e.target.checked)} />
+          Suggest Plan — strict browsing on first run
+        </label>
       </div>
       <div className="field">
         <label>

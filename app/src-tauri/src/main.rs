@@ -735,7 +735,98 @@ fn export_html_cover_letter(args: ExportHtmlCoverArgs) -> Result<ExportHtmlCover
 
 fn main() {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![list_files, search_library, read_file, parse_yaml, export_session, export_html_cover_letter, export_html_resume])
+        .invoke_handler(tauri::generate_handler![list_files, search_library, read_file, parse_yaml, export_session, export_html_cover_letter, export_html_resume, reveal_in_finder, render_pdf])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
+}
+
+#[tauri::command]
+fn reveal_in_finder(path: String) -> Result<(), String> {
+    use std::process::Command;
+    let p = std::path::Path::new(&path);
+    let target = if p.exists() { p } else { std::path::Path::new(&path) };
+    #[cfg(target_os = "macos")]
+    {
+        // If it's a file, reveal (-R); otherwise open the folder
+        let mut cmd = Command::new("open");
+        if target.is_file() {
+            cmd.arg("-R").arg(target);
+        } else {
+            cmd.arg(target);
+        }
+        cmd.spawn().map_err(|e| e.to_string())?;
+        return Ok(());
+    }
+    #[cfg(target_os = "windows")]
+    {
+        Command::new("explorer").arg(target.to_string_lossy().to_string()).spawn().map_err(|e| e.to_string())?;
+        return Ok(());
+    }
+    #[cfg(target_os = "linux")]
+    {
+        Command::new("xdg-open").arg(target.to_string_lossy().to_string()).spawn().map_err(|e| e.to_string())?;
+        return Ok(());
+    }
+    #[allow(unreachable_code)]
+    Err("Unsupported OS for reveal_in_finder".to_string())
+}
+
+#[tauri::command]
+fn render_pdf(html_path: String) -> Result<(), String> {
+    use std::process::Command;
+    use std::path::PathBuf;
+    let html = std::path::Path::new(&html_path).canonicalize().map_err(|e| e.to_string())?;
+    let mut pdf = PathBuf::from(&html);
+    pdf.set_extension("pdf");
+    let file_url = format!("file://{}", html.to_string_lossy());
+
+    #[cfg(target_os = "macos")]
+    {
+        let candidates = vec![
+            "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+            "/Applications/Chromium.app/Contents/MacOS/Chromium",
+            "google-chrome",
+            "chromium",
+        ];
+        for bin in candidates {
+            let status = Command::new(bin)
+                .arg("--headless=new")
+                .arg("--disable-gpu")
+                .arg(format!("--print-to-pdf={}", pdf.to_string_lossy()))
+                .arg(&file_url)
+                .status();
+            if let Ok(st) = status { if st.success() { return Ok(()); } }
+        }
+        return Err("No Chromium/Chrome found for PDF rendering".to_string());
+    }
+    #[cfg(target_os = "windows")]
+    {
+        let candidates = vec!["chrome", "chrome.exe", "msedge", "msedge.exe", "google-chrome", "chromium"];
+        for bin in candidates {
+            let status = Command::new(bin)
+                .arg("--headless=new")
+                .arg("--disable-gpu")
+                .arg(format!("--print-to-pdf={}", pdf.to_string_lossy()))
+                .arg(&file_url)
+                .status();
+            if let Ok(st) = status { if st.success() { return Ok(()); } }
+        }
+        return Err("No Chromium/Chrome/Edge found for PDF rendering".to_string());
+    }
+    #[cfg(target_os = "linux")]
+    {
+        let candidates = vec!["google-chrome", "chromium", "chromium-browser"];
+        for bin in candidates {
+            let status = Command::new(bin)
+                .arg("--headless=new")
+                .arg("--disable-gpu")
+                .arg(format!("--print-to-pdf={}", pdf.to_string_lossy()))
+                .arg(&file_url)
+                .status();
+            if let Ok(st) = status { if st.success() { return Ok(()); } }
+        }
+        return Err("No Chromium/Chrome found for PDF rendering".to_string());
+    }
+    #[allow(unreachable_code)]
+    Err("Unsupported OS".to_string())
 }

@@ -31,6 +31,7 @@ Prerequisites (macOS)
 - Model: gpt‑5 (default). If unavailable, the app auto‑falls back to gpt‑4o (shown in the header and debug.json)
 - Suggestion intensity: Subtle (default). Set Off to disable the one‑line tactic.
 - Plan tone (Suggest Plan): Minimal / Guided (default) / Expressive.
+- Suggest Plan strict browsing (optional): Force the first run to browse your local library via tools; otherwise, the app retries with strict only if the first pass didn’t use tools.
 - Keep "Grounded mode" on; leave language on auto‑detect
 
 5) Initialize (optional, recommended)
