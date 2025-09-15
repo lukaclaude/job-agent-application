@@ -57,6 +57,7 @@ Prerequisites (macOS)
 - Output folder: `applications/<title>-<company>-<YYYY-MM-DD>/export/cover-letter/`
   - File name: `<Role> - <Company> - <DocType> - Luka Claudewitz.html`
   - Assets copied under `assets/`; paths are rewritten automatically
+  - UI: the Export button greys during export for clear feedback
 
 Utilities
 - Reset Session: clears inputs, memory, draft, logs, and filter selections (with confirmation panel under the header).
@@ -77,8 +78,9 @@ Troubleshooting
 - Click "Export Resume HTML" and choose:
   - Template: Modern or Traditional
   - Language: Auto (from JD) / EN / DA
-  - Edit the Summary if desired (two short paragraphs)
+  - Click "Generate Summary" to fetch two short summary paragraphs (uses the selected language); edit if desired
   - Options: Include strengths (default on); Include technical skills (Modern only); Overwrite if file exists
 - Output folder: `applications/<title>-<company>-<YYYY-MM-DD>/export/resume/`
   - File name: `<Role> - <Company> - Resume|CV - Luka Claudewitz.html`
   - Assets copied under `assets/`; paths are rewritten automatically
+  - UI: "Generate Summary" and "Export Resume" show a spinner and disable while working

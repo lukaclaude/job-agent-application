@@ -65,11 +65,28 @@ HTML Export (Resume)
 Phase 7 — Quality & UX Polish
 - Loading states, error handling, network failures, retry.
 - Optional: redact PII in logs; copy‑to‑clipboard; markdown preview.
+- Add visible busy states (spinners) for Suggest Plan, Generate Draft, Sanitize, Refine, Generate Summary, and Export.
+- Add “Open in Finder” action after exports to quickly reveal output folder.
+ - Theme groundwork: audit CSS variables in both template suites to ensure all colors are driven by variables (no hard‑coded hex left where theme should apply).
 
 Phase 8 — Optional Enhancements (post‑MVP)
 - HTML export tab using templates (cover letter, then resume).
 - Resume suggestions (role ordering, bullet selection, diff view).
 - Provider switch: Gemini; embedding index; local model fallback.
+ - History tab: surface past sessions from `applications/` with quick open of exported HTML and the ability to reload export settings for minor edits and re‑export.
+ - User‑centric emphasis: add optional prompt/template cues that keep outputs framed around end‑user experience and outcomes.
+  - Cover‑letter opener diversity: refresh `library/writing/style.yaml` opener exemplars and/or add prompt nudges to encourage varied hooks.
+  - Suggestion bias tuning: reduce A/B‑testing example reliance in `composeSystemPrompt`; extend tactic library in `app/src/services/suggest.ts` to include more context‑appropriate ideas.
+  - Resume data snapshot: emit `data.resume.<lang>.json` alongside `resume_debug.json` to support History reload and reproducible rendering.
+  - PDF export: integrate a reliable print‑to‑PDF path (Tauri/WebView print or headless browser) with A4 fidelity; keep HTML export for manual adjustments.
+  - Global Theme Customization (colors):
+    - Settings UI: add an "Export Theme" section with prebuilt palettes and custom HEX inputs.
+    - Persisted theme applies to both Cover Letter and Resume exports (Modern and Traditional).
+    - Export implementation: inject a small `<style>` override in rendered HTML mapping chosen theme to template variables.
+    - Variable mapping:
+      - Modern: map primary/accent/body text → `--primary-color`, `--accent-color`, `--body-text-color`.
+      - Traditional: map primary/accent → `--blue`, `--blue-darker` (computed shade), `--accent`, and derive `--main-title`/sidebar vars accordingly.
+    - Acceptance: Changing theme in Settings updates both templates consistently without per‑export edits.
 
 Non‑Goals (for MVP)
 - Full resume builder UI.

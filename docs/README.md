@@ -60,6 +60,15 @@ Extensibility
 - Tabs/Views: add Resume and HTML Export tabs without changing core services.
 - Shared retrieval/composer services across features for consistency.
 
+Roadmap (handoff-ready)
+- Resume data snapshot: emit `data.resume.<lang>.json` alongside `resume_debug.json` for reproducible renders and History support.
+- PDF export: integrate print‑to‑PDF for cover letters and resumes (keep HTML for manual tweaks); ensure A4 fidelity and font embedding.
+- Strengths editor: quick controls in the Resume modal to tweak icon/title/description and order.
+- Open in Finder: button to reveal the export folder after export.
+- History tab: list sessions from `applications/`, open exported HTML, and reload export settings for minor edits and re‑export (backed by `data.resume.*.json` and an `export.*.args.json` snapshot).
+- Voice & tactics tuning: diversify cover‑letter openers (style.yaml) and reduce A/B‑testing bias (prompts.ts Suggestion example, suggest.ts tactics).
+ - Theme customization: global color theme in Settings (prebuilt palettes + custom HEX) applied consistently across Modern/Traditional templates via CSS variable overrides.
+
 Repo Layout (app layer)
 - `docs/` — plans, decisions, worklog, changelog, integration notes.
 - `applications/` — per‑application session outputs.

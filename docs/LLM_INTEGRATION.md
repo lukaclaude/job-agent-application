@@ -41,6 +41,18 @@ Prompting & Composition
 - Suggest Plan (pre‑compose): separate system prompt with tool‑calling that browses `library/` and returns a short, plain‑text plan to seed the Notes field. Plan tone: Minimal/Guided/Expressive.
  - Resume fields: field‑specific prompts with strict novelty and length constraints. Summary uses two short paragraphs; strengths copy adheres to icon themes; experience rephrases within a small delta (fallback to original on violations).
 
+Voice, Openers, and Tactics — where to adjust
+- Cover‑letter opener bias:
+  - Source of truth: `library/writing/style.yaml` under `cover_letter_structure_en.openings` and `exemplars_en` (and DA equivalents). These examples strongly shape first sentences.
+  - Composer prompt: `composeSystemPrompt` in `app/src/lib/prompts.ts` references style and structure; changes to style.yaml will flow into drafting.
+  - Action: diversify/rotate opener exemplars or add constraints in the system prompt to reduce repetition.
+- First‑person voice:
+  - Enforced in prompts (plan and summary use first person); cover‑letter already writes in “I/my”. Adjust in `composeSystemPrompt` if needed.
+- A/B‑testing suggestion frequency:
+  - Source: the “Optional differentiator suggestion” line in `composeSystemPrompt` includes an example about “A/B test tone across channels” — this seeds frequent A/B suggestions.
+  - Secondary: the Suggestion engine (`app/src/services/suggest.ts`) has a small tactic library; it currently filters A/B suggestions if the JD already mentions A/B.
+  - Action: rephrase/remove the A/B example in `composeSystemPrompt`, and/or add varied tactics in `suggest.ts` to reduce repetition.
+
 Logging
 - Every tool call recorded to `retrieval_log.json` with timestamp, args, and brief reason.
  - Suggest Plan adds a `plan` entry and logs its tool calls; debug.json captures the plan text and model.

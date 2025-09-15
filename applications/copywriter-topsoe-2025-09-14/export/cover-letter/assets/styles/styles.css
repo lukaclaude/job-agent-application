@@ -55,7 +55,7 @@ html, body {
 }
 
 .header-left { display: flex; align-items: center; gap: 5mm; }
-.headshot { width: 22mm; height: 22mm; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); object-fit: cover; }
+.headshot { width: 22mm; height: 22mm; object-fit: cover; border-radius: 2mm; }
 .header-left .name { font-family: var(--font-mono); font-size: 22pt; font-weight: 700; color: var(--primary-color); margin: 0 0 1mm; letter-spacing: -1px; }
 .header-left .tagline { font-size: 9.5pt; font-weight: 500; color: var(--muted-text-color); margin: 0; }
 

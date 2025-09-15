@@ -46,7 +46,19 @@ Next (pending)
 - [x] Decide HTML export asset strategy (copy variant assets; path rewrite)
 - [x] Define employer‑facing filename convention per language and doc type
 - [x] Document cover letter HTML export (plan, exports layout, running) without code changes
-- [ ] Implement Export HTML button + modal (template, language, open)
-- [ ] Implement `exportHtmlCoverLetter` service (render, copy assets, sanitize, write)
- - [x] Document resume HTML export plan (angle‑aware summary, strengths icon mapping, experience micro‑rewrites, gating on cover‑letter)
- - [ ] Implement Resume HTML export (Traditional first, Modern next)
+- [x] Implement Export HTML button + modal (template, language, open)
+- [x] Implement `exportHtmlCoverLetter` service (render, copy assets, sanitize, write)
+- [x] Document resume HTML export plan (angle‑aware summary, strengths icon mapping, experience micro‑rewrites, gating on cover‑letter)
+- [x] Implement Resume HTML export (Traditional + Modern)
+- [x] Modern template polish: fix headshot path case; remove hexagon mask; correct strengths spacing
+- [x] Resume UX: add "Generate Summary" button and spinners for long‑running actions
+- [x] Leak‑guard tuning for experience lines to reduce false fallbacks
+
+Next (pending)
+- [ ] History tab: read `applications/` to browse/export past sessions; quick re‑open exported HTML; reload export settings for minor edits and re‑export
+- [ ] Optional: write `data.resume.<lang>.json` alongside `resume_debug.json` for parity with cover letters
+- [ ] Future emphasis: consider lightweight “user‑centric” cues in prompts/templates to reinforce focus on end‑user experience (without altering facts)
+- [ ] Cover‑letter opener diversity: revise `library/writing/style.yaml` opener exemplars to avoid repetitive first sentences; add guardrails in `composeSystemPrompt` if needed
+- [ ] Reduce A/B‑testing bias: adjust “Optional differentiator” example in `composeSystemPrompt`; expand tactics in `app/src/services/suggest.ts` beyond A/B; keep existing A/B filters
+ - [ ] Theme customization: global color theme in Settings (prebuilt + custom HEX), applied to both Modern/Traditional cover letters and resumes via CSS variable overrides; audit CSS for hard‑coded colors.
+ - [ ] PDF export: add optional PDF output alongside HTML with A4 fidelity; keep HTML for manual adjustment.
