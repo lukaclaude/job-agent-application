@@ -39,6 +39,7 @@ Prompting & Composition
 - Angle bridge: one‑sentence differentiator derived from validated AI/prototyping claims; context‑aware (Copy/PM/UX/Strategy/Ops); inserts after the most relevant proof; no new facts.
 - Suggestion line: optional one‑sentence tactic (surprising but practical), chosen from a small tactic library per context (copy/PM/UX/strategy/ops), only when claims support it and JD doesn’t already ask for it; intensity is configurable (Off/Subtle/Auto/Bold).
 - Suggest Plan (pre‑compose): separate system prompt with tool‑calling that browses `library/` and returns a short, plain‑text plan to seed the Notes field. Plan tone: Minimal/Guided/Expressive.
+  - Strict browsing: the app retries with strict browsing if tools were not used on the first pass. A Settings toggle can force strict on the first run (planned).
  - Resume fields: field‑specific prompts with strict novelty and length constraints. Summary uses two short paragraphs; strengths copy adheres to icon themes; experience rephrases within a small delta (fallback to original on violations).
 
 Voice, Openers, and Tactics — where to adjust

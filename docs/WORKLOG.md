@@ -53,6 +53,9 @@ Next (pending)
 - [x] Modern template polish: fix headshot path case; remove hexagon mask; correct strengths spacing
 - [x] Resume UX: add "Generate Summary" button and spinners for long‑running actions
 - [x] Leak‑guard tuning for experience lines to reduce false fallbacks
+- [x] Leak‑guard tuning for resume Skills/Strengths: allow small paraphrases; add safe lexicon; add raw vs final entries to resume_debug.json
+- [x] Claims prompt: add guidance for first‑person‑friendly phrasing; forbid introducing unsupported tools/metrics/employers
+- [x] Cover‑letter opener: shift to intelligent, purpose‑driven rubric (EN/DA) and human tone; avoid "Reading this job description…" pattern
 
 Next (pending)
 - [ ] History tab: read `applications/` to browse/export past sessions; quick re‑open exported HTML; reload export settings for minor edits and re‑export
@@ -60,5 +63,7 @@ Next (pending)
 - [ ] Future emphasis: consider lightweight “user‑centric” cues in prompts/templates to reinforce focus on end‑user experience (without altering facts)
 - [ ] Cover‑letter opener diversity: revise `library/writing/style.yaml` opener exemplars to avoid repetitive first sentences; add guardrails in `composeSystemPrompt` if needed
 - [ ] Reduce A/B‑testing bias: adjust “Optional differentiator” example in `composeSystemPrompt`; expand tactics in `app/src/services/suggest.ts` beyond A/B; keep existing A/B filters
- - [ ] Theme customization: global color theme in Settings (prebuilt + custom HEX), applied to both Modern/Traditional cover letters and resumes via CSS variable overrides; audit CSS for hard‑coded colors.
- - [ ] PDF export: add optional PDF output alongside HTML with A4 fidelity; keep HTML for manual adjustment.
+- [ ] Theme customization: global color theme in Settings (prebuilt + custom HEX), applied to both Modern/Traditional cover letters and resumes via CSS variable overrides; audit CSS for hard‑coded colors.
+- [ ] PDF export: add optional PDF output alongside HTML with A4 fidelity; keep HTML for manual adjustment.
+- [ ] Settings toggle: "Suggest Plan – strict browsing" to force strict tool usage on first run (current behavior retries strict only when tools are not used)
+- [ ] Strengths editor: quick UI in Resume modal to tweak entries (icon/title/description/order) with Reset

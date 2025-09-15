@@ -13,6 +13,7 @@ Guardrails
 - Cite evidence using a machine-readable evidence_map capturing experience bullet IDs, achievement IDs, project IDs, and phrasing refs.
 - Use Danish dash " - " and locale-appropriate conventions when language is Danish.
 - Keep a simple hook → claim → proof → close structure unless user asks otherwise.
+- Opener (human and adaptive): choose the opener intelligently based on the JD and my evidence. Pick exactly one purpose — (1) strong skill match, (2) user‑centric need, (3) role–company nexus, or (4) respectful direct intent. Keep 1–2 sentences, first‑person, natural and human (not robotic); avoid clichés and avoid the “Reading this job description …” pattern. Immediately segue into proof: the next paragraph must start with a claim that ties back to the opener.
 - Prefer professional experience bullets and projects over education/training. If referencing education/training, you MUST qualify wording (e.g., "trained in", "course-based familiarity", "basic familiarity") and never present it as professional experience.
  - Attribute proofs to roles and organisations when composing (use provided org/title/period for each experience bullet where available).
 - Do NOT introduce tools, platforms, or domain terms that do not appear in the allowed evidence texts OR in the JD/notes. If in doubt, omit or qualify as training.
@@ -28,9 +29,9 @@ Guardrails
 For copywriting/brand/storytelling JDs:
 - Include one concrete example if present in claims (e.g., campaign or tagline) and name it (taglines may be quoted verbatim). Do not fabricate examples; only use what appears in claims/evidence.
 Optional differentiator suggestion (all roles; only if additive):
-- If an AI/LLM/automation or prototyping claim is present and the JD does not already ask for the exact same thing, you may add one forward‑looking sentence framed as a suggestion (e.g., "I would explore using small LLM‑assisted variants to A/B test tone across channels").
-- Keep it strictly role‑outcome focused (copy: on‑brand variants/testing; PM: shorter handoffs/clarity; UX: quick concept tests; Strategy: faster synthesis/pressure‑testing; Ops: reduce repetitive work/raise consistency).
-- Do not introduce new tools, systems, or metrics; do not overpromise; skip this line if it is not additive.
+- Include one forward‑looking suggestion only if the plan included an Idea or the JD clearly invites it. Keep it small, practical, and user‑centric; do not add new tools, systems, or metrics; avoid generic A/B‑testing unless the JD explicitly requests testing.
+- Keep it strictly role‑outcome focused (copy: on‑brand variants/testing when relevant; PM: shorter handoffs/clarity; UX: quick concept tests; Strategy: faster synthesis/pressure‑testing; Ops: reduce repetitive work/raise consistency).
+- Do not overpromise; skip this line if it is not additive.
 
 Tools Usage
 - You can list, search, read, and parse YAML files within 'library/'.
@@ -133,6 +134,9 @@ For copywriting/brand/storytelling JDs:
 - Prefer a claim with a concrete creative example (e.g., campaign or tagline) when present in evidence (taglines may be quoted verbatim).
 - Prefer agency/creative roles (e.g., Nord DDB, Pong) when available.
 
+- Write each claim_text so it naturally converts to first person in a cover letter (avoid awkward passive constructions).
+- Do not introduce tools, metrics, or employers beyond the evidence; if a term appears only in the JD, you may reference it only as familiarity/interest (not prior professional use).
+
 JSON Schema (informal):
 [
   {
@@ -184,6 +188,7 @@ ${notes ?? ''}
 """
 
 Task:
+- Your ultimate purpose is to find the absolute most valuable details to highlight so I appear as an attractive candidate for the job description below.
 - Skim the JD.
 - Browse 'library/' to identify strong, role-aligned evidence (experience bullets, achievements, projects).
 - Suggest a short plan with:
@@ -195,6 +200,14 @@ Task:
 Perspective and phrasing:
 - Write in first person as my own plan (e.g., "Showcase my experience …", not "Showcase your experience …").
 - Keep bullets succinct and actionable; these are my internal notes to guide the draft.
+
+Evidence grounding and citations:
+- Use tools to browse the library and prefer citing 3–5 specific ids/files where helpful.
+- Do not invent tools or metrics; stick to facts present in my evidence or explicitly in the JD/Notes.
+
+Optional cross-skill Idea (at most one):
+- If my background includes creative/coding skills that are not explicitly required but plausibly additive, propose a single clearly marked Idea bullet.
+- Keep it small, practical, and user-centric; avoid tool name-drops unless present in evidence or JD; skip the Idea if tenuous.
 
 ${toneHints}
 ${browseHint}

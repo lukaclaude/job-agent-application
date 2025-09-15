@@ -787,13 +787,18 @@ export default function Compose() {
             // Lexical check: ensure generated bullets don't introduce JD-only qualifiers outside candidates
             const candLex = new Set<string>()
             skillsCandidates.forEach(s => tokenize(s).forEach(t => candLex.add(t)))
+            const stop = new Set<string>(['and','the','with','from','for','that','this','into','across','over','under','also','plus','using','while','among','their','there','these','those','within','without','about','above','below'])
+            const safe = new Set<string>(['improve','improves','improving','raise','raising','clarity','consistent','consistency','handoffs','handoff','outcomes','quality','delivery','alignment','aligned','structure','structured','focus','focused'])
             const filtered = sk.map((b, idx) => {
               const toks = tokenize(b)
               const extra = toks.filter(t => !candLex.has(t))
-              const hasLeak = extra.some(t => jdTokens.has(t) && !factsLexicon.has(t))
-              return hasLeak ? skillsCandidates[idx] : b
+              const overlap = extra.filter(t => jdTokens.has(t) && !factsLexicon.has(t) && t.length > 3 && !stop.has(t) && !safe.has(t))
+              const tooMuchLeak = overlap.length > 3
+              return tooMuchLeak ? skillsCandidates[idx] : b
             })
             skills = filtered
+            // Save raw vs final for debug
+            ;(debug as any) = { ...(debug||{}), skills_raw_generated: sk }
           }
         }
       } catch (e) { console.warn('Skills generation failed; using defaults', e) }
@@ -824,6 +829,8 @@ export default function Compose() {
           if (Array.isArray(gen) && gen.length === 3) {
             // Lexical check: per entry against exemplar/theme and library lexicon
             const exLex = ex.map(e => new Set<string>(tokenize(`${e.title} ${e.description}`)))
+            const stop = new Set<string>(['and','the','with','from','for','that','this','into','across','over','under','also','plus','using','while','among','their','there','these','those','within','without','about','above','below'])
+            const safe = new Set<string>(['clarity','consistent','consistency','handoffs','handoff','outcomes','quality','delivery','alignment','aligned','structure','structured','user','users','focus','focused'])
             strengths = gen.map((g, i) => {
               const lex = new Set<string>()
               tokenize(themes[i].theme).forEach(t => lex.add(t))
@@ -832,9 +839,11 @@ export default function Compose() {
               const toksT = tokenize(g.title)
               const toksD = tokenize(g.description)
               const extra = [...toksT, ...toksD].filter(t => !lex.has(t))
-              const hasLeak = extra.some(t => jdTokens.has(t))
-              return hasLeak ? strengthsDefault[i] : g
+              const overlap = extra.filter(t => jdTokens.has(t) && t.length > 3 && !stop.has(t) && !safe.has(t))
+              const tooMuchLeak = overlap.length > 3
+              return tooMuchLeak ? strengthsDefault[i] : g
             })
+            ;(debug as any) = { ...(debug||{}), strengths_raw_generated: gen }
           }
         }
       } catch (e) { console.warn('Strengths generation failed; using defaults', e) }
@@ -856,8 +865,16 @@ export default function Compose() {
           const oov = genTokens.filter(t => !factsTokens.has(t))
           return { employer, facts_used: factsText.slice(0, 480), exemplar: defaultDesc[employer] || '', generated, oov_terms: oov.slice(0, 10) }
         }),
-        skills: { candidates: skillsCandidates, generated: skills, oov_terms: skills.map(b=> tokenize(b).filter(t=> !new Set<string>(skillsCandidates.flatMap(s=> tokenize(s))).has(t) && jdTokens.has(t)).slice(0,10)) },
-        strengths: { generated: strengths }
+        skills: {
+          candidates: skillsCandidates,
+          generated_raw: (debug as any)?.skills_raw_generated || null,
+          final_used: skills,
+          oov_terms: skills.map(b=> tokenize(b).filter(t=> !new Set<string>(skillsCandidates.flatMap(s=> tokenize(s))).has(t) && jdTokens.has(t)).slice(0,10))
+        },
+        strengths: {
+          generated_raw: (debug as any)?.strengths_raw_generated || null,
+          final_used: strengths
+        }
       }
 
       const res = await exportHtmlResume({

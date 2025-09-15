@@ -7,7 +7,13 @@ tone_descriptors_en:
 cover_letter_structure_en:
   openings:
     - "Avoid generic openings; lead with a strong, engaging hook."
-    - "Example: 'Reading this job description felt a little like striking gold. A role that merges content, technology, and problem-solving? That's exactly where I thrive.'"
+    - "Opener purpose (choose one intelligently based on the JD and my evidence):"
+    - "  1) Strong skill match → lead with the value I bring on the top JD need."
+    - "  2) User‑centric need → start from a user friction the role cares about and how I address it."
+    - "  3) Role–company nexus → show a precise alignment (domain/product/ways of working) and how I add value."
+    - "  4) Respectful direct intent → concise, confident fit when no single signal dominates."
+    - "Constraints: first‑person; 1–2 sentences; natural and human (not robotic); avoid clichés (e.g., 'thrilled', 'dream role'); avoid the 'Reading this job description…' pattern."
+    - "Segue: the next paragraph should begin with a claim that explicitly ties back to the opener."
   role_alignment:
     - "Prioritize the company's needs; show contribution and impact."
     - "Translate complex systems into clear, user-friendly communication when relevant."
@@ -41,8 +47,18 @@ typography_preferences:
     - "Match quotes and date formats to locale (EN/DA)."
 
 exemplars_en:
-  - "Reading this job description felt a little like striking gold. A role that merges content, technology, and problem-solving? That's exactly where I thrive."
   - "I'd love the chance to chat about how I can contribute to your team - and to geek out over how content shapes user experiences."
+
+cover_letter_structure_da:
+  openings:
+    - "Undgå generiske åbninger; start med en klar, relevant krog."
+    - "Formål med åbningen (vælg én ud fra opslaget og min evidens):"
+    - "  1) Stærkt kompetencematch → start med den værdi jeg bidrager med til det vigtigste behov i opslaget."
+    - "  2) Brugerfokus → tag udgangspunkt i en brugerfriktion rollen adresserer, og hvordan jeg løser den."
+    - "  3) Rolle–virksomhed nexus → vis præcis alignment (domæne/produkt/arbejdsform) og hvordan jeg skaber værdi."
+    - "  4) Respektfuld direkte intention → kort, selvsikker formulering når ingen enkelt signal dominerer."
+    - "Krav: første person; 1–2 sætninger; naturligt og menneskeligt; undgå klichéer; undgå 'At læse dette jobopslag…'."
+    - "Overgang: næste afsnit skal starte med et konkret bevis, der knytter an til åbningen."
 
 exemplars_da:
   - "Jeg har arbejdet med tværmediale løsninger, der fokuserer på brandidentitet og effektiv målgruppekommunikation."

@@ -67,6 +67,8 @@ Phase 7 — Quality & UX Polish
 - Optional: redact PII in logs; copy‑to‑clipboard; markdown preview.
 - Add visible busy states (spinners) for Suggest Plan, Generate Draft, Sanitize, Refine, Generate Summary, and Export.
 - Add “Open in Finder” action after exports to quickly reveal output folder.
+ - Settings: add toggle for "Suggest Plan — strict browsing" to force tool usage on the first run (default: off). Current behavior retries strict only if tools weren’t used.
+ - Debug parity: extend `resume_debug.json` with `skills.generated_raw`, `skills.final_used`, `strengths.generated_raw`, `strengths.final_used`.
  - Theme groundwork: audit CSS variables in both template suites to ensure all colors are driven by variables (no hard‑coded hex left where theme should apply).
 
 Phase 8 — Optional Enhancements (post‑MVP)
