@@ -1612,6 +1612,7 @@ version = "0.0.1"
 dependencies = [
  "ammonia",
  "anyhow",
+ "base64 0.21.7",
  "chrono",
  "glob",
  "image",

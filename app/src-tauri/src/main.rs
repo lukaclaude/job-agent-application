@@ -46,6 +46,104 @@ fn repo_and_library_root() -> Result<(PathBuf, PathBuf)> {
     Ok((repo, lib))
 }
 
+#[tauri::command]
+fn list_sessions() -> Result<Vec<serde_json::Value>, String> {
+    let (repo, _lib_root) = repo_and_library_root().map_err(|e| e.to_string())?;
+    let apps = repo.join("applications");
+    let mut out = vec![];
+    if apps.is_dir() {
+        for entry in fs::read_dir(&apps).map_err(|e| e.to_string())? {
+            if let Ok(ent) = entry { let p = ent.path(); if p.is_dir() {
+                let folder = p.file_name().unwrap_or_default().to_string_lossy().to_string();
+                // Find artifacts
+                let cover = p.join("export").join("cover-letter");
+                let resume = p.join("export").join("resume");
+                let mut cover_files: Vec<String> = vec![];
+                let mut resume_files: Vec<String> = vec![];
+                if cover.is_dir() { for f in fs::read_dir(&cover).unwrap_or_else(|_| fs::read_dir(".").unwrap()) {
+                    if let Ok(fent) = f { let fp = fent.path(); if fp.is_file() && fp.extension().and_then(|s| s.to_str()) == Some("html") {
+                        cover_files.push(fp.to_string_lossy().to_string());
+                    }}
+                }}
+                if resume.is_dir() { for f in fs::read_dir(&resume).unwrap_or_else(|_| fs::read_dir(".").unwrap()) {
+                    if let Ok(fent) = f { let fp = fent.path(); if fp.is_file() && fp.extension().and_then(|s| s.to_str()) == Some("html") {
+                        resume_files.push(fp.to_string_lossy().to_string());
+                    }}
+                }}
+                // Extract date from folder suffix YYYY-MM-DD if present
+                let mut date = String::new();
+                let mut ts: i64 = 0;
+                if folder.len() >= 10 {
+                    let ds = &folder[folder.len().saturating_sub(10)..];
+                    if ds.chars().nth(4) == Some('-') && ds.chars().nth(7) == Some('-') {
+                        date = ds.to_string();
+                        if let Ok(nd) = chrono::NaiveDate::parse_from_str(&date, "%Y-%m-%d") {
+                            ts = nd.and_hms_opt(0,0,0).unwrap_or_default().and_utc().timestamp();
+                        }
+                    }
+                }
+                // Try to derive pretty title/company from exported filenames: "<Role> - <Company> - <DocType> - Luka Claudewitz.html"
+                let mut title_pretty = String::new();
+                let mut company_pretty = String::new();
+                let name_from_file = |path: &String| -> Option<(String,String)> {
+                    let stem = std::path::Path::new(path).file_stem()?.to_string_lossy().to_string();
+                    let parts: Vec<&str> = stem.split(" - ").collect();
+                    if parts.len() >= 2 { Some((parts[0].to_string(), parts[1].to_string())) } else { None }
+                };
+                if let Some(first) = cover_files.get(0).or_else(|| resume_files.get(0)) {
+                    if let Some((t,c)) = name_from_file(first) { title_pretty = t; company_pretty = c; }
+                }
+                out.push(serde_json::json!({
+                    "folder": folder,
+                    "path": p.to_string_lossy().to_string(),
+                    "date": date,
+                    "ts": ts,
+                    "title": title_pretty,
+                    "company": company_pretty,
+                    "cover_letter": cover_files,
+                    "resume": resume_files,
+                }));
+            }}
+        }
+    }
+    // sort newest first by timestamp then folder
+    out.sort_by(|a,b| {
+        let ta = a["ts"].as_i64().unwrap_or(0);
+        let tb = b["ts"].as_i64().unwrap_or(0);
+        if tb != ta { tb.cmp(&ta) } else { b["folder"].as_str().unwrap_or("").cmp(a["folder"].as_str().unwrap_or("")) }
+    });
+    Ok(out)
+}
+
+#[tauri::command]
+fn read_repo_file(path: String) -> Result<String, String> {
+    let (repo, _lib) = repo_and_library_root().map_err(|e| e.to_string())?;
+    let target = Path::new(&path);
+    if let Err(e) = ensure_under(&repo, &target) { return Err(e.to_string()); }
+    fs::read_to_string(&target).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn write_repo_file(path: String, content: String) -> Result<(), String> {
+    let (repo, _lib) = repo_and_library_root().map_err(|e| e.to_string())?;
+    let target = Path::new(&path);
+    if let Err(e) = ensure_under(&repo, &target) { return Err(e.to_string()); }
+    if let Some(parent) = target.parent() { fs::create_dir_all(parent).map_err(|e| e.to_string())?; }
+    fs::write(&target, content).map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+#[tauri::command]
+fn read_repo_file_base64(path: String) -> Result<String, String> {
+    let (repo, _lib) = repo_and_library_root().map_err(|e| e.to_string())?;
+    let target = std::path::Path::new(&path);
+    if let Err(e) = ensure_under(&repo, &target) { return Err(e.to_string()); }
+    let bytes = fs::read(&target).map_err(|e| e.to_string())?;
+    use base64::engine::general_purpose::STANDARD;
+    use base64::Engine as _;
+    Ok(STANDARD.encode(bytes))
+}
+
 fn resolve_library_path(lib_root: &Path, input: &str) -> PathBuf {
     use std::path::Component;
     let p = Path::new(input);
@@ -735,7 +833,7 @@ fn export_html_cover_letter(args: ExportHtmlCoverArgs) -> Result<ExportHtmlCover
 
 fn main() {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![list_files, search_library, read_file, parse_yaml, export_session, export_html_cover_letter, export_html_resume, reveal_in_finder, render_pdf])
+        .invoke_handler(tauri::generate_handler![list_files, search_library, read_file, parse_yaml, export_session, export_html_cover_letter, export_html_resume, reveal_in_finder, render_pdf, list_sessions, read_repo_file, write_repo_file, read_repo_file_base64])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
