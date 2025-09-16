@@ -256,7 +256,14 @@ p, li, .desc { hyphens: auto; }
 .sidebar .muted { color: var(--side-muted); }
 
 .sidebar p, .sidebar li { color: var(--side-body); }
-.sidebar p { margin: 0 0 2.2mm 0; line-height: 1.4; }
+.sidebar p {
+  margin: 0 0 2.2mm 0;
+  line-height: 1.4;
+  /* Ensure long tokens wrap inside the sidebar column */
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+}
 .sidebar .section-title .ico-title { color: var(--side-icon); margin-left: 0; margin-right: 3mm; }
 
 .sidebar .section { margin-bottom: 5.6mm; }

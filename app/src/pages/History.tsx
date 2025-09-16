@@ -20,6 +20,22 @@ export default function History() {
   const dragState = useRef<{ kind: 'sidebar'|'viewer'|null; startX: number; startVal: number }>({ kind: null, startX: 0, startVal: 0 })
   const [search, setSearch] = useState('')
 
+  // Load persisted layout on mount
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('history.layout') || '{}')
+      if (typeof saved.sidebarWidth === 'number') setSidebarWidth(saved.sidebarWidth)
+      if (typeof saved.viewerWidth === 'number') setViewerWidth(saved.viewerWidth)
+      if (typeof saved.fitWidth === 'boolean') setFitWidth(saved.fitWidth)
+      if (typeof saved.zoom === 'number') setZoom(saved.zoom)
+    } catch {}
+  }, [])
+  // Persist layout when it changes
+  useEffect(() => {
+    const payload = { sidebarWidth, viewerWidth, fitWidth, zoom }
+    try { localStorage.setItem('history.layout', JSON.stringify(payload)) } catch {}
+  }, [sidebarWidth, viewerWidth, fitWidth, zoom])
+
   useEffect(() => { (async()=>{
     try {
       const list = await invoke('list_sessions') as any[]
@@ -141,6 +157,12 @@ export default function History() {
             if (st.trim() === '') { (el as HTMLElement).removeAttribute('style') }
           })
         } catch {}
+        // Remove preview zoom from body if present
+        try {
+          (d.body as HTMLElement).style.removeProperty('zoom')
+          const bs = (d.body as HTMLElement).getAttribute('style') || ''
+          if (bs.trim() === '') { (d.body as HTMLElement).removeAttribute('style') }
+        } catch {}
         // Revert preview-only inlined images
         try {
           d?.querySelectorAll('img[data-origin-src]')?.forEach(el => {
@@ -153,6 +175,10 @@ export default function History() {
       // strip preview-only injections (base + inlined preview styles)
       content = content.replace(/<base[^>]*>/ig, '')
       content = content.replace(/<style[^>]*data-inlined-preview=["']true["'][^>]*>[\s\S]*?<\/style>/ig, '')
+      // ensure DOCTYPE present for consistent print layout
+      if (!/^<!doctype\s+html/i.test(content)) {
+        content = '<!doctype html>\n' + content
+      }
       await invoke('write_repo_file', { path: selectedFile, content })
       alert('Saved changes to HTML')
     } catch (e) { alert(String(e)) } finally { setBusy(false) }
@@ -168,6 +194,8 @@ export default function History() {
       alert('Saved PDF next to HTML')
     } catch (e:any) { alert('PDF failed: ' + (e?.message||e)) } finally { setBusy(false) }
   }
+
+  // saveDebug removed per request
 
   const srcDoc = html
 
@@ -304,8 +332,9 @@ export default function History() {
       </div>
 
       {/* Sidebar resizer */}
-      <div style={{gridColumn:'2', cursor:'col-resize', userSelect:'none'}} onMouseDown={e=> startDrag('sidebar', e)} title="Resize sidebar">
+      <div style={{gridColumn:'2', cursor:'col-resize', userSelect:'none', position:'relative'}} onMouseDown={e=> startDrag('sidebar', e)} title="Resize sidebar">
         <div style={{width:8, height:'100%', background:'linear-gradient(90deg, transparent, #2a2f35, transparent)'}} />
+        <div style={{position:'absolute', top:'50%', left:'50%', transform:'translate(-50%,-50%)', color:'#6b7280', fontSize:16, lineHeight:1}} aria-hidden>⋮⋮</div>
       </div>
 
       <div className="right" style={{minWidth:0, gridColumn:'3'}}>
@@ -332,6 +361,7 @@ export default function History() {
               )}
               <div style={{marginLeft:'auto', display:'flex', gap:8}}>
                 <button onClick={saveNow} disabled={busy}>Save</button>
+                {/* Debug copy removed per request */}
                 <button onClick={()=> revealInFinder(selectedFile)} disabled={busy}>Open in Finder</button>
                 <button onClick={pdfNow} disabled={busy}>Render as PDF</button>
               </div>
@@ -339,7 +369,9 @@ export default function History() {
             {tab==='rendered' ? (
               <div ref={viewerWrapRef} style={{position:'relative', width: viewerWidth ? `${viewerWidth}px` : '100%', maxWidth:'100%'}}>
                 <iframe ref={iframeRef} style={{width:'100%', height:'75vh', background:'#fff'}} srcDoc={srcDoc} />
-                <div onMouseDown={e=> startDrag('viewer', e)} title="Resize viewer" style={{position:'absolute', top:0, right:0, width:8, height:'100%', cursor:'col-resize', userSelect:'none', background:'linear-gradient(90deg, transparent, rgba(42,47,53,.6), transparent)'}} />
+                <div onMouseDown={e=> startDrag('viewer', e)} title="Resize viewer" style={{position:'absolute', top:0, right:0, width:8, height:'100%', cursor:'col-resize', userSelect:'none', background:'linear-gradient(90deg, transparent, rgba(42,47,53,.6), transparent)'}}>
+                  <div style={{position:'absolute', top:'50%', right:2, transform:'translateY(-50%)', color:'#6b7280', fontSize:16, lineHeight:1}} aria-hidden>⋮⋮</div>
+                </div>
               </div>
             ) : (
               <textarea value={html} onChange={e=> setHtml(e.target.value)} style={{width:'100%', height:'75vh'}} />

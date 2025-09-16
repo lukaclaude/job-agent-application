@@ -74,7 +74,14 @@ html, body {
 .section-title span { color: var(--accent-color); }
 
 /* --- MAIN CONTENT --- */
-.summary p { margin: 0 0 2mm; font-size: 9.5pt; }
+.summary p {
+  margin: 0 0 2mm;
+  font-size: 9.5pt;
+  /* Robust wrapping for long tokens or ALL-CAPS test strings */
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+}
 .experience .timeline-item:not(:last-child) { margin-bottom: 3mm; }
 .experience .item-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5mm; }
 .experience .employer-title .employer { font-size: 10.5pt; font-weight: 700; color: var(--primary-color); }
