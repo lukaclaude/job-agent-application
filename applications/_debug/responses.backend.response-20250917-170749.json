@@ -1,0 +1,7 @@
+{
+  "attempt": 1,
+  "elapsed_ms": 42797,
+  "ok": true,
+  "tag": "compose.final.nudge",
+  "url": "https://api.openai.com/v1/responses"
+}

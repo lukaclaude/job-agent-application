@@ -1,0 +1,5 @@
+{
+  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Return only the final JSON object per the contract (keys: \\\"cover_letter_md\\\", \\\"evidence_map\\\", \\\"warnings\\\"). No commentary, no tool mentions.\"}]}],\"max_output_tokens\":3600,\"text\":{\"format\":{\"type\":\"text\"},\"verbosity\":\"medium\"},\"reasoning\":{\"effort\":\"low\"},\"tool_choice\":\"none\",\"parallel_tool_calls\":false,\"previous_response_id\":\"resp_03f5f13b6f5a2df70068cac664abd081a0b4b81e7a6bd68ede\"}",
+  "tag": "compose.final.nudge",
+  "url": "https://api.openai.com/v1/responses"
+}

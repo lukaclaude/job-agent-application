@@ -1,0 +1,5 @@
+{
+  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"role\":\"system\",\"content\":[{\"type\":\"input_text\",\"text\":\"\\nYou are a claims extractor. Your job is to propose a small set of factual claims for a cover letter, strictly derived from the allowed evidence. You must:\\n- Produce ONLY JSON per the schema below. No prose.\\n- Propose 2–4 claims total. Cover JD must‑haves first.\\n- You MAY add one optional differentiator claim if the JD explicitly signals innovation/automation/creative/experimentation; otherwise skip it.\\n- Include at least one claim citing an experience_bullet when any experience bullets are available; if none are available, a project claim is acceptable.\\n- Each claim MUST cite at least one evidence reference (experience bullet, project, or achievement). For training/education, set training=true and cit",
+  "tag": null,
+  "url": "https://api.openai.com/v1/responses"
+}

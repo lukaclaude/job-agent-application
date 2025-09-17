@@ -38,3 +38,16 @@ export async function writeRepoFile(path: string, content: string): Promise<void
 export async function readRepoFile(path: string): Promise<string> {
   return invoke('read_repo_file', { path })
 }
+
+// Backend HTTP proxies for OpenAI APIs (stabilize renderer fetch)
+export async function openaiResponses(params: { apiKey: string; payload: any; tag?: string }): Promise<string> {
+  const { apiKey, payload, tag } = params
+  const payload_json = typeof payload === 'string' ? payload : JSON.stringify(payload)
+  return invoke('openai_responses', { args: { api_key: apiKey, payload_json, tag: tag ?? null } })
+}
+
+export async function openaiChat(params: { apiKey: string; payload: any; tag?: string }): Promise<string> {
+  const { apiKey, payload, tag } = params
+  const payload_json = typeof payload === 'string' ? payload : JSON.stringify(payload)
+  return invoke('openai_chat', { args: { api_key: apiKey, payload_json, tag: tag ?? null } })
+}

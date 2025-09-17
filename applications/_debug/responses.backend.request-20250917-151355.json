@@ -1,0 +1,5 @@
+{
+  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_ljsl11mwn0FpzOm8kl2hiIAM\",\"output\":\"[{\\\"path\\\":\\\"phrasing/ai_and_automation.yaml\\\",\\\"line\\\":43,\\\"text\\\":\\\"  - context_role: \\\\\\\"AI Product Owner (Københavns Kommune)\\\\\\\"\\\"},{\\\"path\\\":\\\"phrasing/ai_and_automation.yaml\\\",\\\"line\\\":51,\\\"text\\\":\\\"    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/Dansk/AI Product Owner - Københavns Kommune/Ansøgning - AI Product Owner - Luka Claudewitz.rtf\\\"},{\\\"path\\\":\\\"phrasing/business_strategy.yaml\\\",\\\"line\\\":24,\\\"text\\\":\\\"  - context_role: \\\\\\\"AI Product Owner (Københavns Kommune)\\\\\\\"\\\"},{\\\"path\\\":\\\"phrasing/business_strategy.yaml\\\",\\\"line\\\":32,\\\"text\\\":\\\"    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/Dansk/AI Product Owner - Københavns Ko",
+  "tag": null,
+  "url": "https://api.openai.com/v1/responses"
+}

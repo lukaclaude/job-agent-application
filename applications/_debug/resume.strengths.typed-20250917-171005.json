@@ -1,0 +1,90 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "system",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "You write resume Strengths entries (Traditional). Constraints:\n- Output JSON array of objects: {icon, title, description}. Keep the same order as the provided themes.\n- Title: 4–6 words; Sentence case.\n- Description: one sentence; <= 140 characters; English.\n- Icon themes:\n  i-puzzle = structure, delivery, operations, problem-solving.\n  i-ai = applied AI/LLMs, automation, rapid prototyping.\n  i-heart = human-centered clarity, accessibility, communication.\n- JD-aware emphasis within each theme; resume-neutral wording.\n- Facts-neutral microcopy (no new metrics/tools/org names).\n- No first person; no em dashes; avoid buzzwords.\n- Novelty: do not copy exemplar sentences; paraphrase."
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "JD focus (do not copy):\nAt Edda Group, we are dedicated to combining our skills and knowledge to become the leading provider of workforce solutions in the market. We aim to shape the future of working through efficient operations, while developing technology that delivers lasting value. We’re on a transformative journey modernizing our current software suite and are scaling up our operations across the Scandinavian markets. Our ambitious program presents complex user cases and a transition from isolated to integrated systems serving multiple organizations, audiences, and channels. A role with a high level of responsi\n\nAngle hint (do not copy):\nAlongside craft, I use LLM‑assisted ideation and lightweight prototyping to explore more options faster and keep variants on‑brand — useful when shaping tone and copy across channels.\n\nThemes (keep order):\n{ icon: i-puzzle, theme: Structure, delivery, problem-solving }\n{ icon: i-ai, theme: Applied AI/LLMs, automation }\n{ icon: i-heart, theme: Clear, human-centered communication }\n\nExemplars (style only, do not copy):\n{ icon: i-puzzle, title: Technology-driven problem-solving, description: Adept at translating user needs into effective, data-informed solutions and aligning cross-functional stakeholders. }\n{ icon: i-ai, title: Applied AI literacy, description: Hands-on experience applying LLMs and automation to accelerate research, delivery, and experimentation. }\n{ icon: i-heart, title: Humanizing technology, description: A focus on clarity and accessibility so systems and content serve both user experience and business outcomes. }\n\nReturn JSON array of {icon,title,description}."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 1000,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "medium"
+    }
+  },
+  "response": {
+    "id": "resp_0244daf8b0dc4aa60068cacf399f90819fb392ca6e857a73df",
+    "object": "response",
+    "created_at": 1758121785,
+    "status": "completed",
+    "background": false,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 1000,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_0244daf8b0dc4aa60068cacf39ea0c819f8be657a3112ec8e3",
+        "type": "reasoning",
+        "summary": []
+      }
+    ],
+    "parallel_tool_calls": true,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "medium",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 495,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 960,
+      "output_tokens_details": {
+        "reasoning_tokens": 960
+      },
+      "total_tokens": 1455
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

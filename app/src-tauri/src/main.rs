@@ -10,6 +10,121 @@ use walkdir::WalkDir;
 use pulldown_cmark::{html, Options, Parser};
 use ammonia::Builder as AmmoniaBuilder;
 use std::collections::HashSet;
+use uuid::Uuid;
+
+async fn http_client() -> Result<reqwest::Client, String> {
+    let client = reqwest::Client::builder()
+        .http2_adaptive_window(true)
+        .pool_idle_timeout(std::time::Duration::from_secs(30))
+        .connect_timeout(std::time::Duration::from_secs(30))
+        .timeout(std::time::Duration::from_secs(300))
+        .user_agent("job-agent-tauri/1.0")
+        .build()
+        .map_err(|e| e.to_string())?;
+    Ok(client)
+}
+
+fn now_stamp() -> String {
+    let now = chrono::Local::now();
+    now.format("%Y%m%d-%H%M%S").to_string()
+}
+
+fn write_backend_debug(kind: &str, val: &serde_json::Value) {
+    if let Ok((repo, _)) = repo_and_library_root() {
+        let path = repo.join("applications").join("_debug").join(format!("{}-{}.json", kind, now_stamp()));
+        if let Some(parent) = path.parent() { let _ = fs::create_dir_all(parent); }
+        let _ = fs::write(&path, serde_json::to_string_pretty(val).unwrap_or("{}".to_string()));
+    }
+}
+
+#[derive(serde::Deserialize)]
+struct OpenAIArgs { api_key: String, payload_json: String, tag: Option<String> }
+
+async fn openai_post(url: &str, args: OpenAIArgs) -> Result<String, String> {
+    let client = http_client().await?;
+    let payload = args.payload_json;
+    let tag = args.tag.unwrap_or_else(|| "".to_string());
+    let mut attempt: u32 = 0;
+    let max_attempts: u32 = 3;
+    let idem = Uuid::new_v4().to_string();
+    loop {
+        attempt += 1;
+        let req = client
+            .post(url)
+            .header("Content-Type", "application/json")
+            .header("Authorization", format!("Bearer {}", args.api_key))
+            .header("Idempotency-Key", &idem)
+            .body(payload.clone());
+        let start = std::time::Instant::now();
+        let res = req.send().await;
+        match res {
+            Ok(resp) => {
+                let status = resp.status();
+                let text = resp.text().await.map_err(|e| e.to_string())?;
+                if !status.is_success() {
+                    let body_preview = &text[..std::cmp::min(text.len(), 1600)];
+                    let dbg = serde_json::json!({
+                        "status": status.as_u16(),
+                        "tag": tag,
+                        "attempt": attempt,
+                        "url": url,
+                        "elapsed_ms": start.elapsed().as_millis(),
+                        "body_preview": body_preview,
+                    });
+                    write_backend_debug("responses.http_error", &dbg);
+                    // Retry only on 429/5xx
+                    if attempt < max_attempts && (status.as_u16() == 429 || status.is_server_error()) {
+                        let backoff = 300 + (attempt as u64) * 200;
+                        std::thread::sleep(std::time::Duration::from_millis(backoff));
+                        continue;
+                    }
+                    return Err(format!("OpenAI error {}", status.as_u16()));
+                }
+                let dbg = serde_json::json!({
+                    "tag": tag,
+                    "attempt": attempt,
+                    "url": url,
+                    "elapsed_ms": start.elapsed().as_millis(),
+                    "ok": true,
+                });
+                write_backend_debug("responses.backend.response", &dbg);
+                return Ok(text);
+            }
+            Err(e) => {
+                let dbg = serde_json::json!({
+                    "exception": e.to_string(),
+                    "tag": tag,
+                    "attempt": attempt,
+                    "url": url,
+                });
+                write_backend_debug("responses.http_error", &dbg);
+                if attempt < max_attempts {
+                    let backoff = 500 + (attempt as u64) * 250;
+                    std::thread::sleep(std::time::Duration::from_millis(backoff));
+                    continue;
+                }
+                return Err(e.to_string());
+            }
+        }
+    }
+}
+
+#[tauri::command]
+async fn openai_responses(args: OpenAIArgs) -> Result<String, String> {
+    let url = "https://api.openai.com/v1/responses";
+    // Write minimal request debug (no secrets)
+    let dbg = serde_json::json!({ "tag": args.tag, "url": url, "payload_preview": args.payload_json.chars().take(800).collect::<String>() });
+    write_backend_debug("responses.backend.request", &dbg);
+    openai_post(url, args).await
+}
+
+#[tauri::command]
+async fn openai_chat(args: OpenAIArgs) -> Result<String, String> {
+    let url = "https://api.openai.com/v1/chat/completions";
+    let dbg = serde_json::json!({ "tag": args.tag, "url": url, "payload_preview": args.payload_json.chars().take(800).collect::<String>() });
+    write_backend_debug("responses.backend.request", &dbg);
+    openai_post(url, args).await
+}
 
 fn find_repo_root(start: &Path) -> Option<PathBuf> {
     let mut cur = start.to_path_buf();
@@ -839,7 +954,7 @@ fn export_html_cover_letter(args: ExportHtmlCoverArgs) -> Result<ExportHtmlCover
 
 fn main() {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![list_files, search_library, read_file, parse_yaml, export_session, export_html_cover_letter, export_html_resume, reveal_in_finder, render_pdf, list_sessions, read_repo_file, write_repo_file, read_repo_file_base64])
+        .invoke_handler(tauri::generate_handler![list_files, search_library, read_file, parse_yaml, export_session, export_html_cover_letter, export_html_resume, reveal_in_finder, render_pdf, list_sessions, read_repo_file, write_repo_file, read_repo_file_base64, openai_responses, openai_chat])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

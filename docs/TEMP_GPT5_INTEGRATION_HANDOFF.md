@@ -40,6 +40,9 @@ Do not edit existing docs yet; merge these sections later as indicated.
 - Claims: `claims.response.typed/plain/simple/typed.low` trace fallback order; if parsing fails or no text, `claims.response.nudge*.json` captures the last forced array output.
 - Compose: `compose.turnN.response-*.json` + `compose.final.text-*.json`; if no text, `compose.final.nudge` / `compose.final.fallback_low` show the forced JSON.
 - Resume: `resume.summary.*`, `resume.experience.*`, `resume.strengths.*` follow the same pattern. Exporter writes `applications/.../export/resume/resume_debug.json` with the exact inputs used.
+  - 2025‑09‑17 Updates:
+    - SKILLS (GPT‑5): added no‑tools nudge to force exact bullet count; `resume.skills.nudge*` captures; `skills.generated_raw` recorded.
+    - STRENGTHS: unconditional recording of `strengths.generated_raw`; if validator doesn’t run, prefer generated strengths over defaults to avoid silent reversion.
 
 ---
 
@@ -253,3 +256,137 @@ Task: Optimize GPT‑5 Claims finalization (reduce fallback ladder)
   - Monitor acceptance: rate of validated claims, violation types, and time‑to‑claims; if regression appears, re‑enable one intermediate fallback before nudge.
 - Instrumentation: keep `_debug/claims.response.*` captures with tags for each step; ensure `responses.http_error` captures include exception info.
 - Guardrails: do not modify prompts or gpt‑4o paths; revert easily if validation metrics dip.
+
+---
+
+## Section F — Transport Stabilization (Tauri Backend Proxy)
+
+Objective
+- Eliminate intermittent “Load failed” transport errors when calling OpenAI from the renderer by moving all OpenAI HTTP calls (GPT‑5 Responses and gpt‑4o Chat Completions) into the Tauri backend (Rust), while keeping prompts, model routing, and gpt‑4o behavior unchanged.
+
+Non‑Goals
+- No prompt changes. No changes to library/ content. No changes to gpt‑4o logic or acceptance behavior beyond transport. Do not alter filenames, export flows, or fallback semantics.
+
+Rationale
+- Renderer/WebView fetch is brittle for long, reasoning‑heavy Responses responses (finalization nudges, large JSON). Requests sometimes succeed on OpenAI’s side (appear in logs) but the renderer aborts and surfaces “Load failed”. Backend `reqwest` is robust (HTTP/2, streaming, timeouts, retries) and avoids these aborts.
+
+Scope
+- Claims, Compose, Resume helpers (Summary, Experience Lines, Skills, Strengths) when model starts with `gpt-5` (Responses API) and when using `gpt-4o` (Chat Completions) — transport only.
+
+Design
+- New Tauri commands (Rust, `app/src-tauri/src/main.rs`):
+  - `openai_responses(args: { api_key: string, payload_json: string, tag?: string }) -> string`
+    - Posts to `https://api.openai.com/v1/responses` with `Content-Type: application/json` and `Authorization: Bearer`.
+    - Timeouts: connect 30s, read 300s. HTTP/2 enabled. Automatic gzip.
+    - Retries on transport errors with jittered backoff (e.g., 500ms, 1000ms). Optional retry on 429/5xx with `Retry-After` respect.
+    - Adds `Idempotency-Key` header per request (UUIDv4 or hash of payload + timestamp).
+    - On success: returns raw response text. On failure: returns structured error mapped to `responses.http_error` capture (status or exception + tag + attempt + timings).
+  - `openai_chat(args: { api_key: string, payload_json: string, tag?: string }) -> string`
+    - Same as above, but posts to `https://api.openai.com/v1/chat/completions`.
+- Debugging/captures (unchanged locations; new kinds):
+  - Write `applications/_debug/responses.backend.request-*.json` (headers sans secrets, tag, minimal payload summary), `responses.backend.response-*.json` (truncated body), and `responses.http_error-*.json` on exceptions/HTTP errors.
+  - Ensure no API keys are written to disk.
+
+Frontend integration (`app/src/services/llm.ts`)
+- Replace renderer `fetch` inside `responsesCreate()` with `invoke('openai_responses')` and inside Chat Completions helpers with `invoke('openai_chat')`.
+- Preserve all existing behavior: prompts, tool schemas, call shapes (typed/plain/simple), finalization nudges (tool_choice: 'none'), parse retries, and debug capture semantics. Only the transport layer changes.
+- Tag important calls (e.g., `claims.response.typed`, `compose.turnN`, `compose.final.nudge`, `resume.summary.nudge`) to aid correlation between backend logs and existing captures.
+
+Security
+- Never persist the API key. Redact Authorization in debug. Limit outgoing host to `api.openai.com`.
+
+Operational notes
+- Restart required after this change (Tauri code update).
+- If OS/network globally blocks `api.openai.com`, errors will still occur, but backend captures will clearly indicate transport vs HTTP failures.
+
+Testing & Acceptance
+- Draft generation (Plan → Claims → Compose) succeeds 5/5 consecutive runs under normal connectivity with GPT‑5.
+- No “Load failed” renderer errors during Claims/Compose/Resume.
+- `responses.backend.*` debug captures appear and contain coherent data; no API key leakage.
+- Finalization nudges produce parseable outputs; parse‑retry path rarely fires.
+- gpt‑4o path remains identical in behavior (same prompts, temperature), just transported via backend.
+
+Rollback Plan
+- Keep a feature flag to swap transport (renderer fetch vs backend proxy) if needed, or revert to pre‑proxy commit. No data migration required.
+
+Tasks
+- [x] Add Tauri commands `openai_responses` and `openai_chat` with retries, idempotency, and debug logging.
+- [x] Wire `responsesCreate()` and Chat Completions callers in `llm.ts` to use the commands.
+- [x] Validate end‑to‑end; confirm stability and acceptance criteria.
+
+Status: Completed
+
+Notes
+- Verified full Plan → Claims → Compose cycle with GPT‑5 without transport errors.
+- Backend captures now include `responses.backend.request/response-*` and structured `responses.http_error-*` with status/exception.
+ - Large Responses (e.g., resume finalization nudges) are now reliable; parse‑retry paths rarely fire.
+
+---
+
+## Section H — Quick Fixes (Post‑Proxy)
+
+Completed
+- Claims grounding gate (lightweight, model‑aware): blocks only ungrounded claims (normalized OOV ratio + unsupported outcome terms). Per‑claim debug added.
+- Claims ladder trim (GPT‑5): after typed attempt, go straight to no‑tools nudge (low → minimal); only then try plain/simple/typed.low.
+- Compose parse‑retry: on truncated JSON, re‑issue minimal no‑tools turn with larger cap.
+- Resume SKILLS reliability (GPT‑5): no‑tools nudge ensures exact count; `skills.generated_raw` recorded; acceptance tuned to allow safe paraphrases.
+- Resume STRENGTHS acceptance + visibility: tolerant validator and unconditional `strengths.generated_raw`; prefer generated strengths when validator is unavailable.
+- State persistence: draft, evidence map, and filter selections persist across restarts; cleared by “Reset Session”.
+
+To‑Do / Next
+- Implement Lukafy (Section G): optional final polish step to infuse Observations/style and remove any residual ungrounded phrasing while preserving structure/citations.
+- Ensure Strengths validator always emits decisions in debug (even when skipping), to ease QA.
+- Monitor Claims acceptance ratios and adjust thresholds minimally if needed (no prompt changes).
+
+---
+
+## Section G — Lukafy Final Polish (To‑Do)
+
+Objective
+- Add an optional, user‑triggered “Lukafy” step after Compose that preserves the draft’s structure and citations while:
+  - Tightening factual grounding against `evidence_map` (remove/soften ungrounded phrases; no new facts/metrics/orgs).
+  - Infusing personal voice using the Observations document and key rules from `writing/style.yaml` (tone, phrasing, dash policy).
+
+Inputs
+- `cover_letter_md` and `evidence_map` from Compose.
+- Observations document (persona/voice cues) under `Data-inputs/...`.
+- Selected style guidelines from `writing/style.yaml`.
+
+Hard Constraints
+- Do not introduce new facts, metrics, or org names not present in evidence.
+- Preserve first‑person voice and portfolio policy.
+- Preserve overall narrative (opener → claims → proof → close) and citations.
+
+Outputs
+- Revised `cover_letter_md` (narrative retained, grounded, “Luka‑ified”).
+- `warnings` if any phrases were softened/removed due to weak grounding.
+- Debug captures: `lukafy.request-*`, `lukafy.response-*` with payload/preview (no secrets).
+
+Placement
+- UI: Add a “Lukafy” button next to Export. Runs one Responses call (tool_choice: 'none') with Observations + style snippets + cover_letter_md + evidence_map.
+
+Guardrails
+- No prompt changes to existing flows; Lukafy is optional and additive.
+- gpt‑4o fallback unchanged.
+
+Tasks
+- [ ] Add Lukafy command in services (reuse `responsesCreate`); tag captures `lukafy.*`.
+- [ ] Wire UI button and modal confirmation.
+- [ ] Pass Observations + style rules; enforce hard constraints in the prompt wrapper.
+
+Open Question
+- Should Lukafy run automatically before export, or remain user‑triggered only? (Default: user‑triggered.)
+
+---
+
+## Section H — Quick Fixes (Post‑Proxy)
+
+Low‑risk improvements unlocked by backend stability (no prompt changes):
+- Claims grounding (minimal):
+  - Add a lexical OOV ratio gate (normalize tokens; reject if overlap/total > ~0.30–0.35) and block unsupported “assertive outcome” tokens (e.g., validate/validation, ROI) unless present in evidence. Emit per‑claim validator debug. (Status: Pending approval.)
+- Claims ladder trim (GPT‑5 only):
+  - First turn `tool_choice: 'none'` (Claims doesn’t need tools). If no usable text, jump directly to nudge (low → minimal). Keeps 4–5 extra calls off the hot path. (Status: In Section E; not yet applied.)
+- Nudge token caps (already raised):
+  - Keep higher caps on compose finalization and parse‑retry to avoid truncation.
+- Debug completeness:
+  - Ensure `skills.generated_raw`, `strengths.generated_raw`, and `strengths.validator` always recorded in `resume_debug.json` (done), aiding QA without changing outputs.

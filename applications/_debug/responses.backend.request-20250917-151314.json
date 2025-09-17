@@ -1,0 +1,5 @@
+{
+  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_yjyBdz7mwQ64K7Yaf6LMOSg1\",\"output\":\"capability: the_bridge\\numbrella: bridging_translation\\nvariants:\\n  - context_role: \\\"Associate Technical Program Manager (LEGO)\\\"\\n    lang: en\\n    doc_type: cover_letter\\n    rhetorical_move: positioning\\n    register: balanced\\n    facets: [translate_complexity, cross_disciplinary]\\n    text: |\\n      I consider myself a pragmatic dreamer - someone who seeks structure but thrives where progress, creativity, and systems thinking intersect. I enjoy working across disciplines, translating complexity into action, and building relationships grounded in trust and shared ownership.\\n    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Associate Technical Pro",
+  "tag": null,
+  "url": "https://api.openai.com/v1/responses"
+}

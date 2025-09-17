@@ -1,0 +1,5 @@
+{
+  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_6NWMfU3DCZUdkH3t1VhwrBSo\",\"output\":\"[]\"}],\"tools\":[{\"type\":\"function\",\"name\":\"list_files\",\"description\":\"List files under the library folder, optionally within a subdirectory\",\"parameters\":{\"type\":\"object\",\"properties\":{\"dir\":{\"type\":\"string\",\"nullable\":true}},\"required\":[]}},{\"type\":\"function\",\"name\":\"search_library\",\"description\":\"Search for a plain-text query across the library files (basic grep-like)\",\"parameters\":{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"},\"globs\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"nullable\":true}},\"required\":[\"query\"]}},{\"type\":\"function\",\"name\":\"read_file\",\"description\":\"Read a file by relative path under library, with optional line range\",\"parameters\":{\"type\":\"object\",\"pro",
+  "tag": null,
+  "url": "https://api.openai.com/v1/responses"
+}

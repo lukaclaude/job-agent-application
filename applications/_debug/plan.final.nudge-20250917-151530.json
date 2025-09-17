@@ -1,0 +1,98 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Output the plan now as plain text bullets. No JSON. Do not mention tools or tool access. Do not mention limitations. Just write the bullets."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 1200,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "low"
+    },
+    "reasoning": {
+      "effort": "low"
+    },
+    "tool_choice": "none",
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_0750636c021ee3940068cab447ccc081a1b081babc9eb88cc0"
+  },
+  "response": {
+    "id": "resp_0750636c021ee3940068cab457ad4081a1a77c43c5f018d638",
+    "object": "response",
+    "created_at": 1758114904,
+    "status": "completed",
+    "background": false,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 1200,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_0750636c021ee3940068cab45a948881a198a7772a432c3c79",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "msg_0750636c021ee3940068cab4662c5c81a1b893a65a9633565d",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "- JD focus: Lead the digital transformation and modernization of legacy systems into an integrated, scalable platform aligned with CTO/architecture direction; show my track record aligning business and tech and delivering on time.\n- JD focus: Own roadmap/backlog-like prioritization focused on highest-value improvements; emphasize KPI-driven decisions and measurable impact on internal users and customers.\n- JD focus: Translate business opportunities with cross-functional stakeholders (Sales/Operations) into clear, hands-on digital solutions; highlight cross-country collaboration experience.\n- JD focus: Drive UX modernization and user interfaces that directly support business strategy; pair strategic mindset with practical execution and iteration.\n- JD focus: Guide teams, monitor progress, and ensure timely delivery across constraints; show structured, proactive navigation of complexity.\n\n- Evidence to pull in (cite directly): experience/novo-nordisk-it_change-manager.yaml; achievements/nnit_change_efficiency.yaml; achievements/nnit_rejsekort_integration.yaml; experience/admire_quality-coordinator_customer-service-lead.yaml (plus achievements/admire_response_time.yaml); projects/ai-analyst.yaml (optionally hoa-ai-responder.yaml)\n- Proof points to surface: reduced change implementation time by 30% (nnit_change_efficiency); cross-country coordination Denmark/Prague/China and timely delivery (novo-nordisk-it_change-manager); customer-facing, process and knowledge base building with measurable response-time gains (admire_response_time); built automated analysis dashboards and UI to reduce handoffs and clarify insights (ai-analyst); bilingual Danish/English and comfortable with Nordic collaboration (identity/languages).\n\n- Differentiator Idea: Offer rapid UX/prototype cycles to de-risk modernization—spin up clickable or lightweight functional demos (e.g., dashboard/automation flows in ai-analyst) to validate with stakeholders before full build.\n\n- Cautions: Do not overclaim formal “Product Owner/Agile certification” or specific tooling usage not evidenced (e.g., Jira/Confluence); frame as PO-equivalent responsibilities and roadmapping. Keep creative-agency achievements as secondary; lead with enterprise delivery, stakeholder alignment, and measurable ops/value outcomes."
+          }
+        ],
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_0750636c021ee3940068cab447ccc081a1b081babc9eb88cc0",
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "low",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "low"
+    },
+    "tool_choice": "none",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 17686,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 822,
+      "output_tokens_details": {
+        "reasoning_tokens": 384
+      },
+      "total_tokens": 18508
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

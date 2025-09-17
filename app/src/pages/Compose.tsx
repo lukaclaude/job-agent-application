@@ -90,6 +90,54 @@ export default function Compose() {
   const [confirmResetOpen, setConfirmResetOpen] = useState<boolean>(false)
   const disabled = useMemo(()=>!(company && title && jd), [company,title,jd])
 
+  // Persist draft and evidence filter selections across tab switches and restarts
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('composeDraft')
+      if (saved && !draft) setDraft(saved)
+    } catch {}
+    try {
+      const savedMap = localStorage.getItem('composeEvidenceMap')
+      if (savedMap && !evidenceMap) setEvidenceMap(JSON.parse(savedMap))
+    } catch {}
+    try {
+      const fs = JSON.parse(localStorage.getItem('composeFilterSelections') || 'null')
+      if (fs && typeof fs === 'object') {
+        if (fs.selBullets) setSelBullets(fs.selBullets)
+        if (fs.selAchs) setSelAchs(fs.selAchs)
+        if (fs.selProjs) setSelProjs(fs.selProjs)
+        if (fs.selAllBullets) setSelAllBullets(fs.selAllBullets)
+        if (fs.selAllAchs) setSelAllAchs(fs.selAllAchs)
+        if (fs.selAllProjs) setSelAllProjs(fs.selAllProjs)
+        if (typeof fs.includeEducation === 'boolean') setIncludeEducation(fs.includeEducation)
+        if (typeof fs.filterActive === 'boolean') setFilterActive(fs.filterActive)
+        if (typeof fs.filterTab === 'string') setFilterTab(fs.filterTab)
+      }
+    } catch {}
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  useEffect(() => {
+    try { localStorage.setItem('composeDraft', draft || '') } catch {}
+  }, [draft])
+
+  useEffect(() => {
+    try {
+      if (evidenceMap) localStorage.setItem('composeEvidenceMap', JSON.stringify(evidenceMap))
+    } catch {}
+  }, [evidenceMap])
+
+  useEffect(() => {
+    try {
+      const fs = {
+        selBullets, selAchs, selProjs,
+        selAllBullets, selAllAchs, selAllProjs,
+        includeEducation, filterActive, filterTab,
+      }
+      localStorage.setItem('composeFilterSelections', JSON.stringify(fs))
+    } catch {}
+  }, [selBullets, selAchs, selProjs, selAllBullets, selAllAchs, selAllProjs, includeEducation, filterActive, filterTab])
+
   // Selection sync helpers (keep selections consistent across tabs)
   function setBulletSelected(id: string, checked: boolean, source: 'suggested'|'all') {
     setSelBullets(prev => ({ ...prev, [id]: checked }))
@@ -431,7 +479,7 @@ export default function Compose() {
       }
       const claimsUser = buildClaimsUserPrompt({ jd, notes, language: undefined, evidence: allowedEvidence, memory: memory || undefined, hasCurrentRole })
       const claimsOut = await buildClaimsWithChatGPT({ apiKey: settings.apiKey, systemPrompt: claimsSystemPrompt, userPrompt: claimsUser, model: settings.model || 'gpt-5', reasoningEffort: (settings.reasoningClaims || 'medium') })
-      const { validated, violations, perClaimDebug } = validateClaims(claimsOut.claims, allowedEvidence as any, hasCurrentRole)
+      const { validated, violations, perClaimDebug } = validateClaims(claimsOut.claims, allowedEvidence as any, hasCurrentRole, { model: claimsOut.modelUsed })
       setClaims(validated)
       setClaimsModel(claimsOut.modelUsed)
       if (violations.length > 0) {
@@ -884,6 +932,7 @@ export default function Compose() {
             { icon:'i-heart', title:'Humanizing technology', description:'A focus on clarity and accessibility so systems and content serve both user experience and business outcomes.' },
           ]
       let strengths = strengthsDefault
+      let usedGeneratedStrengths = false
       try {
         const settings = JSON.parse(localStorage.getItem('settings') || '{}')
         if (settings.apiKey && includeStrengths) {
@@ -901,6 +950,8 @@ export default function Compose() {
               }))
             : exBase
           const gen = await generateResumeStrengths({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', lang: (lang as any), jdText: jd, angleText: (debug?.angleBridge||'').toString(), themes, exemplars: exUsed, maxDescChars: 140, reasoningEffort: (settings.reasoningResume || 'medium') })
+          // Always record raw generation for debug regardless of acceptance outcome
+          try { strengthsRawGenerated = Array.isArray(gen) ? gen : null } catch {}
           if (Array.isArray(gen) && gen.length === 3) {
             // Tolerant lexical check: allow JD-aware but resume-neutral microcopy
             const exLex = exUsed.map(e => new Set<string>(tokenize(`${e.title} ${e.description}`)))
@@ -929,10 +980,14 @@ export default function Compose() {
             })
             setDebug(prev => ({ ...(prev||{}), strengths_raw_generated: gen, strengths_validator: strengthsDecisions }))
             strengthsValidator = strengthsDecisions
-            strengthsRawGenerated = gen
+            usedGeneratedStrengths = true
           }
         }
       } catch (e) { console.warn('Strengths generation failed; using defaults', e) }
+      // If generation succeeded but validator path failed (no decisions), prefer generated strengths over defaults
+      if (!usedGeneratedStrengths && Array.isArray(strengthsRawGenerated) && strengthsRawGenerated.length === 3) {
+        strengths = strengthsRawGenerated
+      }
 
       const summary = [resumeSummary1, resumeSummary2].map(s=> s.trim()).filter(Boolean)
 
@@ -1098,11 +1153,14 @@ export default function Compose() {
     setClaimsModel(undefined); setComposeModel(undefined)
     // Draft
     setDraft('')
+    try { localStorage.removeItem('composeDraft') } catch {}
     // Filter state
     setFilterOpen(false); setFilterActive(false); setRawEvidence(null); setAllEvidence(null)
     setFilterTab('suggested')
     setSelBullets({}); setSelAchs({}); setSelProjs({}); setIncludeEducation(true)
     setSelAllBullets({}); setSelAllAchs({}); setSelAllProjs({}); setEvidenceSearch('')
+    try { localStorage.removeItem('composeFilterSelections') } catch {}
+    try { localStorage.removeItem('composeEvidenceMap') } catch {}
     setAllSkills(null); setSelSkills({})
     // Refine text
     setRefineText('')
@@ -1223,7 +1281,7 @@ export default function Compose() {
                       )).map(([org, items]: any) => (
                         <div key={org} style={{margin:'6px 0 10px 0', border:'1px solid #2a2f35', borderRadius:6, background:'#0f1214'}}>
                           <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', padding:'6px 8px', background:'#1a1f24', color:'#e6edf3', borderBottom:'1px solid #2a2f35'}}>
-                            <span style={{fontWeight:600, color:'#e6edf3'}}>{org} <span style={{fontWeight:400, opacity:.7}}>({items.filter((b:any)=>!!selBullets[b.id]).length}/{items.length})</span></span>
+                            <span style={{fontWeight:600, color:'#e6edf3'}}>{org} <span style={{fontWeight:400, opacity:.7}}>({items.filter((b:any)=> (!!selBullets[b.id] || !!selAllBullets[b.id])).length}/{items.length})</span></span>
                             <div>
                               <button onClick={()=>{ const m={...selBullets}; for (const b of items) m[b.id]=true; setSelBullets(m) }} style={{marginRight:6, border:'1px solid #3a3f45', background:'#22272e', color:'#e6edf3', borderRadius:4}}>All</button>
                               <button onClick={()=>{ const m={...selBullets}; for (const b of items) m[b.id]=false; setSelBullets(m) }} style={{border:'1px solid #3a3f45', background:'#22272e', color:'#e6edf3', borderRadius:4}}>None</button>
@@ -1232,11 +1290,14 @@ export default function Compose() {
                           </div>
                           {!collapsedGroupsSuggested[org] && (
                             <div style={{padding:'6px 8px', color:'#e6edf3'}}>
-                              {items.map((b:any)=> (
-                                <label key={b.id} style={{display:'block'}}>
-                                  <input type="checkbox" checked={!!selBullets[b.id]} onChange={e=>setBulletSelected(b.id, e.target.checked, 'suggested')} /> {b.text.slice(0,100)}{b.text.length>100?'…':''}
-                                </label>
-                              ))}
+                              {items.map((b:any)=> {
+                                const sel = !!selBullets[b.id] || !!selAllBullets[b.id]
+                                return (
+                                  <label key={b.id} style={{display:'block'}}>
+                                    <input type="checkbox" checked={sel} onChange={e=>setBulletSelected(b.id, e.target.checked, 'suggested')} /> {b.text.slice(0,100)}{b.text.length>100?'…':''}
+                                  </label>
+                                )
+                              })}
                             </div>
                           )}
                         </div>
@@ -1250,11 +1311,14 @@ export default function Compose() {
                           const sel = !!selProjs[p.id] || !!selAllProjs[p.id]
                           return textMatch && (!showSelectedOnly || sel)
                         })
-                        .map((p:any)=> (
-                        <label key={p.id} style={{display:'block'}}>
-                          <input type="checkbox" checked={!!selProjs[p.id]} onChange={e=>setProjectSelected(p.id, e.target.checked, 'suggested')} /> {p.title || p.id} — {p.text.slice(0,100)}{p.text.length>100?'…':''}
-                        </label>
-                      ))}
+                        .map((p:any)=> {
+                          const sel = !!selProjs[p.id] || !!selAllProjs[p.id]
+                          return (
+                            <label key={p.id} style={{display:'block'}}>
+                              <input type="checkbox" checked={sel} onChange={e=>setProjectSelected(p.id, e.target.checked, 'suggested')} /> {p.title || p.id} — {p.text.slice(0,100)}{p.text.length>100?'…':''}
+                            </label>
+                          )
+                        })}
                       <div style={{fontWeight:600, marginTop:8}}>Achievements</div>
                       {(rawEvidence.achievements||[])
                         .filter((a:any)=> {
@@ -1262,11 +1326,14 @@ export default function Compose() {
                           const sel = !!selAchs[a.id] || !!selAllAchs[a.id]
                           return textMatch && (!showSelectedOnly || sel)
                         })
-                        .map((a:any)=> (
-                        <label key={a.id} style={{display:'block'}}>
-                          <input type="checkbox" checked={!!selAchs[a.id]} onChange={e=>setAchievementSelected(a.id, e.target.checked, 'suggested')} /> {a.title || a.id}
-                        </label>
-                      ))}
+                        .map((a:any)=> {
+                          const sel = !!selAchs[a.id] || !!selAllAchs[a.id]
+                          return (
+                            <label key={a.id} style={{display:'block'}}>
+                              <input type="checkbox" checked={sel} onChange={e=>setAchievementSelected(a.id, e.target.checked, 'suggested')} /> {a.title || a.id}
+                            </label>
+                          )
+                        })}
                     </div>
                   </div>
                 </div>
@@ -1289,7 +1356,7 @@ export default function Compose() {
                       )).map(([org, items]: any) => (
                         <div key={org} style={{margin:'6px 0 10px 0', border:'1px solid #2a2f35', borderRadius:6, background:'#0f1214'}}>
                           <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', padding:'6px 8px', background:'#1a1f24', color:'#e6edf3', borderBottom:'1px solid #2a2f35'}}>
-                            <span style={{fontWeight:600, color:'#e6edf3'}}>{org} <span style={{fontWeight:400, opacity:.7}}>({items.filter((b:any)=>!!selAllBullets[b.id]).length}/{items.length})</span></span>
+                            <span style={{fontWeight:600, color:'#e6edf3'}}>{org} <span style={{fontWeight:400, opacity:.7}}>({items.filter((b:any)=> (!!selAllBullets[b.id] || !!selBullets[b.id])).length}/{items.length})</span></span>
                             <div>
                               <button onClick={()=>{ const m={...selAllBullets}; for (const b of items) m[b.id]=true; setSelAllBullets(m) }} style={{marginRight:6, border:'1px solid #3a3f45', background:'#22272e', color:'#e6edf3', borderRadius:4}}>All</button>
                               <button onClick={()=>{ const m={...selAllBullets}; for (const b of items) m[b.id]=false; setSelAllBullets(m) }} style={{border:'1px solid #3a3f45', background:'#22272e', color:'#e6edf3', borderRadius:4}}>None</button>
@@ -1298,11 +1365,14 @@ export default function Compose() {
                           </div>
                           {!collapsedGroupsAll[org] && (
                             <div style={{padding:'6px 8px', color:'#e6edf3'}}>
-                              {items.map((b:any)=> (
-                                <label key={b.id} style={{display:'block'}}>
-                                  <input type="checkbox" checked={!!selAllBullets[b.id]} onChange={e=>setBulletSelected(b.id, e.target.checked, 'all')} /> {b.text.slice(0,100)}{b.text.length>100?'…':''}
-                                </label>
-                              ))}
+                              {items.map((b:any)=> {
+                                const sel = !!selAllBullets[b.id] || !!selBullets[b.id]
+                                return (
+                                  <label key={b.id} style={{display:'block'}}>
+                                    <input type="checkbox" checked={sel} onChange={e=>setBulletSelected(b.id, e.target.checked, 'all')} /> {b.text.slice(0,100)}{b.text.length>100?'…':''}
+                                  </label>
+                                )
+                              })}
                             </div>
                           )}
                         </div>
@@ -1316,11 +1386,14 @@ export default function Compose() {
                           const sel = !!selAllProjs[p.id] || !!selProjs[p.id]
                           return textMatch && (!showSelectedOnly || sel)
                         })
-                        .map((p:any)=> (
-                        <label key={p.id} style={{display:'block'}}>
-                          <input type="checkbox" checked={!!selAllProjs[p.id]} onChange={e=>setProjectSelected(p.id, e.target.checked, 'all')} /> {p.title || p.id} — {p.text.slice(0,100)}{p.text.length>100?'…':''}
-                        </label>
-                      ))}
+                        .map((p:any)=> {
+                          const sel = !!selAllProjs[p.id] || !!selProjs[p.id]
+                          return (
+                            <label key={p.id} style={{display:'block'}}>
+                              <input type="checkbox" checked={sel} onChange={e=>setProjectSelected(p.id, e.target.checked, 'all')} /> {p.title || p.id} — {p.text.slice(0,100)}{p.text.length>100?'…':''}
+                            </label>
+                          )
+                        })}
                       <div style={{fontWeight:600, marginTop:8}}>Achievements (All)</div>
                       {(allEvidence.achievements||[])
                         .filter((a:any)=> {
@@ -1328,11 +1401,14 @@ export default function Compose() {
                           const sel = !!selAllAchs[a.id] || !!selAchs[a.id]
                           return textMatch && (!showSelectedOnly || sel)
                         })
-                        .map((a:any)=> (
-                        <label key={a.id} style={{display:'block'}}>
-                          <input type="checkbox" checked={!!selAllAchs[a.id]} onChange={e=>setAchievementSelected(a.id, e.target.checked, 'all')} /> {a.title || a.id}
-                        </label>
-                      ))}
+                        .map((a:any)=> {
+                          const sel = !!selAllAchs[a.id] || !!selAchs[a.id]
+                          return (
+                            <label key={a.id} style={{display:'block'}}>
+                              <input type="checkbox" checked={sel} onChange={e=>setAchievementSelected(a.id, e.target.checked, 'all')} /> {a.title || a.id}
+                            </label>
+                          )
+                        })}
                       <div style={{fontWeight:600, marginTop:8}}>Skills (training/familiarity)</div>
                       {(allSkills||[])
                         .filter((s:any)=> {

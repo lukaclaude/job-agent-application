@@ -1,0 +1,98 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Return only the final JSON object per the contract (keys: \"cover_letter_md\", \"evidence_map\", \"warnings\"). No commentary, no tool mentions."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 3600,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "low"
+    },
+    "tool_choice": "none",
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_0efeccd3fdd78bac0068cab5669b1881a0af8e9721b2a03120"
+  },
+  "response": {
+    "id": "resp_0efeccd3fdd78bac0068cab57b998481a0bf83204fcc62003d",
+    "object": "response",
+    "created_at": 1758115195,
+    "status": "completed",
+    "background": false,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 3600,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_0efeccd3fdd78bac0068cab57c630c81a0b3647e35f34cb1b4",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "msg_0efeccd3fdd78bac0068cab589e8f081a082e419ab53b64c8e",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"cover_letter_md\": \"Dear Edda Group,\\n\\nI’m drawn to this role because it sits at the intersection of business impact and platform modernization—turning complex, fragmented systems into a coherent, scalable experience that serves both customers and internal users. I’m ready to help translate high‑value opportunities into clear, timely delivery.\\n\\nI aligned business goals with IT changes, coordinated teams across Denmark, Prague, and China, and ensured timely delivery while reducing change implementation time by 30% at Novo Nordisk IT. That foundation in cross‑functional execution and constraint‑aware delivery is how I kept momentum high while de‑risking change.\\n\\nI prioritized high‑value improvements through KPI reporting and established a change management framework that improved efficiency. Those practices helped focus backlogs on measurable outcomes and created shared standards that scaled beyond individual projects.\\n\\nI coordinated the Rejsekort system integration for DSB, maintaining service continuity through precise planning and execution. The work required tight stakeholder alignment, careful sequencing, and clear communication to navigate dependencies without disrupting users.\\n\\nI built an automated analysis system with a stakeholder‑facing dashboard and web UI that reduced handoffs and clarified insights, enabling faster validation of solutions. This approach—fast feedback with a visible UI—proved effective for surfacing the right scope before committing to full builds.\\n\\nAs a pragmatic next step in your transformation, I would validate modernization slices through rapid clickable demos with selected stakeholders—so we can lock value early and ship confidently.\\n\\nThank you for your consideration. I would welcome the chance to discuss how I can support your platform modernization and growth across the Scandinavian markets.\\n\\nBest regards,\\nLuka Claudewitz\\n\\nPlease see more selected work at www.lukalike.com\",\n  \"evidence_map\": {\n    \"experience_bullets\": [\n      {\n        \"id\": \"nnit-b1\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"nnit-b4\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"nnit-b7\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"nnit-b5\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"nnit-b3\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"nnit-b6\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"nnit-b2\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      }\n    ],\n    \"achievements\": [\n      \"nnit_rejsekort_integration\"\n    ],\n    \"projects\": [\n      \"ai-analyst\"\n    ],\n    \"phrasing_refs\": []\n  },\n  \"warnings\": []\n}"
+          }
+        ],
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_0efeccd3fdd78bac0068cab5669b1881a0af8e9721b2a03120",
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "low",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "none",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 5511,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 1349,
+      "output_tokens_details": {
+        "reasoning_tokens": 704
+      },
+      "total_tokens": 6860
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

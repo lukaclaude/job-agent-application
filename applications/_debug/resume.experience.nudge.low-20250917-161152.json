@@ -1,0 +1,106 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "system",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "You write short resume description lines for Experience entries. Constraints:\n- Facts-only: Use only the provided facts per employer. Do not add tools, metrics, or claims not present there.\n- Keep employer, title, and years untouched (omit them). Return only the description line.\n- Language: English.\n- Length: <= 225 characters (target around 225; ok if 210–235). Single line of text.\n- Tone: concise, outcome-oriented, resume-neutral (not JD-specific).\n- No em dashes; use basic punctuation; avoid jargon; no first person.\n- Novelty: Do NOT copy sentences from the facts or from the exemplars. Paraphrase and compress.\n- Use the angle hint only to bias verb choice; do not copy any phrase from it."
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Angle hint (do not copy):\nAngle: JD focus: categories [copy, pm, admin/cs, ux, strategy] invitesInnovation=true. Keywords: edda, group, dedicated, combining, skills, knowledge, become, leading, provider, workforce, solutions, market\n\nStyle exemplars (emulate structure/voice/length; do not copy):\nEmployer: Nord DDB Copenhagen\nExample (style only; do not copy): Developed concepts and campaigns for both existing and new clients. Collaborated closely with creative teams to prepare presentations, focusing on cross-media campaigns, visual identity, and concept development.\nEmployer: PONG\nExample (style only; do not copy): Created campaign concepts rooted in data and audience insight. Collaborated with internal teams and clients to ensure brand-aligned messaging and creative strategy.\nEmployer: Freelance\nExample (style only; do not copy): Portrait, fashion, and street photography with emphasis on lighting, composition, and post-production in Lightroom and Photoshop.\nEmployer: Novo Nordisk IT\nExample (style only; do not copy): Planned and executed complex infrastructure changes for enterprise clients, aligning stakeholders and communicating scope, expectations, and risks.\nEmployer: ADmire ApS\nExample (style only; do not copy): Led service operations with focus on structure, consistency, and user satisfaction. Drove process improvements and documentation quality.\nEmployer: IBM Dublin\nExample (style only; do not copy): Supported operational tech infrastructure across internal and external systems with troubleshooting and technical assistance.\n\nFor each employer below, write exactly one short description line that fits the constraints. Keep entries in the same order. Return JSON array of {\"employer\",\"line\"}.\n\nEmployer: Nord DDB Copenhagen\nFacts:\nWorked on creative campaign development, focusing on storytelling, brand messaging, and visual identity alignment. Collaborated with designers, art directors, and strategists to craft impactful marketing campaigns, including copywriting, content strategy, and concept development. Contributed to a national McDonald's campaign for a chili product launch; tagline 'Sæt ild til dine favoritter' used across media. Collaborated cross-functionally on storytelling, brand messaging, and visual identity alignment. Integrated generative AI tools to enhance ideation and streamline workflows in creative development.\n\nEmployer: PONG\nFacts:\n\n\nEmployer: Freelance\nFacts:\nWorked as a freelance photographer and creative consultant focusing on portrait, fashion, and street photography. Developed skills in lighting, composition, and post-production using Photoshop and Lightroom; consulted on branding, visual storytelling, and content creation. Delivered portrait, fashion, and street photography with post-production. Consulted on branding, visual storytelling, and content creation. Built portfolio and creative expertise across Adobe suite. Matched visual identities to purpose and audience across projects.\n\nEmployer: Novo Nordisk IT\nFacts:\nPlanned and implemented changes to clients' IT systems, collaborating with internal teams and external stakeholders to ensure smooth transitions and effective adoption. Managed risk assessments, stakeholder communication, and implementation strategies; translated complex technical updates into clear communication for non-technical stakeholders. Aligned business goals with IT infrastructure changes to minimize operational disruption. Coordinated integration of the Rejsekort system for DSB (planning and execution focus). Reported on KPIs related to system performance and change impact; improved efficiency. Structured and coordinated task/responsibility distribution across Denmark, Prague, and China. Reduced change implementation time by 30%. Developed a change management framework still in use. Ensured timely delivery within constraints of deadlines, resources, and requirements.\n\nEmployer: ADmire ApS\nFacts:\nLed a team of 2–6 employees overseeing customer support and quality standards. Responsibilities included training staff, optimizing workflows, and maintaining a knowledge database; primary liaison between customers, internal teams, and external partners to resolve inquiries. Implemented quality control processes that reduced response time by 40%. Built and maintained a comprehensive internal knowledge database. Trained and mentored new team members; optimized support workflows. Acted as liaison among customers, internal teams, and external partners.\n\nEmployer: IBM Dublin\nFacts:\nCustomer-facing technical support for business clients with hands-on experience in enterprise IT infrastructure. Contributed to department migration and knowledge management. Led migration of customer-service department from Aarhus to Dublin. Developed comprehensive knowledge database for the support team."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 1400,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "minimal"
+    },
+    "tool_choice": "none",
+    "parallel_tool_calls": false
+  },
+  "response": {
+    "id": "resp_00f45541355d2df20068cac1a1996881a2b0a1e95abefc5f95",
+    "object": "response",
+    "created_at": 1758118305,
+    "status": "completed",
+    "background": false,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 1400,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_00f45541355d2df20068cac1a2138481a2a9ae82b4d9e15f0f",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "msg_00f45541355d2df20068cac1a232ec81a2ac0f9a88d52cf31b",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "[\n  {\n    \"employer\": \"Nord DDB Copenhagen\",\n    \"line\": \"Shaped campaign concepts and copy with cohesive storytelling, messaging, and visual identity; partnered with designers, art directors, and strategists; contributed to a national McDonald's chili launch; applied generative AI to speed ideation.\"\n  },\n  {\n    \"employer\": \"PONG\",\n    \"line\": \"Created campaign concepts rooted in data and audience insight. Collaborated with internal teams and clients to ensure brand-aligned messaging and creative strategy.\"\n  },\n  {\n    \"employer\": \"Freelance\",\n    \"line\": \"Delivered portrait, fashion, and street photography with refined lighting, composition, and editing; advised on branding, visual storytelling, and content creation; aligned visuals to audience and purpose across Adobe-based workflows.\"\n  },\n  {\n    \"employer\": \"Novo Nordisk IT\",\n    \"line\": \"Planned and executed system changes with clear stakeholder communication and risk management; aligned business goals to infrastructure updates; led Rejsekort integration for DSB; created a lasting framework and cut change time by 30%.\"\n  },\n  {\n    \"employer\": \"ADmire ApS\",\n    \"line\": \"Led a 2–6 person support team, training staff, optimizing workflows, and building a knowledge base; served as primary liaison across customers and partners; implemented quality controls that cut response time by 40%.\"\n  },\n  {\n    \"employer\": \"IBM Dublin\",\n    \"line\": \"Provided customer-facing support on enterprise infrastructure; led migration of the service department from Aarhus to Dublin; established a comprehensive knowledge database to strengthen team operations and continuity.\"\n  }\n]"
+          }
+        ],
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "minimal",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "none",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 1037,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 354,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1391
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

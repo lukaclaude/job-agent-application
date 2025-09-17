@@ -15,7 +15,7 @@ type ToolDef = {
   }
 }
 
-import { listFiles, searchLibrary, readFile, parseYaml, writeRepoFile } from './tauri'
+import { listFiles, searchLibrary, readFile, parseYaml, writeRepoFile, openaiResponses, openaiChat } from './tauri'
 
 export type ComposeResult = {
   cover_letter_md: string
@@ -91,31 +91,20 @@ function findResponsesToolCalls(resp: any): { name: string; call_id: string; arg
 }
 
 async function responsesCreate(apiKey: string, payload: any, opts?: { retries?: number; retryDelayMs?: number; tag?: string }): Promise<any> {
-  const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` }
-  const body = JSON.stringify(payload)
-  const retries = Math.max(0, opts?.retries || 0)
-  const delay = Math.max(0, opts?.retryDelayMs ?? 500)
-  let attempt = 0
-  while (true) {
-    try {
-      const resp = await fetch('https://api.openai.com/v1/responses', { method: 'POST', headers, body })
-      if (!resp.ok) {
-        const text = await resp.text()
-        try { await writeDebugCapture('responses.http_error', { status: resp.status, tag: opts?.tag || null, payload, body: text }) } catch {}
-        throw new Error(`OpenAI error ${resp.status}: ${text}`)
-      }
-      const json = await resp.json()
-      return json
-    } catch (e: any) {
-      // Capture fetch/transport exceptions as well
-      try { await writeDebugCapture('responses.http_error', { exception: String(e?.message || e), tag: opts?.tag || null, payload }) } catch {}
-      if (attempt < retries) {
-        attempt++
-        await new Promise(r => setTimeout(r, delay))
-        continue
-      }
-      throw e
+  // Delegate transport to Tauri backend for stability
+  const tag = opts?.tag
+  try {
+    const text = await openaiResponses({ apiKey, payload, tag })
+    try { return JSON.parse(text) } catch { return JSON.parse(text || 'null') }
+  } catch (e: any) {
+    try { await writeDebugCapture('responses.http_error', { exception: String(e?.message || e), tag: opts?.tag || null, payload }) } catch {}
+    // Optional small retry loop at caller level
+    if (opts?.retries && opts.retries > 0) {
+      await new Promise(r => setTimeout(r, Math.max(0, opts.retryDelayMs ?? 400)))
+      const text = await openaiResponses({ apiKey, payload, tag })
+      try { return JSON.parse(text) } catch { return JSON.parse(text || 'null') }
     }
+    throw e
   }
 }
 
@@ -304,21 +293,15 @@ export async function suggestPlanWithChatGPT(params: {
 
   // Chat Completions fallback (gpt-4o and others)
   async function openaiRoundtrip(messages: ChatMessage[]) {
-    const body = JSON.stringify({ model, messages, tools, tool_choice: 'auto', temperature: 0.8 })
-    let resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body })
-    if (!resp.ok) {
-      const text = await resp.text()
-      if (String(text).toLowerCase().includes('model') || resp.status === 404 || resp.status === 400) {
-        model = 'gpt-4o'
-        const body2 = JSON.stringify({ model, messages, tools, tool_choice: 'auto', temperature: 0.8 })
-        resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body: body2 })
-      }
-      if (!resp.ok) {
-        const text2 = await resp.text()
-        throw new Error(`OpenAI error ${resp.status}: ${text2}`)
-      }
+    const payload = { model, messages, tools, tool_choice: 'auto', temperature: 0.8 }
+    let text = await openaiChat({ apiKey, payload, tag: 'plan.chat' })
+    let json = JSON.parse(text)
+    if (!json?.choices && (String(text).toLowerCase().includes('model') || /invalid|unknown/i.test(text))) {
+      model = 'gpt-4o'
+      const payload2 = { model, messages, tools, tool_choice: 'auto', temperature: 0.8 }
+      text = await openaiChat({ apiKey, payload: payload2, tag: 'plan.chat.fallback4o' })
+      json = JSON.parse(text)
     }
-    const json = await resp.json()
     const choice = json.choices?.[0]
     const out: ChatMessage = { role: choice.message.role, content: choice.message.content, tool_calls: choice.message.tool_calls }
     return out
@@ -494,7 +477,25 @@ export async function buildClaimsWithChatGPT(params: {
       // Guard: ensure this looks like claims JSON, otherwise treat as empty
       if (content && !/\"claim_text\"\s*:/.test(content)) content = ''
     }
-    // Fallback 1: plain string message content
+    // Prefer immediate finalization nudge to force visible JSON (Claims needs no tools)
+    if (!content) {
+      try {
+        const nudgeInput: any[] = [
+          { role: 'system', content: [{ type: 'input_text', text: systemPrompt }] },
+          { role: 'user', content: [{ type: 'input_text', text: userPrompt + '\n\nReturn ONLY the JSON array of claims now. No prose, no code fences.' }] },
+        ]
+        const tryNudge = async (effort: 'low'|'minimal') => {
+          const nudgePayload: any = { model, input: nudgeInput, max_output_tokens: 2400, text: { format: { type: 'text' }, verbosity: 'low' as const }, reasoning: { effort: effort as any }, tool_choice: 'none' as const, parallel_tool_calls: false as const }
+          const nudgeJson = await responsesCreate(apiKey, nudgePayload, { retries: 2, retryDelayMs: 600, tag: effort === 'low' ? 'claims.response.nudge' : 'claims.response.nudge.low' })
+          await writeDebugCapture(effort === 'low' ? 'claims.response.nudge' : 'claims.response.nudge.low', { input: nudgeInput, payload: nudgePayload, response: nudgeJson })
+          return extractOutputText(nudgeJson) || ''
+        }
+        let nudgeText = await tryNudge('low')
+        if (!nudgeText) nudgeText = await tryNudge('minimal')
+        if (nudgeText) content = nudgeText
+      } catch {}
+    }
+    // Fallback 1: plain string message content (only if nudges failed)
     if (!content) {
       input = [
         { role: 'system', content: systemPrompt },
@@ -637,21 +638,15 @@ export async function buildClaimsWithChatGPT(params: {
     }
     return { claims: parsed, chat: messages.concat([{ role: 'assistant', content }]), modelUsed: model }
   }
-  const body = JSON.stringify({ model, messages, temperature: 0.4 })
-  let resp = await fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', headers, body })
-  if (!resp.ok) {
-    const text = await resp.text()
-    if (String(text).toLowerCase().includes('model') || resp.status === 404 || resp.status === 400) {
-      model = 'gpt-4o'
-      const body2 = JSON.stringify({ model, messages, temperature: 0.4 })
-      resp = await fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', headers, body: body2 })
-    }
-    if (!resp.ok) {
-      const text2 = await resp.text()
-      throw new Error(`OpenAI error ${resp.status}: ${text2}`)
-    }
+  const payloadChat = { model, messages, temperature: 0.4 }
+  let text = await openaiChat({ apiKey, payload: payloadChat, tag: 'claims.chat' })
+  let json = JSON.parse(text)
+  if (!json?.choices && /model|invalid|unknown/i.test(text)) {
+    model = 'gpt-4o'
+    const payload2 = { model, messages, temperature: 0.4 }
+    text = await openaiChat({ apiKey, payload: payload2, tag: 'claims.chat.fallback4o' })
+    json = JSON.parse(text)
   }
-  const json = await resp.json()
   const choice = json.choices?.[0]
   const content = choice?.message?.content
   if (!content) throw new Error('No content returned when building claims')
@@ -1111,22 +1106,16 @@ export async function generateResumeExperienceLines(params: {
     return lines.map(x => ({ employer: String(x.employer || ''), line: sanitize(String(x.line || '')) }))
   }
 
-  const body = JSON.stringify({ model, messages: [ { role:'system', content: system }, { role:'user', content: user } ], temperature: 0.3 })
-  async function roundtrip(payload: string) {
-    let resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body: payload })
-    if (!resp.ok) {
-      const text = await resp.text()
-      if (String(text).toLowerCase().includes('model') || resp.status === 404 || resp.status === 400) {
-        model = 'gpt-4o'
-        const body2 = JSON.stringify({ model, messages: [ { role:'system', content: system }, { role:'user', content: user } ], temperature: 0.3 })
-        resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body: body2 })
-      }
-      if (!resp.ok) {
-        const text2 = await resp.text()
-        throw new Error(`OpenAI error ${resp.status}: ${text2}`)
-      }
+  async function roundtrip(messages: any[], temp: number, tag: string) {
+    const payload = { model, messages, temperature: temp }
+    let text = await openaiChat({ apiKey, payload, tag })
+    let json = JSON.parse(text)
+    if (!json?.choices && /model|invalid|unknown/i.test(text)) {
+      model = 'gpt-4o'
+      const payload2 = { model, messages, temperature: temp }
+      text = await openaiChat({ apiKey, payload: payload2, tag: tag + '.fallback4o' })
+      json = JSON.parse(text)
     }
-    const json = await resp.json()
     const content = json?.choices?.[0]?.message?.content || ''
     return content as string
   }
@@ -1143,7 +1132,7 @@ export async function generateResumeExperienceLines(params: {
     return null
   }
 
-  const out = await roundtrip(body)
+  const out = await roundtrip([ { role:'system', content: system }, { role:'user', content: user } ], 0.3, 'resume.experience.chat')
   const jsonText = extractJsonText(out) || out
   let arr: any
   try {
@@ -1211,25 +1200,18 @@ export async function generateResumeSummary(params: {
     }
   } else {
     const body = JSON.stringify({ model, messages: [ { role:'system', content: system }, { role:'user', content: user } ], temperature: 0.4 })
-    async function roundtrip(payload: string) {
-      let resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body: payload })
-      if (!resp.ok) {
-        const text = await resp.text()
-        if (String(text).toLowerCase().includes('model') || resp.status === 404 || resp.status === 400) {
-          model = 'gpt-4o'
-          const body2 = JSON.stringify({ model, messages: [ { role:'system', content: system }, { role:'user', content: user } ], temperature: 0.4 })
-          resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body: body2 })
-        }
-        if (!resp.ok) {
-          const text2 = await resp.text()
-          throw new Error(`OpenAI error ${resp.status}: ${text2}`)
-        }
+    var raw = await (async () => {
+      const payload = { model, messages: [ { role:'system', content: system }, { role:'user', content: user } ], temperature: 0.4 }
+      let text = await openaiChat({ apiKey, payload, tag: 'resume.summary.chat' })
+      let json = JSON.parse(text)
+      if (!json?.choices && /model|invalid|unknown/i.test(text)) {
+        model = 'gpt-4o'
+        const payload2 = { model, messages: [ { role:'system', content: system }, { role:'user', content: user } ], temperature: 0.4 }
+        text = await openaiChat({ apiKey, payload: payload2, tag: 'resume.summary.chat.fallback4o' })
+        json = JSON.parse(text)
       }
-      const json = await resp.json()
-      const content = json?.choices?.[0]?.message?.content || ''
-      return content as string
-    }
-    var raw = await roundtrip(body)
+      return (json?.choices?.[0]?.message?.content || '') as string
+    })()
   }
   const extract = (s: string): string[] => {
     const trimmed = s.trim()
@@ -1317,7 +1299,28 @@ export async function generateResumeSkills(params: {
       try { const arr = JSON.parse(text); if (Array.isArray(arr)) return arr.map(x=>String(x)) } catch {}
       return trimmed.split(/\n+/).filter(Boolean).slice(0, count)
     }
-    const out = extract(content).slice(0, count)
+    let out = extract(content).slice(0, count)
+    // If GPT-5 didn't return a proper array/count, force a no-tools nudge to elicit the JSON array
+    if (out.length !== count) {
+      const payloadN: any = { model, input, max_output_tokens: 1100, text: { format: { type: 'text' }, verbosity: 'medium' as const }, reasoning: { effort: 'low' as const }, tool_choice: 'none' as const, parallel_tool_calls: false as const }
+      const jsonN = await responsesCreate(apiKey, payloadN)
+      await writeDebugCapture('resume.skills.nudge', { payload: payloadN, response: jsonN })
+      const contentN = extractOutputText(jsonN)
+      try {
+        const arrN = JSON.parse((()=>{ const t=contentN.trim(); const m=t.match(/```json\s*([\s\S]*?)```/i)||t.match(/```\s*([\s\S]*?)```/); return m? m[1].trim(): t })())
+        if (Array.isArray(arrN)) out = arrN.map((x:string)=>String(x)).slice(0, count)
+      } catch {}
+      if (out.length !== count) {
+        const payloadN2: any = { model, input, max_output_tokens: 1200, text: { format: { type: 'text' }, verbosity: 'medium' as const }, reasoning: { effort: 'minimal' as const }, tool_choice: 'none' as const, parallel_tool_calls: false as const }
+        const jsonN2 = await responsesCreate(apiKey, payloadN2)
+        await writeDebugCapture('resume.skills.nudge.low', { payload: payloadN2, response: jsonN2 })
+        const contentN2 = extractOutputText(jsonN2)
+        try {
+          const arrN2 = JSON.parse((()=>{ const t=contentN2.trim(); const m=t.match(/```json\s*([\s\S]*?)```/i)||t.match(/```\s*([\s\S]*?)```/); return m? m[1].trim(): t })())
+          if (Array.isArray(arrN2)) out = arrN2.map((x:string)=>String(x)).slice(0, count)
+        } catch {}
+      }
+    }
     const sanitize = (s:string)=> s.replace(/[—–−]/g,'-').replace(/\.+$/,'').replace(/\s+/g,' ').trim().slice(0, maxLen)
     return out.map(sanitize)
   }
@@ -1330,22 +1333,18 @@ export async function generateResumeSkills(params: {
     const json = await responsesCreate(apiKey, payload)
     var content = extractOutputText(json) || ''
   } else {
-    const body = JSON.stringify({ model, messages: [ { role:'system', content: sys }, { role:'user', content: user } ], temperature: 0.3 })
-    let resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body })
-  if (!resp.ok) {
-      const text = await resp.text()
-      if (String(text).toLowerCase().includes('model') || resp.status === 404 || resp.status === 400) {
+    var content = await (async () => {
+      const payload = { model, messages: [ { role:'system', content: sys }, { role:'user', content: user } ], temperature: 0.3 }
+      let text = await openaiChat({ apiKey, payload, tag: 'resume.skills.chat' })
+      let json = JSON.parse(text)
+      if (!json?.choices && /model|invalid|unknown/i.test(text)) {
         model = 'gpt-4o'
-        const body2 = JSON.stringify({ model, messages: [ { role:'system', content: sys }, { role:'user', content: user } ], temperature: 0.3 })
-        resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body: body2 })
+        const payload2 = { model, messages: [ { role:'system', content: sys }, { role:'user', content: user } ], temperature: 0.3 }
+        text = await openaiChat({ apiKey, payload: payload2, tag: 'resume.skills.chat.fallback4o' })
+        json = JSON.parse(text)
       }
-      if (!resp.ok) {
-        const text2 = await resp.text()
-        throw new Error(`OpenAI error ${resp.status}: ${text2}`)
-      }
-    }
-    const json = await resp.json()
-    var content = json?.choices?.[0]?.message?.content || ''
+      return json?.choices?.[0]?.message?.content || ''
+    })()
   }
   const extract = (s: string): string[] => {
     const trimmed = s.trim()

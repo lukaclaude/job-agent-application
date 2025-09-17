@@ -1,0 +1,5 @@
+{
+  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_Uy84Sz4TK7z3WUFr948luc0z\",\"output\":\"skills:\\n  - id: business_strategy\\n    name_en: \\\"Business Strategy\\\"\\n    summary_en: \\\"6+ years aligning IT with business objectives at Novo Nordisk. Expert stakeholder management, business case development, and strategic planning across global teams.\\\"\\n    proficiency: 4\\n    aliases_en: [\\\"strategic planning\\\", \\\"business alignment\\\"]\\n    aliases_da: [\\\"forretningsmål\\\", \\\"strategisk planlægning\\\"]\\n    umbrella: strategy_analysis\\n    facets: [business_strategy, roadmapping]\\n    evidence_refs:\\n      experience: [novo-nordisk-it_change-manager.yaml, admire_quality-coordinator_customer-service-lead.yaml]\\n    last_used_year: 2025\\n    confidence: 4\\n    sources:\\n      - pat",
+  "tag": null,
+  "url": "https://api.openai.com/v1/responses"
+}

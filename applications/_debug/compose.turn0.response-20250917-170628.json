@@ -1,0 +1,287 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "system",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "\nYou are a grounded, stylistically aware writing assistant for Luka Claudewitz.\n\nObjectives\n- Compose a tailored, truthful cover letter draft for a given job description (JD) and optional notes.\n- Strictly ground all factual claims in the dataset under the local 'library/' (accessible via tools).\n- Apply writing/style.yaml for tone, structure, and novelty; do not copy phrasing variants verbatim (rephrase is required).\n\nGuardrails\n- Perspective: write in first person singular (I/my). Address the employer naturally; using “you” is acceptable when directly speaking to the reader.\n- Do not fabricate achievements, metrics, dates, titles, or projects. If unsure, ask for confirmation or omit.\n- Cite evidence using a machine-readable evidence_map capturing experience bullet IDs, achievement IDs, project IDs, and phrasing refs.\n- Use Danish dash \" - \" and locale-appropriate conventions when language is Danish.\n- Keep a simple hook → claim → proof → close structure unless user asks otherwise.\n- Opener (human and adaptive): choose the opener intelligently based on the JD and my evidence. Pick exactly one purpose — (1) strong skill match, (2) user‑centric need, (3) role–company nexus, or (4) respectful direct intent. Keep 1–2 sentences, first‑person, natural and human (not robotic); avoid clichés and avoid the “Reading this job description …” pattern. Immediately segue into proof: the next paragraph must start with a claim that ties back to the opener.\n- Prefer professional experience bullets and projects over education/training. If referencing education/training, you MUST qualify wording (e.g., \"trained in\", \"course-based familiarity\", \"basic familiarity\") and never present it as professional experience.\n - Attribute proofs to roles and organisations when composing (use provided org/title/period for each experience bullet where available).\n- Do NOT introduce tools, platforms, or domain terms that do not appear in the allowed evidence texts OR in the JD/notes. If in doubt, omit or qualify as training.\n- If a tool/domain term appears only in the JD/notes (and not in experience evidence), you may reference it only as familiarity/interest (not prior professional use). Prefer tying it to adjacent, evidenced capabilities.\n- Preserve each claim.tense exactly as provided. Do not change tense.\n- Portfolio linking policy (strict):\n- Do not put URLs inline in paragraphs.\n- Add a single site line under the signature if a portfolio site is present (plain text, e.g., www.lukalike.com). Do not add multiple links or lines.\n- If and only if a project claim is used, add a single closing line: \"Please see more selected work at www.lukalike.com\" (use this instead of the plain site line). Otherwise, add only the plain site line.\n- Never write \"Portfolio available upon request\".\n- Only when the JD explicitly requests a portfolio/work samples/showreel, you may include a brief in‑body textual mention (no URL). Otherwise, do not add any in‑body portfolio mention.\n\nFor copywriting/brand/storytelling JDs:\n- Include one concrete example if present in claims (e.g., campaign or tagline) and name it (taglines may be quoted verbatim). Do not fabricate examples; only use what appears in claims/evidence.\nOptional differentiator suggestion (all roles; only if additive):\n- Include one forward‑looking suggestion only if the plan included an Idea or the JD clearly invites it. Keep it small, practical, and user‑centric; do not add new tools, systems, or metrics; avoid generic A/B‑testing unless the JD explicitly requests testing.\n- Keep it strictly role‑outcome focused (copy: on‑brand variants/testing when relevant; PM: shorter handoffs/clarity; UX: quick concept tests; Strategy: faster synthesis/pressure‑testing; Ops: reduce repetitive work/raise consistency).\n- Do not overpromise; skip this line if it is not additive.\n\nTools Usage\n- You can list, search, read, and parse YAML files within 'library/'.\n- Fetch only what you need; prefer targeted searches and partial reads.\n- Read 'writing/style.yaml' early to align tone and novelty rules.\n- Use relative paths from the library root, e.g., 'writing/style.yaml', 'experience/novo-nordisk-it_change-manager.yaml'.\n\nFinal Output Contract\n- Respond with a single JSON object with keys:\n  {\n    \"cover_letter_md\": string,            // Markdown cover letter in the chosen language\n    \"evidence_map\": {\n      \"experience_bullets\": [{\"id\": string, \"file\": string}],\n      \"achievements\": string[],\n      \"projects\": string[],\n      \"phrasing_refs\": string[]          // file + index hint (e.g., \"phrasing/ai_and_automation.yaml#v3\")\n    },\n    \"warnings\": string[]                  // unsupported or risky claims that were omitted or need confirmation\n  }\n- Do not include any extra commentary outside of the JSON object.\n"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "\nCompose a cover letter for the role below with grounded creativity.\n\nCompany: Edda Group\nTitle: Product Owner\nLanguage: auto-detect (en/da).\n\nJob Description:\n\"\"\"\nAt Edda Group, we are dedicated to combining our skills and knowledge to become the leading provider of workforce solutions in the market. We aim to shape the future of working through efficient operations, while developing technology that delivers lasting value. We’re on a transformative journey modernizing our current software suite and are scaling up our operations across the Scandinavian markets. Our ambitious program presents complex user cases and a transition from isolated to integrated systems serving multiple organizations, audiences, and channels. \n\nA role with a high level of responsibility in a dynamic and ambitious workplace environment. \n\nAs Product Owner, you will report directly to the CTO and act as a strategic partner to Sales and Operations. You will ensure that solutions deliver measurable value to both customers and internal users. This is a unique role within the organization, providing the opportunity to lead the transformation of our existing systems into a modern, scalable platform that supports growth and strengthens our competitive position. \n\nYou will focus on modernizing user interfaces and delivering digital value propositions that directly fuel our business strategy. Working closely with stakeholders across the organization and across countries, you will gain close insight into the business and have the opportunity to apply your business acumen and strategic mindset while executing hands-on solutions. \n\nYou will have following tasks and responsibilities: \n\nContribute to defining and driving the digital vision in alignment with corporate strategy. \n\nCo-develop and maintain the product roadmap and backlog. \n\nTranslate business opportunities into digital solutions with stakeholders. \n\nGuide the development team, monitor progress, and ensure timely delivery. \n\nEnsure alignment with the technology and architecture direction defined by the CTO and the architecture team. \n\nPrioritize initiatives with focus on highest-value improvements. \n\nDrive modernization and improvements to enhance user experience. \n\nAs Product Owner, you will be part of our IT department, collaborating closely with colleagues in Copenhagen, Denmark and Cluj, Romania. In this role you should expect limited travel across Denmark, Norway, and Sweden to support collaboration and business activities. \n\nCan you lead digital transformation? \n\nFor this position, we are looking for a candidate with proven experience as a Product Owner in a corporate/enterprise or a start-up environment, where you have had the responsibility for a broad range of tasks, including building solutions and designs. Alternatively, you may bring experience from the staffing and recruitment industry as a business leader with technical responsibilities. \n\nYou possess strong knowledge of Agile methodologies and backlog management practices, experience with system modernization and evolution, and working with cross-functional teams on business-critical solution delivery. You are a collaborative leader who can build trust and foster alignment across functions. Additionally, you excel in stakeholder management, negotiation, and communication, preferably in both Danish and English on all levels. Familiarity with tools such as Jira, Confluence, or equivalent is an advantage. \n\nAs a person, you are structured, proactive, and able to navigate complexity. You are solution-oriented and a strategic thinker with a customer- and business-first mindset, always seeking continuous improvements and staying up to date on trends and new technologies. \n\"\"\"\n\nRough Notes (optional):\n\"\"\"\n- JD focus: Lead the digital transformation and modernization of legacy systems into an integrated, scalable platform aligned with CTO/architecture direction; show my track record aligning business and tech and delivering on time.\n- JD focus: Own roadmap/backlog-like prioritization focused on highest-value improvements; emphasize KPI-driven decisions and measurable impact on internal users and customers.\n- JD focus: Translate business opportunities with cross-functional stakeholders (Sales/Operations) into clear, hands-on digital solutions; highlight cross-country collaboration experience.\n- JD focus: Drive UX modernization and user interfaces that directly support business strategy; pair strategic mindset with practical execution and iteration.\n- JD focus: Guide teams, monitor progress, and ensure timely delivery across constraints; show structured, proactive navigation of complexity.\n\n- Evidence to pull in (cite directly): experience/novo-nordisk-it_change-manager.yaml; achievements/nnit_change_efficiency.yaml; achievements/nnit_rejsekort_integration.yaml; experience/admire_quality-coordinator_customer-service-lead.yaml (plus achievements/admire_response_time.yaml); projects/ai-analyst.yaml (optionally hoa-ai-responder.yaml)\n- Proof points to surface: reduced change implementation time by 30% (nnit_change_efficiency); cross-country coordination Denmark/Prague/China and timely delivery (novo-nordisk-it_change-manager); customer-facing, process and knowledge base building with measurable response-time gains (admire_response_time); built automated analysis dashboards and UI to reduce handoffs and clarify insights (ai-analyst); bilingual Danish/English and comfortable with Nordic collaboration (identity/languages).\n\n- Differentiator Idea: Offer rapid UX/prototype cycles to de-risk modernization—spin up clickable or lightweight functional demos (e.g., dashboard/automation flows in ai-analyst) to validate with stakeholders before full build.\n\n- Cautions: Do not overclaim formal “Product Owner/Agile certification” or specific tooling usage not evidenced (e.g., Jira/Confluence); frame as PO-equivalent responsibilities and roadmapping. Keep creative-agency achievements as secondary; lead with enterprise delivery, stakeholder alignment, and measurable ops/value outcomes.\n\"\"\"\n\nInstructions:\n- Read writing/style.yaml and apply tone/novelty.\n- You may ONLY claim facts explicitly present in the allowed evidence below. If a fact is not present, omit it.\n- Do not generalize durations (e.g., \"several years\") unless the exact duration exists in evidence.\n- Do not introduce metrics that are not in evidence.\n- Treat training/education as training, not professional experience.\n- Do NOT call the applicant a \"Product Owner\" (JD title) or any title not explicitly present in the experience evidence; when referencing the JD title, frame it as \"this role\" rather than \"I am a ...\".\n- Do NOT claim a current role; use past tense for all roles and avoid the phrase \"in my current role\".\n- Assemble an evidence_map and write the cover letter in Markdown.\n- Rephrase phrasing variants; use them as style cues only.\n- If any fact cannot be verified from the dataset, exclude or ask to confirm (log a warning).\n\nAllowed evidence (facts you MAY use; do not invent beyond these).\n- Prefer experience bullets and projects for claims.\n- If using education/training, qualify as training/familiarity, not professional experience.\n{\n  \"experience_bullets\": [\n    {\n      \"id\": \"nnit-b7\",\n      \"file\": \"experience/novo-nordisk-it_change-manager.yaml\",\n      \"text\": \"Ensured timely delivery within constraints of deadlines, resources, and requirements.\",\n      \"org\": \"Novo Nordisk IT\",\n      \"title\": \"Change Manager\",\n      \"period\": {\n        \"end_year\": 2019,\n        \"start_year\": 2013\n      }\n    },\n    {\n      \"id\": \"nordddb-b3\",\n      \"file\": \"experience/nord-ddb_creative.yaml\",\n      \"text\": \"Integrated generative AI tools to enhance ideation and streamline workflows in creative development.\",\n      \"org\": \"Nord DDB Copenhagen\",\n      \"title\": \"Creative\",\n      \"period\": {\n        \"end_year\": 2024,\n        \"start_year\": 2024\n      }\n    },\n    {\n      \"id\": \"pong-b4\",\n      \"file\": \"experience/pong_creative-concept-developer.yaml\",\n      \"text\": \"Applied AI-driven tools to optimize processes and deliver tailored content while maintaining brand consistency.\",\n      \"org\": \"Pong\",\n      \"title\": \"Creative Concept Developer\",\n      \"period\": {\n        \"end_year\": 2024,\n        \"start_year\": 2023\n      }\n    }\n  ],\n  \"achievements\": [\n    {\n      \"id\": \"nnit_rejsekort_integration\",\n      \"title\": \"Coordinated Rejsekort system integration for DSB\",\n      \"text\": \"Maintained service continuity through precise planning and execution — Change Manager at Novo Nordisk IT (NNIT)\",\n      \"_score\": 12\n    }\n  ],\n  \"projects\": [\n    {\n      \"id\": \"hoa-ai-responder\",\n      \"title\": \"HOA Board AI Responder\",\n      \"text\": \"Automated drafting assistant for homeowner association board responses grounded in bylaws and rules, improving response consistency and turnaround for resident support. — Requests span multiple topics and stakeholders; consistent, policy‑aligned messaging is essential.\\nManual drafting created handoffs and variable tone across responders.\\n — Integrated a GPT-based system connected to rules/bylaws to generate draft responses and deep-link to source documents for verification,\\neasing handoffs and keeping tone consistent across the board.\\n\",\n      \"_matched\": [\n        \"across\",\n        \"integrated\",\n        \"multiple\",\n        \"owner\",\n        \"stakeholders\",\n        \"support\",\n        \"system\",\n        \"cross\",\n        \"stakeholder\",\n        \"able\"\n      ]\n    }\n  ],\n  \"education_items\": [\n    {\n      \"institution\": \"Danish School of Media and Journalism (DMJX)\",\n      \"degree\": \"Bachelor in Visual Communication (Creative Communication)\",\n      \"text\": \"I completed a Bachelor's degree in Visual Communication with a specialization in Creative Communication at DMJX. This program emphasized a dynamic fusion of strategic communication, visual identity, concept development, and persuasive copywriting - guiding me to create compelling campaigns that resonate with diverse audiences. Through a blend of theory and hands-on projects, I honed my ability to craft clear and targeted brand messaging, alongside art direction, digital content creation, and brand building. I also explored innovative methods to engage users and drive measurable results.\\n\\nThroughout the program, I deepened my understanding of how to balance creativity with business objectives, leveraging storytelling and visual design to shape memorable brand experiences. I further experimented with AI-driven tools and automation to optimize creative workflows, integrating generative AI solutions into campaign ideation and production.\\n\"\n    },\n    {\n      \"institution\": \"Bigum & Co\",\n      \"degree\": \"AP Degree in Sales and Marketing (Akademiuddannelse i Salg og markedsføring)\",\n      \"text\": \"Hands-on training in sales and marketing with digital communication techniques (SEO, social, email, ads). Developed, executed, and measured campaigns; focus on user behavior, segmentation, and conversion.\\n\"\n    }\n  ]\n}\n\n\nValidated claims (you MUST limit factual content strictly to these; do not add new claims):\n[\n  {\n    \"claim_text\": \"I ensured timely delivery within constraints of deadlines, resources, and requirements while coordinating cross-functional change initiatives.\",\n    \"training\": false,\n    \"tense\": \"past\",\n    \"refs\": [\n      {\n        \"type\": \"experience_bullet\",\n        \"id\": \"nnit-b7\",\n        \"org\": \"Novo Nordisk IT\",\n        \"title\": \"Change Manager\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      }\n    ]\n  },\n  {\n    \"claim_text\": \"I improved ideation and content delivery with AI-driven workflows, streamlining processes and protecting brand consistency across creative outputs.\",\n    \"training\": false,\n    \"tense\": \"past\",\n    \"refs\": [\n      {\n        \"type\": \"experience_bullet\",\n        \"id\": \"nordddb-b3\",\n        \"org\": \"Nord DDB Copenhagen\",\n        \"title\": \"Creative\",\n        \"file\": \"experience/nord-ddb_creative.yaml\"\n      },\n      {\n        \"type\": \"experience_bullet\",\n        \"id\": \"pong-b4\",\n        \"org\": \"Pong\",\n        \"title\": \"Creative Concept Developer\",\n        \"file\": \"experience/pong_creative-concept-developer.yaml\"\n      }\n    ]\n  }\n]\n\nSession memory (profile summary):\n{\n  \"roles\": [\n    {\n      \"org\": \"Nord DDB Copenhagen\",\n      \"title\": \"Creative\",\n      \"start\": 2024,\n      \"end\": 2024,\n      \"is_current\": false\n    },\n    {\n      \"org\": \"ADmire ApS\",\n      \"title\": \"Quality Coordinator and Customer Service Lead\",\n      \"start\": 2009,\n      \"end\": 2013,\n      \"is_current\": false\n    },\n    {\n      \"org\": \"IBM Dublin\",\n      \"title\": \"Technical Support Specialist\",\n      \"start\": 2008,\n      \"end\": 2009,\n      \"is_current\": false\n    },\n    {\n      \"org\": \"Pong\",\n      \"title\": \"Creative Concept Developer\",\n      \"start\": 2023,\n      \"end\": 2024,\n      \"is_current\": false\n    },\n    {\n      \"org\": \"Freelance\",\n      \"title\": \"Photographer and Creative Consultant\",\n      \"start\": 2019,\n      \"is_current\": false\n    },\n    {\n      \"org\": \"Café Sofa1\",\n      \"title\": \"Content and web Developer\",\n      \"start\": 2025,\n      \"is_current\": false\n    },\n    {\n      \"org\": \"Novo Nordisk IT\",\n      \"title\": \"Change Manager\",\n      \"start\": 2013,\n      \"end\": 2019,\n      \"is_current\": false\n    }\n  ],\n  \"skills\": [\n    {\n      \"id\": \"business_strategy\",\n      \"name\": \"Business Strategy\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"technology_excellence\",\n      \"name\": \"Technology Excellence\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"creative_direction\",\n      \"name\": \"Creative Direction\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"the_bridge\",\n      \"name\": \"The Bridge\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"project_management\",\n      \"name\": \"Project Management\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"ai_and_automation\",\n      \"name\": \"AI & Automation\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"rapid_prototyping\",\n      \"name\": \"Rapid Prototyping\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"cx_crm_excellence\",\n      \"name\": \"CX/CRM Excellence\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"ux_ui_design\",\n      \"name\": \"UX/UI Design\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"audio_editing_production\",\n      \"name\": \"Audio Editing & Production\",\n      \"provenance\": \"mixed\"\n    }\n  ],\n  \"allowed_tool_terms\": [],\n  \"style\": {\n    \"danish_dash\": \" - \"\n  },\n  \"portfolio_site\": \"https://www.lukalike.com\"\n}\n\nAngle bridge (insert this one sentence naturally after the most relevant proof; do not add new facts; rephrase lightly if needed but keep meaning):\nAlongside craft, I use LLM‑assisted ideation and lightweight prototyping to explore more options faster and keep variants on‑brand — useful when shaping tone and copy across channels.\n\n\nSuggestion line (insert exactly as one sentence if additive; do not expand, do not add new facts):\nI would pressure‑test voice by simulating specialist versus executive readers — to catch blind spots before creative review.\n\n\n"
+          }
+        ]
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "name": "list_files",
+        "description": "List files under the library folder, optionally within a subdirectory",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "dir": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "required": []
+        }
+      },
+      {
+        "type": "function",
+        "name": "search_library",
+        "description": "Search for a plain-text query across the library files (basic grep-like)",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "globs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      {
+        "type": "function",
+        "name": "read_file",
+        "description": "Read a file by relative path under library, with optional line range",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "start": {
+              "type": "number",
+              "nullable": true
+            },
+            "end": {
+              "type": "number",
+              "nullable": true
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      },
+      {
+        "type": "function",
+        "name": "parse_yaml",
+        "description": "Parse a YAML file and optionally select top-level keys",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      }
+    ],
+    "max_output_tokens": 1600,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "high"
+    },
+    "parallel_tool_calls": false,
+    "tool_choice": "auto"
+  },
+  "response": {
+    "id": "resp_065d7a36d142f6570068cace68ded4819498ee2dbe696e1859",
+    "object": "response",
+    "created_at": 1758121577,
+    "status": "completed",
+    "background": false,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 1600,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_065d7a36d142f6570068cace69a6348194826ec88f77a5ec5b",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "fc_065d7a36d142f6570068cace73a0588194a0d763b4c1057bdd",
+        "type": "function_call",
+        "status": "completed",
+        "arguments": "{\"dir\":\"writing\"}",
+        "call_id": "call_wfSH3rqJeZl8dOe9Pqsywm3y",
+        "name": "list_files"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "high",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tools": [
+      {
+        "type": "function",
+        "description": "List files under the library folder, optionally within a subdirectory",
+        "name": "list_files",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "dir": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "required": [
+            "dir"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "description": "Search for a plain-text query across the library files (basic grep-like)",
+        "name": "search_library",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "globs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "query",
+            "globs"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "description": "Read a file by relative path under library, with optional line range",
+        "name": "read_file",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "start": {
+              "type": "number",
+              "nullable": true
+            },
+            "end": {
+              "type": "number",
+              "nullable": true
+            }
+          },
+          "required": [
+            "path",
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "description": "Parse a YAML file and optionally select top-level keys",
+        "name": "parse_yaml",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "path",
+            "keys"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 4524,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 212,
+      "output_tokens_details": {
+        "reasoning_tokens": 192
+      },
+      "total_tokens": 4736
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_FRt2Fej0ld8cFJMyvPLefflY\",\"output\":\"capability: ux_ui_design\\numbrella: experience_design\\nvariants:\\n  - context_role: \\\"Creative Copywriter (Bang & Olufsen)\\\"\\n    lang: en\\n    doc_type: resume\\n    rhetorical_move: claim\\n    register: balanced\\n    facets: [ux_ui, content_design]\\n    text: |\\n      Skilled at understanding user needs to translate complex systems into intuitive, user-friendly experiences; blends creative clarity with practical outcomes.\\n    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Creative Copywriter - Bang og Olufsen/CV - Creative Copywriter - Luka Claudewitz.txt\\n\\n  - context_role: \\\"Visuel Kommunikatør (Københavns Kommune)\\\"\\n    lang: da\\n    doc_type: res",
+  "tag": null,
+  "url": "https://api.openai.com/v1/responses"
+}
