@@ -1,0 +1,98 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Return only the final JSON object per the contract (keys: \"cover_letter_md\", \"evidence_map\", \"warnings\"). No commentary, no tool mentions."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 2400,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "low"
+    },
+    "tool_choice": "none",
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_0f05a99b79f86c030068c9a0c3b14481968b351c854e195c5d"
+  },
+  "response": {
+    "id": "resp_0f05a99b79f86c030068c9a0e2ba4481969c1fd067d15ced81",
+    "object": "response",
+    "created_at": 1758044386,
+    "status": "completed",
+    "background": false,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 2400,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_0f05a99b79f86c030068c9a0e3849c8196836f9464d29a4461",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "msg_0f05a99b79f86c030068c9a10747948196b9962aade95ff632",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"cover_letter_md\": \"Dear Capgemini Engineering hiring team,\\n\\nI’m drawn to this role because it centers on clear ownership of scope, time, budget, and quality in a Life Sciences context — the same focus I brought to complex enterprise IT change initiatives. \\n\\nAt Novo Nordisk IT, I developed a durable change management framework and ensured delivery within scope, time, budget, and quality across enterprise IT changes. I drove operational rigor through governance and process ownership, using the framework I built to align teams and deliver reliably against requirements and deadlines.\\n\\nI also led the migration of a customer-service department from Aarhus to Dublin at IBM Dublin, translating processes into the new framework and maintaining operational continuity. That experience strengthened my ability to guide transitions with structure, keep stakeholders aligned, and protect day-to-day operations while change is underway.\\n\\nTaken together, this is how I would show up in this role: accountable for engagement strategy and delivery compliance, disciplined in planning and reporting, and focused on steady communication that reduces ambiguity and keeps expectations realistic.\\n\\nI would generate clarity maps from meeting notes — owners, next steps, and deadlines — to shorten handoffs without changing process.\\n\\nI’d welcome the chance to discuss how this approach can support your Pharma/MedTech engagements.\\n\\nBest regards,\\nLuka Claudewitz\\n\\nwww.lukalike.com\",\n  \"evidence_map\": {\n    \"experience_bullets\": [\n      {\n        \"id\": \"nnit-b6\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"nnit-b7\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"ibm-b1\",\n        \"file\": \"experience/ibm_technical-support-specialist.yaml\"\n      }\n    ],\n    \"achievements\": [\n      \"ibm_migration_aarhus_dublin\"\n    ],\n    \"projects\": [],\n    \"phrasing_refs\": []\n  },\n  \"warnings\": [\n    \"GxP experience not claimed (no direct evidence).\",\n    \"DevOps/ALM understanding not claimed (no direct evidence).\",\n    \"ITSM/ITIL or PM certifications not claimed (no evidence).\",\n    \"ADmire operational leadership and response time reduction not included (no verified evidence provided here).\",\n    \"Novo Nordisk IT 30% change implementation time reduction not included (no verified evidence provided here).\",\n    \"Cross-site coordination (Denmark/Prague/China) not included (no verified evidence provided here).\",\n    \"Explicit KPI/metric reporting not claimed beyond governance and delivery discipline (no specific evidence).\",\n    \"Client liaison/escalation handling specifics not claimed (no explicit evidence).\",\n    \"On-prem/cloud maintenance & support services experience not explicitly claimed (no direct evidence).\"\n  ]\n}"
+          }
+        ],
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_0f05a99b79f86c030068c9a0c3b14481968b351c854e195c5d",
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "low",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "none",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 6003,
+      "input_tokens_details": {
+        "cached_tokens": 1536
+      },
+      "output_tokens": 1508,
+      "output_tokens_details": {
+        "reasoning_tokens": 896
+      },
+      "total_tokens": 7511
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Return only the final JSON object per the contract (keys: \"cover_letter_md\", \"evidence_map\", \"warnings\"). No commentary, no tool mentions."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 2400,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "low"
+    },
+    "tool_choice": "none",
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_0568a253adc096e70068ca67ec58ec81909ed8248089dbce5f"
+  },
+  "response": {
+    "id": "resp_0568a253adc096e70068ca680622988190bd716d57f4908682",
+    "object": "response",
+    "created_at": 1758095366,
+    "status": "completed",
+    "background": false,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 2400,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_0568a253adc096e70068ca68073554819080986276f696e837",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "msg_0568a253adc096e70068ca68262a848190bd5f54df74b97f42",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"cover_letter_md\": \"Dear Edda Group,\\n\\nYour transformation from isolated systems to a modern, integrated platform resonates with how I work: modernize what users touch, and tie every improvement to measurable business value. I’m excited about this role’s remit to co‑own vision, roadmap, and execution across countries while staying tightly aligned with architecture.\\n\\nI led enterprise‑scale change that aligned business goals with IT, prioritized high‑value improvements, reported on KPIs, ensured on‑time delivery, and reduced implementation time by 30% with a reusable change framework — as Change Manager at Novo Nordisk IT. That operating rhythm helped teams make clearer trade‑offs, protect timelines, and show impact without slowing delivery.\\n\\nI coordinated complex integrations and cross‑country teams to deliver business‑critical solutions, including the Rejsekort integration (planning and execution), distributed tasking across Denmark, Prague, and China, and a department migration from Aarhus to Dublin — while liaising among customers, internal teams, and partners. Along the way, I implemented quality controls that reduced response time by 40% and built knowledge bases to safeguard continuity when teams, locations, or ownership changed.\\n\\nI drove user‑centric modernization by translating opportunities into digital solutions — applying AI‑driven tools to optimize processes and keep content on‑brand, and collaborating on storytelling, messaging, and visual identity alignment. In practice, that looked like building end‑to‑end assistants (e.g., policy‑grounded response drafting) that improved consistency and reduced handoffs across contributors, which maps directly to modernizing interfaces and digital value propositions.\\n\\nTo make prioritization and alignment repeatable, I proposed a lightweight, value‑scoring decision framework with a simple stakeholder dashboard — inspired by my end‑to‑end reporting automation work — so backlog triage becomes transparent and faster. I apply LLM/automation in small, practical ways to shorten handoffs, clarify ownership, and make progress visible — without disrupting core delivery. I would generate clarity maps from meeting notes — owners, next steps, and deadlines — to shorten handoffs without changing process.\\n\\nIf the mandate is to modernize UI, focus the roadmap on highest‑value improvements, and execute across functions while staying architecture‑aligned, I’m ready to help you do it — partnering closely with Sales and Operations and keeping the CTO’s direction front‑and‑center.\\n\\nBest regards,\\nLuka Claudewitz\\n\\nPlease see more selected work at www.lukalike.com\",\n  \"evidence_map\": {\n    \"experience_bullets\": [\n      {\n        \"id\": \"nnit-b1\",\n        \"file\": \"experience/novo-nordisk-it"
+          }
+        ],
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_0568a253adc096e70068ca67ec58ec81909ed8248089dbce5f",
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "low",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "none",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 8271,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 2357,
+      "output_tokens_details": {
+        "reasoning_tokens": 1792
+      },
+      "total_tokens": 10628
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

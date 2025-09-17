@@ -1,0 +1,98 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Output the plan now as plain text bullets. No JSON. Do not mention tools or tool access. Do not mention limitations. Just write the bullets."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 1200,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "low"
+    },
+    "reasoning": {
+      "effort": "low"
+    },
+    "tool_choice": "none",
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_0215bc90ec637ea30068c9af6eca748192b75b2850ab00b8ec"
+  },
+  "response": {
+    "id": "resp_0215bc90ec637ea30068c9af827ecc8192a5953954c05255d4",
+    "object": "response",
+    "created_at": 1758048130,
+    "status": "completed",
+    "background": false,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 1200,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_0215bc90ec637ea30068c9af83b0c081928bd6de5b80739f9d",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "msg_0215bc90ec637ea30068c9af92db748192b9e60872530b375e",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "- Prioritize my Life Sciences IT leadership: emphasize 6 years driving enterprise IT change at Novo Nordisk IT/NNIT with stakeholder alignment, risk assessments, and on-time delivery across global teams (scope/time/quality focus).\n- Highlight operational delivery and metrics: show KPI reporting, tracking change impact, and a 30% acceleration in change implementation to match “manage engagement metrics” and “regular reporting” requirements.\n- Underscore client-facing ownership: showcase liaison work, expectation management, and issue handling across customers, internal teams, and partners (daily engagement stewardship).\n- Demonstrate enterprise IT support/maintenance experience: surface hands-on technical support and knowledge-base building to anchor “application maintenance & support” credibility.\n- Show people management and coordination: call out team leadership, mentoring, and cross-regional task orchestration (Denmark/Prague/China) to satisfy communication and people management criteria.\n- Evidence to cite: experience/novo-nordisk-it_change-manager.yaml; achievements/nnit_change_efficiency.yaml; experience/admire_quality-coordinator_customer-service-lead.yaml; achievements/admire_response_time.yaml; experience/ibm_technical-support-specialist.yaml\n- Optional differentiator idea: propose a lightweight, data-driven engagement dashboard (pulling existing KPIs) to enhance proactive reporting and expectation management without adding overhead.\n- Caution: avoid claiming GxP exposure or certifications (ITIL/ITSM/PM) unless explicitly documented in my evidence.\n- Caution: do not overstate cloud, DevOps, or ALM expertise; frame strengths around enterprise IT change, support, and process discipline backed by the cited roles and achievements."
+          }
+        ],
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_0215bc90ec637ea30068c9af6eca748192b75b2850ab00b8ec",
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "low",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "low"
+    },
+    "tool_choice": "none",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 8871,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 855,
+      "output_tokens_details": {
+        "reasoning_tokens": 512
+      },
+      "total_tokens": 9726
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

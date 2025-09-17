@@ -1,0 +1,270 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "type": "function_call_output",
+        "call_id": "call_rNpjF1TLqKm7PYP3cl0Zm7cP",
+        "output": "[]"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "name": "list_files",
+        "description": "List files under the library folder, optionally within a subdirectory",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "dir": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "required": []
+        }
+      },
+      {
+        "type": "function",
+        "name": "search_library",
+        "description": "Search for a plain-text query across the library files (basic grep-like)",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "globs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      {
+        "type": "function",
+        "name": "read_file",
+        "description": "Read a file by relative path under library, with optional line range",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "start": {
+              "type": "number",
+              "nullable": true
+            },
+            "end": {
+              "type": "number",
+              "nullable": true
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      },
+      {
+        "type": "function",
+        "name": "parse_yaml",
+        "description": "Parse a YAML file and optionally select top-level keys",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      }
+    ],
+    "max_output_tokens": 1200,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "previous_response_id": "resp_01dd2bd9d2581dae0068c9677fbbb4819e97e1be011fc2421e"
+  },
+  "response": {
+    "id": "resp_01dd2bd9d2581dae0068c967813fdc819e8b47e42667f39685",
+    "object": "response",
+    "created_at": 1758029697,
+    "status": "completed",
+    "background": false,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 1200,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_01dd2bd9d2581dae0068c96781eeec819ebaf46fd110b6dbd8",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "fc_01dd2bd9d2581dae0068c967821d10819e8a0b477c608c6668",
+        "type": "function_call",
+        "status": "completed",
+        "arguments": "{\"query\":\"KPI\",\"globs\":[\"**/*\"]}",
+        "call_id": "call_r5wRzso1Y2MnC0taD9kb3OQD",
+        "name": "search_library"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "previous_response_id": "resp_01dd2bd9d2581dae0068c9677fbbb4819e97e1be011fc2421e",
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "medium",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tools": [
+      {
+        "type": "function",
+        "description": "List files under the library folder, optionally within a subdirectory",
+        "name": "list_files",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "dir": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "required": [
+            "dir"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "description": "Search for a plain-text query across the library files (basic grep-like)",
+        "name": "search_library",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "globs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "query",
+            "globs"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "description": "Read a file by relative path under library, with optional line range",
+        "name": "read_file",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "start": {
+              "type": "number",
+              "nullable": true
+            },
+            "end": {
+              "type": "number",
+              "nullable": true
+            }
+          },
+          "required": [
+            "path",
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "description": "Parse a YAML file and optionally select top-level keys",
+        "name": "parse_yaml",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "path",
+            "keys"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 5249,
+      "input_tokens_details": {
+        "cached_tokens": 5120
+      },
+      "output_tokens": 28,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 5277
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

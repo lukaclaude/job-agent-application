@@ -17,7 +17,7 @@ skills:
 
   - id: technology_excellence
     name_en: "Technology Excellence"
-    summary_en: "From enterprise IT infrastructure to cutting-edge AI automation. Deep understanding of system architecture, change management, and making complex tech accessible."
+    summary_en: "From enterprise IT infrastructure to cutting-edge AI automation. Broad understanding of system architecture, change management, and making complex tech accessible."
     proficiency: 5
     aliases_en: ["IT infrastructure", "system orchestration", "technical coordination"]
     aliases_da: ["IT-infrastruktur", "systemorkestrering", "teknisk koordinering"]

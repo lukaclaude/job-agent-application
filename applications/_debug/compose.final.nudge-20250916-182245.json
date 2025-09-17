@@ -1,0 +1,98 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Return only the final JSON object per the contract (keys: \"cover_letter_md\", \"evidence_map\", \"warnings\"). No commentary, no tool mentions."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 1600,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "low"
+    },
+    "reasoning": {
+      "effort": "low"
+    },
+    "tool_choice": "none",
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_0617bb94133804cc0068c98ea5f4c081a2b29f2c102c997d1a"
+  },
+  "response": {
+    "id": "resp_0617bb94133804cc0068c98ebe01ec81a2ac71ddccf12c310d",
+    "object": "response",
+    "created_at": 1758039742,
+    "status": "completed",
+    "background": false,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 1600,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_0617bb94133804cc0068c98ebea68881a29e9dfd84df7507e4",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "msg_0617bb94133804cc0068c98eccf19881a2b95c34240651bd20",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"cover_letter_md\": \"Dear Hiring Team,\\n\\nThis role’s focus on accountable, end‑to‑end delivery in Pharma/MedTech aligns with how I like to work: clear scope, disciplined execution, and steady stakeholder confidence.\\n\\nAt Novo Nordisk IT, I led change initiatives in a regulated pharma IT environment, developing a change management framework still in use and ensuring delivery within scope, time, and resource constraints. That rigor translates well to managing engagements where scope, budget, schedule, and quality must stay tight without losing momentum.\\n\\nI also managed a high‑stakes operational transition by leading the migration of a customer service department from Aarhus to Dublin, adapting processes to ensure continuity. That experience sharpened my ability to stabilize delivery through change while keeping teams aligned and informed.\\n\\nI built a solid technical foundation in data/software for communication systems and network technologies through my studies at TEC Ballerup, which helps me communicate clearly across technical and business contexts.\\n\\nI’d welcome a conversation about how this background can support your client engagements at Capgemini Engineering.\\n\\nBest regards,\\nLuka Claudewitz\\n\\nwww.lukalike.com\",\n  \"evidence_map\": {\n    \"experience_bullets\": [\n      {\n        \"id\": \"nnit-b6\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"nnit-b7\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      }\n    ],\n    \"achievements\": [\n      \"ibm_migration_aarhus_dublin\"\n    ],\n    \"projects\": [],\n    \"phrasing_refs\": []\n  },\n  \"warnings\": [\n    \"GxP experience not explicitly evidenced; omitted.\",\n    \"ITIL/ITSM or project management certifications not evidenced; omitted.\",\n    \"DevOps/ALM and cloud/on‑prem specifics not evidenced; omitted.\",\n    \"KPI reporting, 30% cycle‑time reduction, and multi‑site coordination details not evidenced; omitted.\",\n    \"Rejsekort integration and ADmire operational metrics not evidenced; omitted.\",\n    \"Explicit claims about day‑to‑day client satisfaction management and escalation handling not evidenced; omitted.\"\n  ]\n}"
+          }
+        ],
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_0617bb94133804cc0068c98ea5f4c081a2b29f2c102c997d1a",
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "low",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "low"
+    },
+    "tool_choice": "none",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 6151,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 1310,
+      "output_tokens_details": {
+        "reasoning_tokens": 832
+      },
+      "total_tokens": 7461
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

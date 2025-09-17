@@ -1,0 +1,275 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "type": "function_call_output",
+        "call_id": "call_D7rX7Y6OFvwBU2tjHoJlmFGE",
+        "output": "[{\"path\":\"experience/admire_quality-coordinator_customer-service-lead.yaml\",\"line\":8,\"text\":\"  Led a team of 2–6 employees overseeing customer support and quality standards. Responsibilities included training staff, optimizing workflows, and maintaining a knowledge database; primary liaison between customers, internal teams, and external partners to resolve inquiries.\"},{\"path\":\"experience/admire_quality-coordinator_customer-service-lead.yaml\",\"line\":12,\"text\":\"    text: \\\"Implemented quality control processes that reduced response time by 40%.\\\"\"},{\"path\":\"achievements/gazelle_contribution.yaml\",\"line\":6,\"text\":\"context: \\\"Customer and partner relations; quality and support coordination\\\"\"},{\"path\":\"achievements/gazelle_contribution.yaml\",\"line\":10,\"text\":\"  - experience: admire_quality-coordinator_customer-service-lead.yaml\"},{\"path\":\"achievements/admire_response_time.yaml\",\"line\":7,\"text\":\"impact: \\\"Faster customer response times; improved service quality\\\"\"},{\"path\":\"achievements/admire_response_time.yaml\",\"line\":10,\"text\":\"  - experience: admire_quality-coordinator_customer-service-lead.yaml\"},{\"path\":\"personality/personality.yaml\",\"line\":19,\"text\":\"    Strong instinct for quality and precision; spots inconsistencies, improves clarity, and fine-tunes messaging. Structured approach from IT/Change Management; consistently considers user perspective.\"},{\"path\":\"personality/personality.yaml\",\"line\":51,\"text\":\"  quality_bar: \\\"High precision and clarity; user-perspective grounding.\\\"\"},{\"path\":\"README.md\",\"line\":35,\"text\":\"- Customer & Growth: cx_crm, enablement, service_quality, marketing_ops\"},{\"path\":\"taxonomy/tags.yaml\",\"line\":50,\"text\":\"    facets: [cx_crm, enablement, service_quality, marketing_ops]\"},{\"path\":\"guides/README.md\",\"line\":18,\"text\":\"- Customer & Growth: pull from ADmire/Unity; phrasing cx_crm_excellence; service quality metrics.\"},{\"path\":\"index/manifest.yaml\",\"line\":23,\"text\":\"    - experience/admire_quality-coordinator_customer-service-lead.yaml\"},{\"path\":\"skills/skills.yaml\",\"line\":11,\"text\":\"      experience: [novo-nordisk-it_change-manager.yaml, admire_quality-coordinator_customer-service-lead.yaml]\"},{\"path\":\"skills/skills.yaml\",\"line\":76,\"text\":\"      experience: [novo-nordisk-it_change-manager.yaml, admire_quality-coordinator_customer-service-lead.yaml]\"},{\"path\":\"skills/skills.yaml\",\"line\":120,\"text\":\"    aliases_en: [\\\"customer experience\\\", \\\"CRM\\\", \\\"service quality\\\"]\"},{\"path\":\"skills/skills.yaml\",\"line\":123,\"text\":\"    facets: [cx_crm, service_quality, enablement]\"},{\"path\":\"skills/skills.yaml\",\"line\":125,\"text\":\"      experience: [admire_quality-coordinator_customer-service-lead.yaml]\"},{\"path\":\"phrasing/cx_crm_excellence.yaml\",\"line\":9,\"text\":\"    facets: [service_quality, enablement]\"},{\"path\":\"phrasing/cx_crm_excellence.yaml\",\"line\":20,\"text\":\"    facets: [service_quality, cx_crm]\"}]"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "name": "list_files",
+        "description": "List files under the library folder, optionally within a subdirectory",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "dir": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "required": []
+        }
+      },
+      {
+        "type": "function",
+        "name": "search_library",
+        "description": "Search for a plain-text query across the library files (basic grep-like)",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "globs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      {
+        "type": "function",
+        "name": "read_file",
+        "description": "Read a file by relative path under library, with optional line range",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "start": {
+              "type": "number",
+              "nullable": true
+            },
+            "end": {
+              "type": "number",
+              "nullable": true
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      },
+      {
+        "type": "function",
+        "name": "parse_yaml",
+        "description": "Parse a YAML file and optionally select top-level keys",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      }
+    ],
+    "max_output_tokens": 1200,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "medium"
+    },
+    "parallel_tool_calls": false,
+    "tool_choice": "auto",
+    "previous_response_id": "resp_0c280ac3853e69e80068c97829e000819f8b97816f21f58839"
+  },
+  "response": {
+    "id": "resp_0c280ac3853e69e80068c9782bc7bc819fb6c3627dea55b2b6",
+    "object": "response",
+    "created_at": 1758033964,
+    "status": "completed",
+    "background": false,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 1200,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_0c280ac3853e69e80068c9782ca834819fa8a1cae172bee35b",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "fc_0c280ac3853e69e80068c9782db0d0819fa579d148d53c7f1c",
+        "type": "function_call",
+        "status": "completed",
+        "arguments": "{\"path\":\"skills/skills.yaml\",\"start\":1,\"end\":200}",
+        "call_id": "call_qriDOWySjO4NnzqgccgFEwr3",
+        "name": "read_file"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_0c280ac3853e69e80068c97829e000819f8b97816f21f58839",
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "medium",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tools": [
+      {
+        "type": "function",
+        "description": "List files under the library folder, optionally within a subdirectory",
+        "name": "list_files",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "dir": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "required": [
+            "dir"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "description": "Search for a plain-text query across the library files (basic grep-like)",
+        "name": "search_library",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "globs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "query",
+            "globs"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "description": "Read a file by relative path under library, with optional line range",
+        "name": "read_file",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "start": {
+              "type": "number",
+              "nullable": true
+            },
+            "end": {
+              "type": "number",
+              "nullable": true
+            }
+          },
+          "required": [
+            "path",
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "description": "Parse a YAML file and optionally select top-level keys",
+        "name": "parse_yaml",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "path",
+            "keys"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 6222,
+      "input_tokens_details": {
+        "cached_tokens": 5504
+      },
+      "output_tokens": 95,
+      "output_tokens_details": {
+        "reasoning_tokens": 64
+      },
+      "total_tokens": 6317
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

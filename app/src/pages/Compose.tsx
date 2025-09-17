@@ -122,13 +122,13 @@ export default function Compose() {
       }
       const langPlan = detectLangFromJd(jd)
       const user = buildPlanUserPrompt({ jd, notes, memory: memory || undefined, tone: (settings.planTone || 'guided'), strictBrowse: !!settings.planStrictFirst, lang: langPlan as any })
-      let out = await suggestPlanWithChatGPT({ apiKey: settings.apiKey, systemPrompt: planSystemPrompt, userPrompt: user, model: settings.model || 'gpt-5', onToolCall: (entry)=>console.debug('plan.tool', entry) })
+      let out = await suggestPlanWithChatGPT({ apiKey: settings.apiKey, systemPrompt: planSystemPrompt, userPrompt: user, model: settings.model || 'gpt-5', reasoningEffort: (settings.reasoningPlan || 'medium'), onToolCall: (entry)=>console.debug('plan.tool', entry) })
       // Enforce browse: if no tool calls were used, re-run once with strictBrowse=true
       const usedTools = (out.retrievalLog || []).some(x => x.tool)
       if (!usedTools) {
         const langPlan2 = detectLangFromJd(jd)
         const user2 = buildPlanUserPrompt({ jd, notes, memory: memory || undefined, tone: (settings.planTone || 'guided'), strictBrowse: true, lang: langPlan2 as any })
-        out = await suggestPlanWithChatGPT({ apiKey: settings.apiKey, systemPrompt: planSystemPrompt, userPrompt: user2, model: settings.model || 'gpt-5', onToolCall: (entry)=>console.debug('plan.tool', entry) })
+        out = await suggestPlanWithChatGPT({ apiKey: settings.apiKey, systemPrompt: planSystemPrompt, userPrompt: user2, model: settings.model || 'gpt-5', reasoningEffort: (settings.reasoningPlan || 'medium'), onToolCall: (entry)=>console.debug('plan.tool', entry) })
       }
       const planText = (out.text || '').trim()
       if (planText) {
@@ -255,7 +255,7 @@ export default function Compose() {
           ]
       const angleText = (debug?.angleBridge || '').toString()
       const jdText = jd
-      const out = await generateResumeSummary({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', lang: (lang as any), angleText, jdText, roles, topSkills, exemplars, targetPerPara: 300, maxPerPara: 360, targetCompany: company, targetRole: title })
+      const out = await generateResumeSummary({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', lang: (lang as any), angleText, jdText, roles, topSkills, exemplars, targetPerPara: 300, maxPerPara: 360, targetCompany: company, targetRole: title, reasoningEffort: (settings.reasoningResume || 'medium') })
       if (out?.paragraphs?.[0]) setResumeSummary1(out.paragraphs[0])
       if (out?.paragraphs?.[1]) setResumeSummary2(out.paragraphs[1])
     } catch (e) {
@@ -430,7 +430,7 @@ export default function Compose() {
         setMemory(mem)
       }
       const claimsUser = buildClaimsUserPrompt({ jd, notes, language: undefined, evidence: allowedEvidence, memory: memory || undefined, hasCurrentRole })
-      const claimsOut = await buildClaimsWithChatGPT({ apiKey: settings.apiKey, systemPrompt: claimsSystemPrompt, userPrompt: claimsUser, model: settings.model || 'gpt-5' })
+      const claimsOut = await buildClaimsWithChatGPT({ apiKey: settings.apiKey, systemPrompt: claimsSystemPrompt, userPrompt: claimsUser, model: settings.model || 'gpt-5', reasoningEffort: (settings.reasoningClaims || 'medium') })
       const { validated, violations, perClaimDebug } = validateClaims(claimsOut.claims, allowedEvidence as any, hasCurrentRole)
       setClaims(validated)
       setClaimsModel(claimsOut.modelUsed)
@@ -454,6 +454,7 @@ export default function Compose() {
         userPrompt: composeUser,
         strictMode: !!settings.strictMode,
         model: settings.model || 'gpt-5',
+        reasoningEffort: (settings.reasoningCompose || 'high'),
         onToolCall: (entry) => { console.debug('tool', entry) }
       })
       setComposeModel(out.modelUsed)
@@ -628,7 +629,39 @@ export default function Compose() {
 
   function trimOneLine(s: string, maxChars = 220) {
     const line = (s || '').replace(/\s+/g, ' ').trim()
-    return line.length > maxChars ? line.slice(0, maxChars) : line
+    if (line.length <= maxChars) return line
+    const cut = line.slice(0, maxChars)
+    // Prefer boundary punctuation first (treat clause ends as acceptable): . ? ! ; : — – or spaced dash " - "
+    const boundaries: number[] = []
+    const pushIdx = (idx: number) => { if (idx >= 0) boundaries.push(idx) }
+    pushIdx(cut.lastIndexOf('.'))
+    pushIdx(cut.lastIndexOf('?'))
+    pushIdx(cut.lastIndexOf('!'))
+    pushIdx(cut.lastIndexOf(';'))
+    pushIdx(cut.lastIndexOf(':'))
+    pushIdx(cut.lastIndexOf('—'))
+    pushIdx(cut.lastIndexOf('–'))
+    // spaced dash boundary
+    pushIdx(cut.lastIndexOf(' - '))
+    const lastBoundary = boundaries.length ? Math.max(...boundaries) : -1
+    if (lastBoundary >= Math.floor(maxChars * 0.6)) {
+      let out = cut.slice(0, lastBoundary + 1).trim()
+      // Normalize clause enders ; : — – to a period for consistency
+      if (/[;:—–]$/.test(out)) out = out.replace(/[;:—–]+$/,'').trim() + '.'
+      // If it ends with spaced dash marker
+      if (/ - $/.test(out)) out = out.replace(/ - $/,'').trim() + '.'
+      return out
+    }
+    // Fallback: trim to last space, avoid dangling stopwords, then add period
+    let end = cut.lastIndexOf(' ')
+    if (end < 0) return cut // hard cut fallback
+    let out = cut.slice(0, end).trim()
+    const stop = new Set(['the','a','an','and','or','to','of','for','with','by','from','into','across','in','on','at','as','new','their','our','my'])
+    const tokens = out.split(' ')
+    while (tokens.length > 0 && stop.has(tokens[tokens.length - 1].toLowerCase())) tokens.pop()
+    out = tokens.join(' ').trim()
+    if (!/[.!?]$/.test(out)) out = out + '.'
+    return out
   }
 
   function pickDisplayTitle(data: any, lang: 'en'|'da'): string {
@@ -653,6 +686,10 @@ export default function Compose() {
       setBusyResumeExport(true)
       const lang = resumeLang === 'auto' ? detectLangFromJd(jd) : resumeLang
       const cvLabel = 'CURRICULUM VITAE'
+      // Capture raw generations explicitly for debug (avoid relying on async state)
+      let skillsRawGenerated: string[] | null = null
+      let strengthsRawGenerated: { icon: string; title: string; description: string }[] | null = null
+      let strengthsValidator: any[] | null = null
 
       // Contact + identity
       const identity = {
@@ -735,7 +772,9 @@ export default function Compose() {
           })()
           const roles = curated.map(c => ({ employer: c.employer, facts: factsByOrg[c.employer] || '' }))
           const exemplars = curated.map(c => ({ employer: c.employer, example: defaultDesc[c.employer] || '' }))
-          llmLines = await generateResumeExperienceLines({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', lang: (lang as any), angleText, roles, exemplars, maxChars: 235 })
+          const isG5 = String(settings.model || 'gpt-5').toLowerCase().startsWith('gpt-5')
+          // Bias GPT‑5 to 225 to leave room for boundary trimming; keep 235 for 4o
+          llmLines = await generateResumeExperienceLines({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', lang: (lang as any), angleText, roles, exemplars, maxChars: isG5 ? 225 : 235, reasoningEffort: (settings.reasoningResume || 'medium') })
         }
       } catch (e) {
         console.warn('Resume LLM lines failed, using defaults', e)
@@ -759,6 +798,12 @@ export default function Compose() {
           const overlap = oov.filter(t => jdTokens.has(t) && t.length > 3 && !stop.has(t))
           const tooMuchLeak = overlap.length > 3
           if (tooMuchLeak) desc = defaultDesc[employer] || desc
+          // Additional guard: require minimal overlap with facts and forbid refusal/generic placeholders
+          const contentOverlap = genTokens.filter(t => factsTokens.has(t) && t.length > 3).length
+          const forbidden = /\b(no\s+(available\s+)?facts|no\s+facts|not\s+available|cannot\s+summariz|n\/?a|no\s+data)\b/i
+          if (contentOverlap < 2 || forbidden.test(desc)) {
+            desc = defaultDesc[employer] || (contentOverlap < 2 ? (factsByOrg[employer] || '') : desc)
+          }
         }
         return { employer, title: item.title, period: item.period, description: desc }
       })
@@ -800,23 +845,28 @@ export default function Compose() {
       try {
         const settings = JSON.parse(localStorage.getItem('settings') || '{}')
         if (settings.apiKey) {
-          const sk = await generateResumeSkills({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', lang: (lang as any), jdText: jd, angleText: (debug?.angleBridge||'').toString(), candidates: skillsCandidates, count: 7, maxCharsPerBullet: 75 })
+          const sk = await generateResumeSkills({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', lang: (lang as any), jdText: jd, angleText: (debug?.angleBridge||'').toString(), candidates: skillsCandidates, count: 7, maxCharsPerBullet: 75, reasoningEffort: (settings.reasoningResume || 'medium') })
           if (Array.isArray(sk) && sk.length === 7) {
             // Lexical check: ensure generated bullets don't introduce JD-only qualifiers outside candidates
             const candLex = new Set<string>()
             skillsCandidates.forEach(s => tokenize(s).forEach(t => candLex.add(t)))
             const stop = new Set<string>(['and','the','with','from','for','that','this','into','across','over','under','also','plus','using','while','among','their','there','these','those','within','without','about','above','below'])
             const safe = new Set<string>(['improve','improves','improving','raise','raising','clarity','consistent','consistency','handoffs','handoff','outcomes','quality','delivery','alignment','aligned','structure','structured','focus','focused'])
+            // Expand safe lexicon for GPT‑5 paraphrases (JD‑aware, resume‑neutral)
+            const isG5 = String(settings.model || 'gpt-5').toLowerCase().startsWith('gpt-5')
+            if (isG5) ['systems','workflows','dependencies','ownership','scaling','operations','teams','channels','markets','visibility','progress','integrated','integration','cohesive','cross','cross-organization','cross‑organization','across'].forEach(t => safe.add(t))
+            const leakThreshold = isG5 ? 9 : 5
             const filtered = sk.map((b, idx) => {
               const toks = tokenize(b)
               const extra = toks.filter(t => !candLex.has(t))
               const overlap = extra.filter(t => jdTokens.has(t) && !factsLexicon.has(t) && t.length > 3 && !stop.has(t) && !safe.has(t))
-              const tooMuchLeak = overlap.length > 3
+              const tooMuchLeak = overlap.length > leakThreshold
               return tooMuchLeak ? skillsCandidates[idx] : b
             })
             skills = filtered
             // Save raw vs final for debug
             setDebug(prev => ({ ...(prev||{}), skills_raw_generated: sk }))
+            skillsRawGenerated = sk
           }
         }
       } catch (e) { console.warn('Skills generation failed; using defaults', e) }
@@ -850,25 +900,36 @@ export default function Compose() {
                 description: (strengthsEdits?.[i]?.description || e.description)
               }))
             : exBase
-          const gen = await generateResumeStrengths({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', lang: (lang as any), jdText: jd, angleText: (debug?.angleBridge||'').toString(), themes, exemplars: exUsed, maxDescChars: 140 })
+          const gen = await generateResumeStrengths({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', lang: (lang as any), jdText: jd, angleText: (debug?.angleBridge||'').toString(), themes, exemplars: exUsed, maxDescChars: 140, reasoningEffort: (settings.reasoningResume || 'medium') })
           if (Array.isArray(gen) && gen.length === 3) {
-            // Lexical check: per entry against exemplar/theme and library lexicon
-            const exLex = ex.map(e => new Set<string>(tokenize(`${e.title} ${e.description}`)))
+            // Tolerant lexical check: allow JD-aware but resume-neutral microcopy
+            const exLex = exUsed.map(e => new Set<string>(tokenize(`${e.title} ${e.description}`)))
             const stop = new Set<string>(['and','the','with','from','for','that','this','into','across','over','under','also','plus','using','while','among','their','there','these','those','within','without','about','above','below'])
-            const safe = new Set<string>(['clarity','consistent','consistency','handoffs','handoff','outcomes','quality','delivery','alignment','aligned','structure','structured','user','users','focus','focused'])
+            const baseSafe = ['clarity','consistent','consistency','handoffs','handoff','outcomes','quality','delivery','alignment','aligned','structure','structured','user','users','focus','focused']
+            const isG5 = String(settings.model || 'gpt-5').toLowerCase().startsWith('gpt-5')
+            const safe = new Set<string>(baseSafe)
+            if (isG5) ['systems','system','workflows','workflow','dependencies','dependency','ownership','own','owning','scaling','scale','operations','operation','teams','team','channels','channel','markets','market','visibility','visible','progress','integrated','integration','integrate','cohesive','cohere','cross','cross-organization','cross‑organization','across','modernize','modernization','platform','program','programs','inclusive','diverse','audiences','audience','communication','communicate','communicating'].forEach(t => safe.add(t))
+            const jdNorm = new Set<string>(normalizeTokens(Array.from(jdTokens)))
+            const leakRatioThreshold = isG5 ? 0.38 : 0.20
+            const leakCountThreshold = isG5 ? 10 : 3
+            const strengthsDecisions: { index:number; title:string; description:string; tokens_total:number; extra_tokens:string[]; jd_overlap:string[]; ratio:number; accepted:boolean; reason:string }[] = []
             strengths = gen.map((g, i) => {
               const lex = new Set<string>()
-              tokenize(themes[i].theme).forEach(t => lex.add(t))
-              exLex[i].forEach(t => lex.add(t))
-              factsLexicon.forEach(t => lex.add(t))
-              const toksT = tokenize(g.title)
-              const toksD = tokenize(g.description)
-              const extra = [...toksT, ...toksD].filter(t => !lex.has(t))
-              const overlap = extra.filter(t => jdTokens.has(t) && t.length > 3 && !stop.has(t) && !safe.has(t))
-              const tooMuchLeak = overlap.length > 3
+              tokenize(themes[i].theme).forEach(t => lex.add(normalizeToken(t)))
+              exLex[i].forEach(t => lex.add(normalizeToken(t)))
+              factsLexicon.forEach(t => lex.add(normalizeToken(t)))
+              const toks = normalizeTokens([...tokenize(g.title), ...tokenize(g.description)])
+              const extra = toks.filter(t => !lex.has(t))
+              const overlap = extra.filter(t => jdNorm.has(t) && t.length > 2 && !stop.has(t) && !safe.has(t))
+              const hasDigits = /\d/.test(g.title + ' ' + g.description)
+              const ratio = overlap.length / Math.max(1, toks.length)
+              const tooMuchLeak = hasDigits || overlap.length > leakCountThreshold || ratio > leakRatioThreshold
+              strengthsDecisions.push({ index: i, title: g.title, description: g.description, tokens_total: toks.length, extra_tokens: extra.slice(0,20), jd_overlap: overlap.slice(0,20), ratio: Number(ratio.toFixed(3)), accepted: !tooMuchLeak, reason: tooMuchLeak ? (hasDigits ? 'digits' : (overlap.length > leakCountThreshold ? 'count' : 'ratio')) : 'ok' })
               return tooMuchLeak ? strengthsDefault[i] : g
             })
-            setDebug(prev => ({ ...(prev||{}), strengths_raw_generated: gen }))
+            setDebug(prev => ({ ...(prev||{}), strengths_raw_generated: gen, strengths_validator: strengthsDecisions }))
+            strengthsValidator = strengthsDecisions
+            strengthsRawGenerated = gen
           }
         }
       } catch (e) { console.warn('Strengths generation failed; using defaults', e) }
@@ -904,12 +965,13 @@ export default function Compose() {
         }),
         skills: {
           candidates: skillsCandidates,
-          generated_raw: (debug as any)?.skills_raw_generated || null,
+          generated_raw: skillsRawGenerated || (debug as any)?.skills_raw_generated || null,
           final_used: skills,
           oov_terms: skills.map(b=> tokenize(b).filter(t=> !new Set<string>(skillsCandidates.flatMap(s=> tokenize(s))).has(t) && jdTokens.has(t)).slice(0,10))
         },
         strengths: {
-          generated_raw: (debug as any)?.strengths_raw_generated || null,
+          generated_raw: strengthsRawGenerated || (debug as any)?.strengths_raw_generated || null,
+          validator: strengthsValidator || (debug as any)?.strengths_validator || null,
           final_used: strengths
         }
       }
@@ -981,7 +1043,7 @@ export default function Compose() {
     setBusyAction('sanitize')
     try {
       const settings = JSON.parse(localStorage.getItem('settings') || '{}')
-      let rewritten = await sanitizeDraftWithChatGPT({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', draft, claims })
+      let rewritten = await sanitizeDraftWithChatGPT({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', draft, claims, reasoningEffort: (settings.reasoningSanitize || 'minimal') })
       // Local light sanitizer: avoid disallowed word "honed"
       rewritten = rewritten.replace(/\bhoned\b/gi, 'developed')
       setDraft(rewritten)
@@ -1006,7 +1068,7 @@ export default function Compose() {
     setBusyAction('refine')
     try {
       const settings = JSON.parse(localStorage.getItem('settings') || '{}')
-      const rewritten = await refineDraftWithChatGPT({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', draft, claims: claims || [], instruction: refineText || '' })
+      const rewritten = await refineDraftWithChatGPT({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', draft, claims: claims || [], instruction: refineText || '', reasoningEffort: (settings.reasoningSanitize || 'minimal') })
       setDraft(rewritten)
       setMessages(m => [...m, { role:'assistant', content: 'Refined draft applied.' }])
     } catch (e:any) {

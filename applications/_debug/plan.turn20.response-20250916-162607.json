@@ -1,0 +1,275 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "type": "function_call_output",
+        "call_id": "call_ZWoHroqmwcflgrjj7bUwPROy",
+        "output": "id: \"ai-analyst\"\ntitle: \"The AI-Analyst\"\nportfolio_link: \"lukalike.com/ai-analyst.html\"\ndescription: \"Automated, end-to-end financial analysis system using Google Apps Script and AI, with a gamified web UI.\"\ncategory: \"tech\"\nimage: \"/media/ai-analyst/transition-ai-analyst-3.gif\"\ntags: [\"Full-Stack Dev\", \"AI/LLM\", \"Data Viz\"]\naccent: \"#34A853\"\ninsight: |\n  Stakeholders needed faster, consistent reporting; manual spreadsheet steps created handoffs and delays.\nsolution: |\n  Automates data aggregation, AI scoring and narrative synthesis, and dual-writes to Sheets and Firestore;\n  scheduled outputs feed a shareable dashboard to reduce back-and-forth and improve clarity for stakeholders.\nsources:\n  - path: Data-inputs/Projects-and-work-experience/projects-data.js"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "name": "list_files",
+        "description": "List files under the library folder, optionally within a subdirectory",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "dir": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "required": []
+        }
+      },
+      {
+        "type": "function",
+        "name": "search_library",
+        "description": "Search for a plain-text query across the library files (basic grep-like)",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "globs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      {
+        "type": "function",
+        "name": "read_file",
+        "description": "Read a file by relative path under library, with optional line range",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "start": {
+              "type": "number",
+              "nullable": true
+            },
+            "end": {
+              "type": "number",
+              "nullable": true
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      },
+      {
+        "type": "function",
+        "name": "parse_yaml",
+        "description": "Parse a YAML file and optionally select top-level keys",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      }
+    ],
+    "max_output_tokens": 1200,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "medium"
+    },
+    "parallel_tool_calls": false,
+    "tool_choice": "auto",
+    "previous_response_id": "resp_06ebbaece2be6eea0068c97372687081948b14aa4123e779c9"
+  },
+  "response": {
+    "id": "resp_06ebbaece2be6eea0068c9737c90288194b0f9af4330400fd4",
+    "object": "response",
+    "created_at": 1758032764,
+    "status": "completed",
+    "background": false,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 1200,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_06ebbaece2be6eea0068c9737da2948194b3de7c1a788e54dd",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "fc_06ebbaece2be6eea0068c9737e3840819491d3c378b9c0baa8",
+        "type": "function_call",
+        "status": "completed",
+        "arguments": "{\"path\":\"projects/hoa-ai-responder.yaml\",\"start\":1,\"end\":200}",
+        "call_id": "call_7XBW7kObSkj1Av2SAhRAHQab",
+        "name": "read_file"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_06ebbaece2be6eea0068c97372687081948b14aa4123e779c9",
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "medium",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tools": [
+      {
+        "type": "function",
+        "description": "List files under the library folder, optionally within a subdirectory",
+        "name": "list_files",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "dir": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "required": [
+            "dir"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "description": "Search for a plain-text query across the library files (basic grep-like)",
+        "name": "search_library",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "globs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "query",
+            "globs"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "description": "Read a file by relative path under library, with optional line range",
+        "name": "read_file",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "start": {
+              "type": "number",
+              "nullable": true
+            },
+            "end": {
+              "type": "number",
+              "nullable": true
+            }
+          },
+          "required": [
+            "path",
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "description": "Parse a YAML file and optionally select top-level keys",
+        "name": "parse_yaml",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "path",
+            "keys"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 8948,
+      "input_tokens_details": {
+        "cached_tokens": 8704
+      },
+      "output_tokens": 34,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 8982
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

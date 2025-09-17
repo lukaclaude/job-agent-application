@@ -1,0 +1,98 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Output the plan now as plain text bullets. No JSON. Do not mention tools or tool access. Do not mention limitations. Just write the bullets."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 1200,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "low"
+    },
+    "reasoning": {
+      "effort": "low"
+    },
+    "tool_choice": "none",
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_048462b492a167220068ca5d3e8e18819c8d768a345083fd29"
+  },
+  "response": {
+    "id": "resp_048462b492a167220068ca5d57b030819c94babff50149667d",
+    "object": "response",
+    "created_at": 1758092632,
+    "status": "completed",
+    "background": false,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 1200,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_048462b492a167220068ca5d5925e4819caf616e06c61beb2f",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "msg_048462b492a167220068ca5d706370819ca2c3abefa8fe4db8",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "- Hit these JD priorities head-on: lead digital transformation of a legacy, siloed suite into an integrated, scalable platform; drive UI modernization tied to measurable business value; co-own roadmap/backlog with clear value-based prioritization; ensure architectural alignment with CTO direction; execute with cross-functional stakeholders across DK/NO/SE in Danish and English.\n- Showcase my enterprise change leadership: planned and implemented complex IT changes, aligned business goals with tech constraints, and ensured on-time delivery with KPI reporting and risk management (experience/novo-nordisk-it_change-manager.yaml).\n- Prove measurable impact: reduced change implementation time by 30% and established a reusable change framework (achievements/nnit_change_efficiency.yaml).\n- Demonstrate complex integration delivery: coordinated the Rejsekort system integration for DSB with precise planning to maintain service continuity (achievements/nnit_rejsekort_integration.yaml).\n- Underscore cross-country, cross-functional execution: coordinated teams across Denmark, Prague, China, and led a department migration from Aarhus to Dublin—building knowledge bases and ensuring continuity (experience/novo-nordisk-it_change-manager.yaml; achievements/ibm_migration_aarhus_dublin.yaml).\n- Connect to user-centric modernization: built and improved digital experiences and workflows end-to-end (projects/ai-analyst.yaml; projects/hoa-ai-responder.yaml; experience/cafe-sofa1_content-web-developer.yaml) to show I translate opportunities into usable, high-impact solutions.\n- Reinforce customer/operations partnership: led customer support and quality, cut response time by 40%, and acted as primary liaison between customers, internal teams, and partners—evidence of value-first prioritization and stakeholder trust (experience/admire_quality-coordinator_customer-service-lead.yaml; achievements/admire_response_time.yaml).\n- Language and regional fit: highlight Danish/English fluency and comfort operating across Scandinavian contexts (wants/wants.yaml).\n\n- Idea (differentiator): propose a lightweight decision framework plus a simple dashboard (inspired by projects/ai-analyst.yaml) to quantify value and reduce handoffs—turn backlog triage and stakeholder alignment into a repeatable, data-backed ritual.\n\n- Cautions:\n  - Avoid explicit claims of formal “Agile/Scrum/Jira/Confluence” expertise unless I can tie them to documented experience; frame as structured prioritization, cadence, and delivery discipline.\n  - Don’t imply staffing/recruitment domain expertise; focus on enterprise change, integration, and user-centered modernization that transfers cleanly to workforce solutions."
+          }
+        ],
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_048462b492a167220068ca5d3e8e18819c8d768a345083fd29",
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "low",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "low"
+    },
+    "tool_choice": "none",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 11822,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 978,
+      "output_tokens_details": {
+        "reasoning_tokens": 448
+      },
+      "total_tokens": 12800
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

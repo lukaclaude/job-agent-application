@@ -1,0 +1,84 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Output the plan now as plain text bullets. No JSON."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 600,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "medium"
+    },
+    "tool_choice": "none",
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_0c36c1e5217bd3f10068c972f5cbb88196b45e7bc2cd9fb5fa"
+  },
+  "response": {
+    "id": "resp_0c36c1e5217bd3f10068c9731477a4819691b02b8b6b23c50f",
+    "object": "response",
+    "created_at": 1758032661,
+    "status": "completed",
+    "background": false,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 600,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_0c36c1e5217bd3f10068c97315ea2c8196808177e44069726e",
+        "type": "reasoning",
+        "summary": []
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_0c36c1e5217bd3f10068c972f5cbb88196b45e7bc2cd9fb5fa",
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "medium",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "none",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 7516,
+      "input_tokens_details": {
+        "cached_tokens": 1536
+      },
+      "output_tokens": 576,
+      "output_tokens_details": {
+        "reasoning_tokens": 576
+      },
+      "total_tokens": 8092
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

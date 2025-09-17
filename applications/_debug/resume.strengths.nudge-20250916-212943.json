@@ -1,0 +1,106 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "system",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "You write resume Strengths entries (Traditional). Constraints:\n- Output JSON array of objects: {icon, title, description}. Keep the same order as the provided themes.\n- Title: 4–6 words; Sentence case.\n- Description: one sentence; <= 140 characters; English.\n- Icon themes:\n  i-puzzle = structure, delivery, operations, problem-solving.\n  i-ai = applied AI/LLMs, automation, rapid prototyping.\n  i-heart = human-centered clarity, accessibility, communication.\n- JD-aware emphasis within each theme; resume-neutral wording.\n- Facts-neutral microcopy (no new metrics/tools/org names).\n- No first person; no em dashes; avoid buzzwords.\n- Novelty: do not copy exemplar sentences; paraphrase."
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "JD focus (do not copy):\nEn­gage­ment Manager - Pharma/Medtech At Capgemini Engineering, the world leader in engineering services, we bring together a global team of engineers, scientists, and architects to help the world’s most innovative companies unleash their potential. From autonomous cars to life-saving robots, our digital and software technology experts think outside the box as they provide unique R&D and engineering services across all industries. Join us for a career full of opportunities. Where you can make a difference. Where no two days are the same. Your role As an Engagement Manager - Pharma/ MedTech you\n\nAngle hint (do not copy):\n\n\nThemes (keep order):\n{ icon: i-puzzle, theme: Structure, delivery, problem-solving }\n{ icon: i-ai, theme: Applied AI/LLMs, automation }\n{ icon: i-heart, theme: Clear, human-centered communication }\n\nExemplars (style only, do not copy):\n{ icon: i-puzzle, title: Technology-driven problem-solving, description: Adept at translating user needs into effective, data-informed solutions and aligning cross-functional stakeholders. }\n{ icon: i-ai, title: Applied AI literacy, description: Hands-on experience applying LLMs and automation to accelerate research, delivery, and experimentation. }\n{ icon: i-heart, title: Humanizing technology, description: A focus on clarity and accessibility so systems and content serve both user experience and business outcomes. }\n\nReturn JSON array of {icon,title,description}."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 1200,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "low"
+    },
+    "tool_choice": "none",
+    "parallel_tool_calls": false
+  },
+  "response": {
+    "id": "resp_06e7fd0aa7adb0750068c9ba9b2f048196af42220bb0fcd3e2",
+    "object": "response",
+    "created_at": 1758050971,
+    "status": "completed",
+    "background": false,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 1200,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_06e7fd0aa7adb0750068c9ba9ba2d48196917a8a87aded7c65",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "msg_06e7fd0aa7adb0750068c9baa636908196abfec9f95949aa36",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "[\n  {\n    \"icon\": \"i-puzzle\",\n    \"title\": \"Structured delivery and issue resolution\",\n    \"description\": \"Guides pharma and medtech programs end to end, aligning teams, managing risk, and clearing delivery blockers.\"\n  },\n  {\n    \"icon\": \"i-ai\",\n    \"title\": \"Practical AI and automation\",\n    \"description\": \"Applies LLMs and automation to speed research, quality review, and delivery while respecting regulated constraints.\"\n  },\n  {\n    \"icon\": \"i-heart\",\n    \"title\": \"Clear, stakeholder-centered communication across teams\",\n    \"description\": \"Conveys technical and clinical needs in plain language, aligning clients and teams around safety, quality, and outcomes.\"\n  }\n]"
+          }
+        ],
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "low",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "none",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 471,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 864,
+      "output_tokens_details": {
+        "reasoning_tokens": 704
+      },
+      "total_tokens": 1335
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

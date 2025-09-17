@@ -1,0 +1,275 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "type": "function_call_output",
+        "call_id": "call_Hb56nmWAvMqrqcw5IFnk7B6x",
+        "output": "capability: project_management\numbrella: delivery_operations\nvariants:\n  - context_role: \"Associate Technical Program Manager (LEGO)\"\n    lang: en\n    doc_type: cover_letter\n    rhetorical_move: proof\n    register: balanced\n    facets: [project_management, change_management, stakeholder_alignment]\n    text: |\n      I bring experience from leading a service and support department at Admire and managing complex change initiatives at Novo Nordisk IT. Over a four-year period, I was responsible for planning and coordinating IT infrastructure changes for clients like DSB - projects that required cross-team alignment, stakeholder confidence, and the ability to deliver on time in technically demanding environments.\n    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Associate Technical Program Manager - Lego/Cover Letter - Associate Technical Program Manager with LEGO - Luka Claudewitz.txt\n\n  - context_role: \"Technical Project Lead (Framna)\"\n    lang: en\n    doc_type: cover_letter\n    rhetorical_move: claim\n    register: balanced\n    facets: [project_management, stakeholder_alignment]\n    text: |\n      From leading IT change projects for major clients like Arla and DSB as a Change Manager at NNIT, to aligning stakeholders and managing delivery with a structured mindset.\n    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Technical Project Lead - Framna/Cover Letter - Technical Project Lead - Luka Claudewitz.txt\n\n  - context_role: \"Voice/Chatbot udviklingskonsulent (Københavns Kommune)\"\n    lang: da\n    doc_type: cover_letter\n    rhetorical_move: proof\n    register: balanced\n    facets: [project_management, stakeholder_alignment]\n    text: |\n      Jeg kommer med en solid baggrund i IT-drift og forandringsledelse fra bl.a. Novo Nordisk IT (NNIT) og IBM... hvor klar kommunikation og effektiv interessenthåndtering var helt centralt for succes.\n    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/Dansk/Voice og Chatbot udviklingskonsulent - Københavns Kommune/Ansøgning - Voice- og chatbot udviklingskonsulent - Luka Claudewitz.txt\n\n  - context_role: \"Resume phrasing\"\n    lang: en\n    doc_type: resume\n    rhetorical_move: proof\n    register: formal\n    facets: [project_management]\n    text: \"Ensured timely delivery within deadlines, resources, and requirements. Advanced stakeholder management; adapted solutions to meet both technical and business needs.\"\n    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/AI Superhero - VEO/CV - AI implementation manager - Luka Claudewitz.txt\n\n  - context_role: \"Visuel Kommunikatør (Københavns Kommune)\"\n    lang: da\n    doc_type: resume\n    rhetorical_move: proof\n    register: balanced\n    facets: [project_management, implementation]\n    text: |\n      Projekter bliver eksekveret effektivt og i overensstemmelse med strategiske mål.\n    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/Dansk/Visuel Kommunikatør - Københavns Kommune/Visuel kommunikator - Luka Claudewitz.txt\n\n  - context_role: \"NNIT (CV dansk)\"\n    lang: da\n    doc_type: resume\n    rhetorical_move: proof\n    register: formal\n    facets: [project_management, implementation]\n    text: |\n      Ansvarlig for planlægning og implementering af ændringer på kundernes IT‑systemer.\n    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/Dansk/Visuel Kommunikatør - Københavns Kommune/CV - Luka Claudewitz - 2024 Dansk.txt"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "name": "list_files",
+        "description": "List files under the library folder, optionally within a subdirectory",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "dir": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "required": []
+        }
+      },
+      {
+        "type": "function",
+        "name": "search_library",
+        "description": "Search for a plain-text query across the library files (basic grep-like)",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "globs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      {
+        "type": "function",
+        "name": "read_file",
+        "description": "Read a file by relative path under library, with optional line range",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "start": {
+              "type": "number",
+              "nullable": true
+            },
+            "end": {
+              "type": "number",
+              "nullable": true
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      },
+      {
+        "type": "function",
+        "name": "parse_yaml",
+        "description": "Parse a YAML file and optionally select top-level keys",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      }
+    ],
+    "max_output_tokens": 1200,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "medium"
+    },
+    "parallel_tool_calls": false,
+    "tool_choice": "auto",
+    "previous_response_id": "resp_0c280ac3853e69e80068c978318a48819fa006713883c7bbb2"
+  },
+  "response": {
+    "id": "resp_0c280ac3853e69e80068c978349a38819fb18ee50d57a04e47",
+    "object": "response",
+    "created_at": 1758033972,
+    "status": "completed",
+    "background": false,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 1200,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_0c280ac3853e69e80068c978358b40819f84a8e8e93d5a90ea",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "fc_0c280ac3853e69e80068c97837b868819f89370f2bfbd1627e",
+        "type": "function_call",
+        "status": "completed",
+        "arguments": "{\"path\":\"identity/identity.yaml\",\"start\":1,\"end\":400}",
+        "call_id": "call_C9qbbVcsETf6LW44tuiMZEws",
+        "name": "read_file"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_0c280ac3853e69e80068c978318a48819fa006713883c7bbb2",
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "medium",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tools": [
+      {
+        "type": "function",
+        "description": "List files under the library folder, optionally within a subdirectory",
+        "name": "list_files",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "dir": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "required": [
+            "dir"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "description": "Search for a plain-text query across the library files (basic grep-like)",
+        "name": "search_library",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "globs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "query",
+            "globs"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "description": "Read a file by relative path under library, with optional line range",
+        "name": "read_file",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "start": {
+              "type": "number",
+              "nullable": true
+            },
+            "end": {
+              "type": "number",
+              "nullable": true
+            }
+          },
+          "required": [
+            "path",
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "description": "Parse a YAML file and optionally select top-level keys",
+        "name": "parse_yaml",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "path",
+            "keys"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 9288,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 95,
+      "output_tokens_details": {
+        "reasoning_tokens": 64
+      },
+      "total_tokens": 9383
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

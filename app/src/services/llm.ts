@@ -15,7 +15,7 @@ type ToolDef = {
   }
 }
 
-import { listFiles, searchLibrary, readFile, parseYaml } from './tauri'
+import { listFiles, searchLibrary, readFile, parseYaml, writeRepoFile } from './tauri'
 
 export type ComposeResult = {
   cover_letter_md: string
@@ -28,15 +28,129 @@ export type ComposeResult = {
   warnings: string[]
 }
 
+// -------------------- GPT-5 (Responses API) helpers --------------------
+function isGpt5(model?: string): boolean {
+  return !!model && model.toLowerCase().startsWith('gpt-5')
+}
+
+// Flatten Chat Completions style tools to Responses API tools
+function toResponsesTools(tools: ToolDef[]): any[] {
+  return (tools || []).map(t => {
+    if (t.type === 'function' && (t as any).function) {
+      const fn = (t as any).function
+      return { type: 'function', name: fn.name, description: fn.description, parameters: fn.parameters }
+    }
+    return t as any
+  })
+}
+
+// Build Responses API input from simple role/content strings and appended tool results
+function toResponsesInput(systemText: string, userText: string, appendedToolResults: { call_id: string; output: string }[]): any[] {
+  const input: any[] = [
+    { role: 'system', content: [{ type: 'input_text', text: systemText }] },
+    { role: 'user', content: [{ type: 'input_text', text: userText }] },
+  ]
+  for (const tr of appendedToolResults) {
+    input.push({ type: 'function_call_output', call_id: tr.call_id, output: tr.output })
+  }
+  return input
+}
+
+// Extract plain text from Responses API response
+function extractOutputText(resp: any): string {
+  if (!resp) return ''
+  if (typeof resp.output_text === 'string' && resp.output_text.trim()) return resp.output_text
+  const parts: string[] = []
+  const out = Array.isArray(resp.output) ? resp.output : []
+  for (const item of out) {
+    if (item && Array.isArray(item.content)) {
+      for (const c of item.content) {
+        if (c && typeof c.text === 'string') parts.push(c.text)
+      }
+    }
+  }
+  return parts.join('')
+}
+
+// Find function tool calls in a Responses API response
+function findResponsesToolCalls(resp: any): { name: string; call_id: string; arguments: string }[] {
+  const calls: { name: string; call_id: string; arguments: string }[] = []
+  const out = Array.isArray(resp?.output) ? resp.output : []
+  for (const item of out) {
+    if (!item || typeof item !== 'object') continue
+    const t = String(item.type || '')
+    const looksLikeTool = t.includes('tool_call') || t === 'function_call'
+    const name = item.name
+    const call_id = item.call_id
+    const args = typeof item.arguments === 'string' ? item.arguments : (typeof item.input === 'string' ? item.input : null)
+    if (looksLikeTool && name && call_id && typeof args === 'string') {
+      calls.push({ name, call_id, arguments: args })
+    }
+  }
+  return calls
+}
+
+async function responsesCreate(apiKey: string, payload: any, opts?: { retries?: number; retryDelayMs?: number; tag?: string }): Promise<any> {
+  const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` }
+  const body = JSON.stringify(payload)
+  const retries = Math.max(0, opts?.retries || 0)
+  const delay = Math.max(0, opts?.retryDelayMs ?? 500)
+  let attempt = 0
+  while (true) {
+    try {
+      const resp = await fetch('https://api.openai.com/v1/responses', { method: 'POST', headers, body })
+      if (!resp.ok) {
+        const text = await resp.text()
+        try { await writeDebugCapture('responses.http_error', { status: resp.status, tag: opts?.tag || null, payload, body: text }) } catch {}
+        throw new Error(`OpenAI error ${resp.status}: ${text}`)
+      }
+      const json = await resp.json()
+      return json
+    } catch (e: any) {
+      // Capture fetch/transport exceptions as well
+      try { await writeDebugCapture('responses.http_error', { exception: String(e?.message || e), tag: opts?.tag || null, payload }) } catch {}
+      if (attempt < retries) {
+        attempt++
+        await new Promise(r => setTimeout(r, delay))
+        continue
+      }
+      throw e
+    }
+  }
+}
+
+function nowStamp() {
+  const d = new Date()
+  const pad = (n:number)=> String(n).padStart(2,'0')
+  const yyyy = d.getFullYear()
+  const mm = pad(d.getMonth()+1)
+  const dd = pad(d.getDate())
+  const hh = pad(d.getHours())
+  const mi = pad(d.getMinutes())
+  const ss = pad(d.getSeconds())
+  return `${yyyy}${mm}${dd}-${hh}${mi}${ss}`
+}
+
+async function writeDebugCapture(kind: string, data: any) {
+  try {
+    const stamp = nowStamp()
+    const path = `applications/_debug/${kind}-${stamp}.json`
+    const text = typeof data === 'string' ? data : JSON.stringify(data, null, 2)
+    await writeRepoFile(path, text)
+  } catch (e) { /* swallow */ }
+}
+
 export async function suggestPlanWithChatGPT(params: {
   apiKey: string
   systemPrompt: string
   userPrompt: string
   model?: string
+  reasoningEffort?: 'minimal'|'low'|'medium'|'high'
   onToolCall?: (entry: { name: string; args: any }) => void
 }): Promise<{ text: string; chat: ChatMessage[]; retrievalLog: any[]; modelUsed: string }> {
   const { apiKey, systemPrompt, userPrompt, onToolCall } = params
   let model = params.model || 'gpt-5'
+  const useResponses = isGpt5(model)
   const tools: ToolDef[] = [
     {
       type: 'function',
@@ -76,27 +190,6 @@ export async function suggestPlanWithChatGPT(params: {
   const msgs: ChatMessage[] = [ { role:'system', content: systemPrompt }, { role:'user', content: userPrompt } ]
   const retrievalLog: any[] = []
 
-  async function openaiRoundtrip(messages: ChatMessage[]) {
-    const body = JSON.stringify({ model, messages, tools, tool_choice: 'auto', temperature: 0.8 })
-    let resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body })
-    if (!resp.ok) {
-      const text = await resp.text()
-      if (String(text).toLowerCase().includes('model') || resp.status === 404 || resp.status === 400) {
-        model = 'gpt-4o'
-        const body2 = JSON.stringify({ model, messages, tools, tool_choice: 'auto', temperature: 0.8 })
-        resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body: body2 })
-      }
-      if (!resp.ok) {
-        const text2 = await resp.text()
-        throw new Error(`OpenAI error ${resp.status}: ${text2}`)
-      }
-    }
-    const json = await resp.json()
-    const choice = json.choices?.[0]
-    const out: ChatMessage = { role: choice.message.role, content: choice.message.content, tool_calls: choice.message.tool_calls }
-    return out
-  }
-
   async function dispatchTool(call: ToolCall) {
     const name = call.function.name
     const args = JSON.parse(call.function.arguments || '{}')
@@ -125,6 +218,111 @@ export async function suggestPlanWithChatGPT(params: {
         return JSON.stringify({ error:'unknown_tool' })
     }
   }
+  if (useResponses) {
+    const respTools = toResponsesTools(tools)
+    let previousId: string | undefined
+    let pendingOutputs: { call_id: string; output: string }[] = []
+    let turn = 0
+    while (true) {
+      const input: any[] = []
+      if (!previousId) {
+        input.push({ role: 'system', content: [{ type: 'input_text', text: systemPrompt }] })
+        input.push({ role: 'user', content: [{ type: 'input_text', text: userPrompt }] })
+      }
+      for (const tr of pendingOutputs) input.push({ type: 'function_call_output', call_id: tr.call_id, output: tr.output })
+      const payload: any = { model, input, tools: respTools, max_output_tokens: 1200, text: { format: { type: 'text' }, verbosity: 'medium' as const }, reasoning: { effort: (params.reasoningEffort || 'medium') as any }, parallel_tool_calls: false as const, tool_choice: 'auto' as const }
+      if (previousId) payload.previous_response_id = previousId
+      const json = await responsesCreate(apiKey, payload)
+      await writeDebugCapture(`plan.turn${turn}.response`, { payload, response: json })
+      turn++
+      previousId = json?.id
+      const calls = findResponsesToolCalls(json)
+      if (calls.length > 0) {
+        // Simulate assistant tool_calls message for UI/debug
+        msgs.push({ role: 'assistant', content: '', tool_calls: calls.map(c => ({ id: c.call_id, type: 'function', function: { name: c.name, arguments: c.arguments } })) as any })
+        const newOutputs: { call_id: string; output: string }[] = []
+        for (const c of calls) {
+          let args: any
+          try { args = JSON.parse(c.arguments || '{}') } catch { args = {} }
+          onToolCall?.({ name: c.name, args })
+          let toolResult = ''
+          switch (c.name) {
+            case 'list_files': {
+              const out = await listFiles(args.dir)
+              toolResult = JSON.stringify(out)
+              break
+            }
+            case 'search_library': {
+              const out = await searchLibrary(args.query, args.globs)
+              retrievalLog.push({ tool: c.name, args, n: out.length })
+              toolResult = JSON.stringify(out)
+              break
+            }
+            case 'read_file': {
+              const out = await readFile(args.path, args.start, args.end)
+              retrievalLog.push({ tool: c.name, args, bytes: out.length })
+              toolResult = out
+              break
+            }
+            case 'parse_yaml': {
+              const out = await parseYaml(args.path, args.keys)
+              retrievalLog.push({ tool: c.name, args })
+              toolResult = JSON.stringify(out)
+              break
+            }
+            default: {
+              toolResult = JSON.stringify({ error: 'unknown_tool' })
+            }
+          }
+          newOutputs.push({ call_id: c.call_id, output: toolResult })
+          msgs.push({ role: 'tool', tool_call_id: c.call_id, content: toolResult })
+        }
+        pendingOutputs = newOutputs
+        continue
+      }
+      let text = extractOutputText(json)
+      if (!text) {
+        // One-shot nudge: request final plan explicitly, disable tool calls
+        const input2: any[] = [ { role: 'user', content: [{ type: 'input_text', text: 'Output the plan now as plain text bullets. No JSON. Do not mention tools or tool access. Do not mention limitations. Just write the bullets.' }] } ]
+        const payload2: any = { model, input: input2, max_output_tokens: 1200, text: { format: { type: 'text' }, verbosity: 'low' as const }, reasoning: { effort: 'low' as const }, tool_choice: 'none' as const, parallel_tool_calls: false as const, previous_response_id: previousId }
+        const json2 = await responsesCreate(apiKey, payload2)
+        await writeDebugCapture('plan.final.nudge', { payload: payload2, response: json2 })
+        text = extractOutputText(json2)
+        if (!text) {
+          // Last fallback: minimal effort, low verbosity, tool_choice none
+          const payload3: any = { model, input: input2, max_output_tokens: 1200, text: { format: { type: 'text' }, verbosity: 'low' as const }, reasoning: { effort: 'minimal' as const }, tool_choice: 'none' as const, parallel_tool_calls: false as const, previous_response_id: previousId }
+          const json3 = await responsesCreate(apiKey, payload3)
+          await writeDebugCapture('plan.final.fallback_low', { payload: payload3, response: json3 })
+          text = extractOutputText(json3)
+        }
+      }
+      await writeDebugCapture('plan.final', { text })
+      msgs.push({ role: 'assistant', content: text })
+      return { text, chat: msgs, retrievalLog, modelUsed: model }
+    }
+  }
+
+  // Chat Completions fallback (gpt-4o and others)
+  async function openaiRoundtrip(messages: ChatMessage[]) {
+    const body = JSON.stringify({ model, messages, tools, tool_choice: 'auto', temperature: 0.8 })
+    let resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body })
+    if (!resp.ok) {
+      const text = await resp.text()
+      if (String(text).toLowerCase().includes('model') || resp.status === 404 || resp.status === 400) {
+        model = 'gpt-4o'
+        const body2 = JSON.stringify({ model, messages, tools, tool_choice: 'auto', temperature: 0.8 })
+        resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body: body2 })
+      }
+      if (!resp.ok) {
+        const text2 = await resp.text()
+        throw new Error(`OpenAI error ${resp.status}: ${text2}`)
+      }
+    }
+    const json = await resp.json()
+    const choice = json.choices?.[0]
+    const out: ChatMessage = { role: choice.message.role, content: choice.message.content, tool_calls: choice.message.tool_calls }
+    return out
+  }
 
   while (true) {
     const out = await openaiRoundtrip(msgs)
@@ -149,6 +347,7 @@ export async function sanitizeDraftWithChatGPT(params: {
   model?: string
   draft: string
   claims: any[]
+  reasoningEffort?: 'minimal'|'low'|'medium'|'high'
 }): Promise<string> {
   const { apiKey } = params
   let model = params.model || 'gpt-5'
@@ -167,6 +366,17 @@ Draft:
 ${params.draft}
 """
 Return only the rewritten draft.`
+  if (isGpt5(model)) {
+    const input = [
+      { role: 'system', content: [{ type: 'input_text', text: sys }] },
+      { role: 'user', content: [{ type: 'input_text', text: user }] },
+    ]
+    const payload = { model, input, max_output_tokens: 1200, text: { format: { type: 'text' }, verbosity: 'low' as const }, reasoning: { effort: (params.reasoningEffort || 'minimal') as any } }
+    const json = await responsesCreate(apiKey, payload, { retries: 2, retryDelayMs: 500, tag: 'claims.response.typed' })
+    const content = extractOutputText(json)
+    if (!content) throw new Error('No content returned when sanitizing draft')
+    return content
+  }
   const body = JSON.stringify({ model, messages: [ { role:'system', content: sys }, { role:'user', content: user } ], temperature: 0.2 })
   let resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body })
   if (!resp.ok) {
@@ -193,6 +403,7 @@ export async function refineDraftWithChatGPT(params: {
   draft: string
   claims: any[]
   instruction: string
+  reasoningEffort?: 'minimal'|'low'|'medium'|'high'
 }): Promise<string> {
   const { apiKey, instruction } = params
   let model = params.model || 'gpt-5'
@@ -218,6 +429,17 @@ Draft:
 ${params.draft}
 """
 Return only the rewritten draft.`
+  if (isGpt5(model)) {
+    const input = [
+      { role: 'system', content: [{ type: 'input_text', text: sys }] },
+      { role: 'user', content: [{ type: 'input_text', text: user }] },
+    ]
+    const payload = { model, input, max_output_tokens: 1200, text: { format: { type: 'text' }, verbosity: 'low' as const }, reasoning: { effort: (params.reasoningEffort || 'minimal') as any } }
+    const json = await responsesCreate(apiKey, payload)
+    const content = extractOutputText(json)
+    if (!content) throw new Error('No content returned when refining draft')
+    return content
+  }
   const body = JSON.stringify({ model, messages: [ { role:'system', content: sys }, { role:'user', content: user } ], temperature: 0.3 })
   let resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body })
   if (!resp.ok) {
@@ -243,6 +465,7 @@ export async function buildClaimsWithChatGPT(params: {
   systemPrompt: string
   userPrompt: string
   model?: string
+  reasoningEffort?: 'minimal'|'low'|'medium'|'high'
 }): Promise<{ claims: any[]; chat: ChatMessage[]; modelUsed: string }> {
   const { apiKey, systemPrompt, userPrompt } = params
   let model = params.model || 'gpt-5'
@@ -254,6 +477,166 @@ export async function buildClaimsWithChatGPT(params: {
     { role: 'system', content: systemPrompt },
     { role: 'user', content: userPrompt },
   ]
+  if (isGpt5(model)) {
+    // First attempt: typed content blocks
+    let input: any[] = [
+      { role: 'system', content: [{ type: 'input_text', text: systemPrompt }] },
+      { role: 'user', content: [{ type: 'input_text', text: userPrompt }] },
+    ]
+    let payload: any = { model, input, max_output_tokens: 1200, text: { format: { type: 'text' }, verbosity: 'medium' as const }, reasoning: { effort: (params.reasoningEffort || 'medium') as any } }
+    let json = await responsesCreate(apiKey, payload, { retries: 2, retryDelayMs: 500, tag: 'claims.response.typed' })
+    await writeDebugCapture('claims.response.typed', { input, payload, response: json })
+    let content = extractOutputText(json)
+    if (!content) {
+      const raw = JSON.stringify(json)
+      const m = raw.match(/[\[{][\s\S]*[\]}]/)
+      if (m) content = m[0]
+      // Guard: ensure this looks like claims JSON, otherwise treat as empty
+      if (content && !/\"claim_text\"\s*:/.test(content)) content = ''
+    }
+    // Fallback 1: plain string message content
+    if (!content) {
+      input = [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: userPrompt },
+      ]
+      payload = { model, input, max_output_tokens: 1200, text: { format: { type: 'text' }, verbosity: 'medium' as const }, reasoning: { effort: (params.reasoningEffort || 'medium') as any } }
+      json = await responsesCreate(apiKey, payload, { retries: 0, tag: 'claims.response.plain' })
+      await writeDebugCapture('claims.response.plain', { input, payload, response: json })
+      content = extractOutputText(json)
+      if (!content) {
+        const raw2 = JSON.stringify(json)
+        const m2 = raw2.match(/[\[{][\s\S]*[\]}]/)
+        if (m2) content = m2[0]
+        if (content && !/\"claim_text\"\s*:/.test(content)) content = ''
+      }
+    }
+    // Fallback 2: use instructions + user input string
+    if (!content) {
+      const simplePayload: any = { model, instructions: systemPrompt, input: userPrompt, max_output_tokens: 1200, text: { format: { type: 'text' }, verbosity: 'medium' as const }, reasoning: { effort: (params.reasoningEffort || 'medium') as any } }
+      json = await responsesCreate(apiKey, simplePayload, { retries: 0, tag: 'claims.response.simple' })
+      await writeDebugCapture('claims.response.simple', { payload: simplePayload, response: json })
+      content = extractOutputText(json)
+      if (!content) {
+        const raw3 = JSON.stringify(json)
+        const m3 = raw3.match(/[\[{][\s\S]*[\]}]/)
+        if (m3) content = m3[0]
+        if (content && !/\"claim_text\"\s*:/.test(content)) content = ''
+      }
+    }
+    if (!content) {
+      // Final fallback: reissue typed payload with lower reasoning effort
+      try {
+        const inputLow: any[] = [
+          { role: 'system', content: [{ type: 'input_text', text: systemPrompt }] },
+          { role: 'user', content: [{ type: 'input_text', text: userPrompt }] },
+        ]
+        const payloadLow: any = { model, input: inputLow, max_output_tokens: 1200, text: { format: { type: 'text' }, verbosity: 'medium' as const }, reasoning: { effort: 'low' as const } }
+        const jsonLow = await responsesCreate(apiKey, payloadLow, { retries: 1, retryDelayMs: 400, tag: 'claims.response.typed.low' })
+        await writeDebugCapture('claims.response.typed.low', { input: inputLow, payload: payloadLow, response: jsonLow })
+        content = extractOutputText(jsonLow) || ''
+      } catch {}
+    }
+    if (!content) {
+      // As a last resort, ask the model to return ONLY the JSON array of claims with no prose.
+      try {
+        const nudgeInput: any[] = [
+          { role: 'system', content: [{ type: 'input_text', text: systemPrompt }] },
+          { role: 'user', content: [{ type: 'input_text', text: userPrompt + '\n\nReturn ONLY the JSON array of claims now. No prose, no code fences.' }] },
+        ]
+        const tryNudge = async (effort: 'low'|'minimal') => {
+          const nudgePayload: any = {
+            model,
+            input: nudgeInput,
+            max_output_tokens: 2400,
+            text: { format: { type: 'text' }, verbosity: 'low' as const },
+            reasoning: { effort: effort as any },
+            tool_choice: 'none' as const,
+            parallel_tool_calls: false as const,
+          }
+          const nudgeJson = await responsesCreate(apiKey, nudgePayload, { retries: 2, retryDelayMs: 600, tag: effort === 'low' ? 'claims.response.nudge' : 'claims.response.nudge.low' })
+          await writeDebugCapture(effort === 'low' ? 'claims.response.nudge' : 'claims.response.nudge.low', { input: nudgeInput, payload: nudgePayload, response: nudgeJson })
+          return extractOutputText(nudgeJson) || ''
+        }
+        let nudgeText = await tryNudge('low')
+        if (!nudgeText) nudgeText = await tryNudge('minimal')
+        content = nudgeText
+      } catch (e) {
+        // fall through to empty capture
+      }
+      if (!content) {
+        await writeDebugCapture('claims.response.empty', { note: 'No text extracted', last_response: json })
+        throw new Error('No content returned when building claims')
+      }
+    }
+    function extractJsonText(s: string): string | null {
+      const trimmed = s.trim()
+      const fenceJson = trimmed.match(/```json\s*([\s\S]*?)```/i)
+      if (fenceJson) return fenceJson[1].trim()
+      const fenceAny = trimmed.match(/```\s*([\s\S]*?)```/)
+      if (fenceAny) return fenceAny[1].trim()
+      const startIdx = Math.min(...[trimmed.indexOf('['), trimmed.indexOf('{')].filter(x => x >= 0))
+      const endIdxArr = trimmed.lastIndexOf(']')
+      const endIdxObj = trimmed.lastIndexOf('}')
+      const endIdx = Math.max(endIdxArr, endIdxObj)
+      if (startIdx >= 0 && endIdx > startIdx) return trimmed.slice(startIdx, endIdx + 1)
+      return null
+    }
+    let parsed: any
+    try {
+      parsed = JSON.parse(content)
+    } catch (e) {
+      const extracted = extractJsonText(content)
+      const runNudge = async (): Promise<any> => {
+        const nudgeInput: any[] = [
+          { role: 'system', content: [{ type: 'input_text', text: systemPrompt }] },
+          { role: 'user', content: [{ type: 'input_text', text: userPrompt + '\n\nReturn ONLY the JSON array of claims now. No prose, no code fences.' }] },
+        ]
+        const tryNudge = async (effort: 'low'|'minimal') => {
+          const nudgePayload: any = {
+            model,
+            input: nudgeInput,
+            max_output_tokens: 2400,
+            text: { format: { type: 'text' }, verbosity: 'low' as const },
+            reasoning: { effort: effort as any },
+            tool_choice: 'none' as const,
+            parallel_tool_calls: false as const,
+          }
+          const nudgeJson = await responsesCreate(apiKey, nudgePayload)
+          await writeDebugCapture(effort === 'low' ? 'claims.response.nudge' : 'claims.response.nudge.low', { input: nudgeInput, payload: nudgePayload, response: nudgeJson })
+          const nudgeText = extractOutputText(nudgeJson) || ''
+          const nudgeExtracted = ((): string | null => {
+            const t = (nudgeText || '').trim()
+            const fenceJson = t.match(/```json\s*([\s\S]*?)```/i)
+            if (fenceJson) return fenceJson[1].trim()
+            const fenceAny = t.match(/```\s*([\s\S]*?)```/)
+            if (fenceAny) return fenceAny[1].trim()
+            const startIdx = Math.min(...[t.indexOf('['), t.indexOf('{')].filter(x => x >= 0))
+            const endIdx = Math.max(t.lastIndexOf(']'), t.lastIndexOf('}'))
+            if (startIdx >= 0 && endIdx > startIdx) return t.slice(startIdx, endIdx + 1)
+            return null
+          })()
+          if (!nudgeExtracted) throw new Error('nudge-empty')
+          return JSON.parse(nudgeExtracted)
+        }
+        try { return await tryNudge('low') } catch { return await tryNudge('minimal') }
+      }
+      if (!extracted) {
+        // No extractable JSON block — likely truncated. Run the nudge path.
+        parsed = await runNudge()
+      } else {
+        try { parsed = JSON.parse(extracted) } catch (e2) {
+          // Extracted JSON still unparseable — run the nudge path.
+          parsed = await runNudge()
+        }
+      }
+    }
+    if (!Array.isArray(parsed)) {
+      if (parsed && Array.isArray(parsed.claims)) parsed = parsed.claims
+      else throw new Error('Claims JSON invalid: expected array of claims')
+    }
+    return { claims: parsed, chat: messages.concat([{ role: 'assistant', content }]), modelUsed: model }
+  }
   const body = JSON.stringify({ model, messages, temperature: 0.4 })
   let resp = await fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', headers, body })
   if (!resp.ok) {
@@ -311,10 +694,12 @@ export async function composeWithChatGPT(params: {
   userPrompt: string
   strictMode: boolean
   model?: string
+  reasoningEffort?: 'minimal'|'low'|'medium'|'high'
   onToolCall?: (entry: { name: string; args: any }) => void
 }): Promise<{ result: ComposeResult; chat: ChatMessage[]; retrievalLog: any[]; modelUsed: string }> {
   const { apiKey, systemPrompt, userPrompt, strictMode, onToolCall } = params
   let model = params.model || 'gpt-5'
+  const useResponses = isGpt5(model)
   const tools: ToolDef[] = [
     {
       type: 'function',
@@ -361,6 +746,182 @@ export async function composeWithChatGPT(params: {
   ]
 
   const retrievalLog: any[] = []
+
+  if (useResponses) {
+    const respTools = toResponsesTools(tools)
+    const msgs: ChatMessage[] = [ { role:'system', content: systemPrompt }, { role:'user', content: userPrompt } ]
+    let previousId: string | undefined
+    let pendingOutputs: { call_id: string; output: string }[] = []
+    let turn = 0
+    while (true) {
+      const input: any[] = []
+      if (!previousId) {
+        input.push({ role: 'system', content: [{ type: 'input_text', text: systemPrompt }] })
+        input.push({ role: 'user', content: [{ type: 'input_text', text: userPrompt }] })
+      }
+      for (const tr of pendingOutputs) input.push({ type: 'function_call_output', call_id: tr.call_id, output: tr.output })
+      const payload: any = { model, input, tools: respTools, max_output_tokens: strictMode ? 1600 : 2000, text: { format: { type: 'text' }, verbosity: 'medium' as const }, reasoning: { effort: (params.reasoningEffort || 'high') as any }, parallel_tool_calls: false as const, tool_choice: 'auto' as const }
+      if (previousId) payload.previous_response_id = previousId
+      const json = await responsesCreate(apiKey, payload, { retries: previousId ? 0 : 2, retryDelayMs: 500, tag: `compose.turn${turn}` })
+      await writeDebugCapture(`compose.turn${turn}.response`, { payload, response: json })
+      turn++
+      previousId = json?.id
+      const calls = findResponsesToolCalls(json)
+      if (calls.length > 0) {
+        msgs.push({ role: 'assistant', content: '', tool_calls: calls.map(c => ({ id: c.call_id, type: 'function', function: { name: c.name, arguments: c.arguments } })) as any })
+        const newOutputs: { call_id: string; output: string }[] = []
+        for (const c of calls) {
+          let args: any
+          try { args = JSON.parse(c.arguments || '{}') } catch { args = {} }
+          onToolCall?.({ name: c.name, args })
+          let toolResult = ''
+          switch (c.name) {
+            case 'list_files': {
+              const out = await listFiles(args.dir)
+              toolResult = JSON.stringify(out)
+              break
+            }
+            case 'search_library': {
+              const out = await searchLibrary(args.query, args.globs)
+              retrievalLog.push({ tool: c.name, args, n: out.length })
+              toolResult = JSON.stringify(out)
+              break
+            }
+            case 'read_file': {
+              const out = await readFile(args.path, args.start, args.end)
+              retrievalLog.push({ tool: c.name, args, bytes: out.length })
+              toolResult = out
+              break
+            }
+            case 'parse_yaml': {
+              const out = await parseYaml(args.path, args.keys)
+              retrievalLog.push({ tool: c.name, args })
+              toolResult = JSON.stringify(out)
+              break
+            }
+            default: {
+              toolResult = JSON.stringify({ error: 'unknown_tool' })
+            }
+          }
+          newOutputs.push({ call_id: c.call_id, output: toolResult })
+          msgs.push({ role: 'tool', tool_call_id: c.call_id, content: toolResult })
+        }
+        pendingOutputs = newOutputs
+        continue
+      }
+      let text = extractOutputText(json)
+      function extractJsonText(s: string): string | null {
+        const trimmed = (s || '').trim()
+        const fenceJson = trimmed.match(/```json\s*([\s\S]*?)```/i)
+        if (fenceJson) return fenceJson[1].trim()
+        const fenceAny = trimmed.match(/```\s*([\s\S]*?)```/)
+        if (fenceAny) return fenceAny[1].trim()
+        const startIdx = Math.min(...[trimmed.indexOf('{')].filter(x => x >= 0))
+        const endIdx = trimmed.lastIndexOf('}')
+        if (startIdx >= 0 && endIdx > startIdx) return trimmed.slice(startIdx, endIdx + 1)
+        return null
+      }
+      // If no visible text (reasoning-only), nudge a no-tools finalization at lower effort to elicit the JSON
+      if (!text) {
+        const input2: any[] = [
+          {
+            role: 'user',
+            content: [
+              {
+                type: 'input_text',
+                text:
+                  'Return only the final JSON object per the contract (keys: "cover_letter_md", "evidence_map", "warnings"). No commentary, no tool mentions.',
+              },
+            ],
+          },
+        ]
+        const payload2: any = {
+          model,
+          input: input2,
+          max_output_tokens: strictMode ? 3600 : 4200,
+          text: { format: { type: 'text' }, verbosity: 'medium' as const },
+          reasoning: { effort: 'low' as const },
+          tool_choice: 'none' as const,
+          parallel_tool_calls: false as const,
+          previous_response_id: previousId,
+        }
+        const json2 = await responsesCreate(apiKey, payload2, { retries: 2, retryDelayMs: 600, tag: 'compose.final.nudge' })
+        await writeDebugCapture('compose.final.nudge', { payload: payload2, response: json2 })
+        text = extractOutputText(json2)
+        if (!text) {
+          const payload3: any = {
+            model,
+            input: input2,
+            max_output_tokens: strictMode ? 3800 : 4500,
+            text: { format: { type: 'text' }, verbosity: 'medium' as const },
+            reasoning: { effort: 'minimal' as const },
+            tool_choice: 'none' as const,
+            parallel_tool_calls: false as const,
+            previous_response_id: previousId,
+          }
+          const json3 = await responsesCreate(apiKey, payload3, { retries: 2, retryDelayMs: 700, tag: 'compose.final.fallback_low' })
+          await writeDebugCapture('compose.final.fallback_low', { payload: payload3, response: json3 })
+          text = extractOutputText(json3)
+        }
+      }
+      let parsed: ComposeResult
+      try {
+        parsed = JSON.parse(text)
+      } catch {
+        const extracted = extractJsonText(text)
+        if (!extracted) {
+          // Likely truncation; attempt a minimal-effort parse retry with larger cap
+          const retryPayload: any = {
+            model,
+            input: input2,
+            max_output_tokens: strictMode ? 3800 : 4500,
+            text: { format: { type: 'text' }, verbosity: 'medium' as const },
+            reasoning: { effort: 'minimal' as const },
+            tool_choice: 'none' as const,
+            parallel_tool_calls: false as const,
+            previous_response_id: previousId,
+          }
+          const retryJson = await responsesCreate(apiKey, retryPayload, { retries: 2, retryDelayMs: 800, tag: 'compose.final.parse_retry' })
+          await writeDebugCapture('compose.final.parse_retry', { payload: retryPayload, response: retryJson })
+          const retryText = extractOutputText(retryJson)
+          const retryExtracted = extractJsonText(retryText || '')
+          if (!retryExtracted) {
+            console.error('Compose (Responses) raw content:', text)
+            throw new Error('Model did not return valid JSON. Raw preview: ' + (text || '').slice(0, 200))
+          }
+          parsed = JSON.parse(retryExtracted)
+        } else {
+          try {
+            parsed = JSON.parse(extracted)
+          } catch {
+            // As above, try a minimal-effort parse retry
+            const retryPayload: any = {
+              model,
+              input: input2,
+              max_output_tokens: strictMode ? 3800 : 4500,
+              text: { format: { type: 'text' }, verbosity: 'medium' as const },
+              reasoning: { effort: 'minimal' as const },
+              tool_choice: 'none' as const,
+              parallel_tool_calls: false as const,
+              previous_response_id: previousId,
+            }
+            const retryJson = await responsesCreate(apiKey, retryPayload, { retries: 2, retryDelayMs: 800, tag: 'compose.final.parse_retry' })
+            await writeDebugCapture('compose.final.parse_retry', { payload: retryPayload, response: retryJson })
+            const retryText = extractOutputText(retryJson)
+            const retryExtracted = extractJsonText(retryText || '')
+            if (!retryExtracted) {
+              console.error('Compose (Responses) extracted content (first parse failed):', extracted)
+              throw new Error('Model did not return valid JSON (extracted parse failed). Raw preview: ' + (text || '').slice(0, 200))
+            }
+            parsed = JSON.parse(retryExtracted)
+          }
+        }
+      }
+      await writeDebugCapture('compose.final.text', { text })
+      msgs.push({ role: 'assistant', content: text })
+      return { result: parsed, chat: msgs, retrievalLog, modelUsed: model }
+    }
+  }
 
   // Helper to send a roundtrip to OpenAI
   async function openaiRoundtrip(messages: ChatMessage[]) {
@@ -480,6 +1041,7 @@ export async function generateResumeExperienceLines(params: {
   roles: { employer: string; facts: string }[]
   exemplars?: { employer: string; example: string }[]
   maxChars?: number // hard cap per line (default 100)
+  reasoningEffort?: 'minimal'|'low'|'medium'|'high'
 }): Promise<{ employer: string; line: string }[]> {
   const { apiKey, lang, roles } = params
   let model = params.model || 'gpt-5'
@@ -502,6 +1064,52 @@ export async function generateResumeExperienceLines(params: {
   const rolesBlock = roles.map(r => `Employer: ${r.employer}\nFacts:\n${r.facts}`).join('\n\n')
   const exBlock = (params.exemplars||[]).map(e => `Employer: ${e.employer}\nExample (style only; do not copy): ${e.example}`).join('\n')
   const user = `Angle hint (do not copy):\n${angle}\n\nStyle exemplars (emulate structure/voice/length; do not copy):\n${exBlock}\n\nFor each employer below, write exactly one short description line that fits the constraints. Keep entries in the same order. Return JSON array of {"employer","line"}.\n\n${rolesBlock}`
+
+  if (isGpt5(model)) {
+    const input = [
+      { role: 'system', content: [{ type: 'input_text', text: system }] },
+      { role: 'user', content: [{ type: 'input_text', text: user }] },
+    ]
+    const payload = { model, input, max_output_tokens: 1200, text: { format: { type: 'text' }, verbosity: 'medium' as const }, reasoning: { effort: (params.reasoningEffort || 'medium') as any } }
+    const json = await responsesCreate(apiKey, payload)
+    await writeDebugCapture('resume.experience.typed', { payload, response: json })
+    let out = extractOutputText(json) as string
+    if (!out) {
+      // Nudge to return ONLY the JSON array
+      const payloadN: any = { model, input, max_output_tokens: 1400, text: { format: { type: 'text' }, verbosity: 'medium' as const }, reasoning: { effort: 'low' as const }, tool_choice: 'none' as const, parallel_tool_calls: false as const }
+      const jsonN = await responsesCreate(apiKey, payloadN)
+      await writeDebugCapture('resume.experience.nudge', { payload: payloadN, response: jsonN })
+      out = extractOutputText(jsonN) as string
+    }
+    const extractJsonText = (s: string): string | null => {
+      const trimmed = (s || '').trim()
+      const fenceJson = trimmed.match(/```json\s*([\s\S]*?)```/i)
+      if (fenceJson) return fenceJson[1].trim()
+      const fenceAny = trimmed.match(/```\s*([\s\S]*?)```/)
+      if (fenceAny) return fenceAny[1].trim()
+      const startIdx = Math.min(...[trimmed.indexOf('{'), trimmed.indexOf('[')].filter(x => x >= 0))
+      const endIdx = Math.max(trimmed.lastIndexOf('}'), trimmed.lastIndexOf(']'))
+      if (startIdx >= 0 && endIdx > startIdx) return trimmed.slice(startIdx, endIdx + 1)
+      return null
+    }
+    let jsonText = extractJsonText(out) || out
+    let arr: any
+    try { arr = JSON.parse(jsonText) } catch {
+      // Try one more low-effort nudge parse
+      const payloadN2: any = { model, input, max_output_tokens: 1400, text: { format: { type: 'text' }, verbosity: 'medium' as const }, reasoning: { effort: 'minimal' as const }, tool_choice: 'none' as const, parallel_tool_calls: false as const }
+      const jsonN2 = await responsesCreate(apiKey, payloadN2)
+      await writeDebugCapture('resume.experience.nudge.low', { payload: payloadN2, response: jsonN2 })
+      const out2 = extractOutputText(jsonN2) as string
+      jsonText = extractJsonText(out2) || out2
+      try { arr = JSON.parse(jsonText) } catch { throw new Error('Model did not return valid JSON for resume experience lines') }
+    }
+    const lines: { employer: string; line: string }[] = Array.isArray(arr) ? arr : []
+    // Do NOT hard-slice here for GPT‑5; allow Compose.tsx to apply
+    // sentence/space boundary trimming to ~210–235 chars to avoid
+    // mid-word or mid-thought cutoffs.
+    const sanitize = (s: string) => s.replace(/[—–−]/g, '-').replace(/\s+/g, ' ').trim()
+    return lines.map(x => ({ employer: String(x.employer || ''), line: sanitize(String(x.line || '')) }))
+  }
 
   const body = JSON.stringify({ model, messages: [ { role:'system', content: system }, { role:'user', content: user } ], temperature: 0.3 })
   async function roundtrip(payload: string) {
@@ -562,6 +1170,7 @@ export async function generateResumeSummary(params: {
   maxPerPara?: number    // default ~360
   targetCompany?: string
   targetRole?: string
+  reasoningEffort?: 'minimal'|'low'|'medium'|'high'
 }): Promise<{ paragraphs: string[] }> {
   const { apiKey, lang, roles, exemplars } = params
   let model = params.model || 'gpt-5'
@@ -581,28 +1190,47 @@ export async function generateResumeSummary(params: {
   const tgtCo = (params.targetCompany || '').trim()
   const tgtRole = (params.targetRole || '').trim()
   const user = `Cover-letter angle (do not copy):\n${angle}\n\nJD (for focus cues; do not copy):\n${jd}\n\nTarget company/role (mention one in the second paragraph's final sentence):\nCompany: ${tgtCo || '—'}\nRole: ${tgtRole || '—'}\n\nRoles timeline (source of truth):\n${rolesBlock}\n\nTop skills (source of truth):\n${skillsBlock}\n\nStyle exemplars (do not copy — emulate voice/shape/length only):\n[1] ${ex1}\n[2] ${ex2}\n\nReturn JSON array of two paragraphs (strings) that satisfy all constraints.`
-
-  const body = JSON.stringify({ model, messages: [ { role:'system', content: system }, { role:'user', content: user } ], temperature: 0.4 })
-  async function roundtrip(payload: string) {
-    let resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body: payload })
-    if (!resp.ok) {
-      const text = await resp.text()
-      if (String(text).toLowerCase().includes('model') || resp.status === 404 || resp.status === 400) {
-        model = 'gpt-4o'
-        const body2 = JSON.stringify({ model, messages: [ { role:'system', content: system }, { role:'user', content: user } ], temperature: 0.4 })
-        resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body: body2 })
+  if (isGpt5(model)) {
+    const input = [
+      { role: 'system', content: [{ type: 'input_text', text: system }] },
+      { role: 'user', content: [{ type: 'input_text', text: user }] },
+    ]
+    const payload = { model, input, max_output_tokens: 1200, text: { format: { type: 'text' }, verbosity: 'medium' as const }, reasoning: { effort: (params.reasoningEffort || 'medium') as any } }
+    const json = await responsesCreate(apiKey, payload)
+    await writeDebugCapture('resume.summary.typed', { payload, response: json })
+    var raw = extractOutputText(json)
+    if (!raw) {
+      // Finalization nudge: ask for ONLY the JSON array of two paragraphs
+      const nudge = async (effort: 'low'|'minimal') => {
+        const payloadN: any = { model, input, max_output_tokens: 1400, text: { format: { type: 'text' }, verbosity: 'medium' as const }, reasoning: { effort }, tool_choice: 'none' as const, parallel_tool_calls: false as const }
+        const jsonN = await responsesCreate(apiKey, payloadN)
+        await writeDebugCapture(effort === 'low' ? 'resume.summary.nudge' : 'resume.summary.nudge.low', { payload: payloadN, response: jsonN })
+        return extractOutputText(jsonN) || ''
       }
-      if (!resp.ok) {
-        const text2 = await resp.text()
-        throw new Error(`OpenAI error ${resp.status}: ${text2}`)
-      }
+      raw = await nudge('low') || await nudge('minimal') || ''
     }
-    const json = await resp.json()
-    const content = json?.choices?.[0]?.message?.content || ''
-    return content as string
+  } else {
+    const body = JSON.stringify({ model, messages: [ { role:'system', content: system }, { role:'user', content: user } ], temperature: 0.4 })
+    async function roundtrip(payload: string) {
+      let resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body: payload })
+      if (!resp.ok) {
+        const text = await resp.text()
+        if (String(text).toLowerCase().includes('model') || resp.status === 404 || resp.status === 400) {
+          model = 'gpt-4o'
+          const body2 = JSON.stringify({ model, messages: [ { role:'system', content: system }, { role:'user', content: user } ], temperature: 0.4 })
+          resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body: body2 })
+        }
+        if (!resp.ok) {
+          const text2 = await resp.text()
+          throw new Error(`OpenAI error ${resp.status}: ${text2}`)
+        }
+      }
+      const json = await resp.json()
+      const content = json?.choices?.[0]?.message?.content || ''
+      return content as string
+    }
+    var raw = await roundtrip(body)
   }
-
-  const raw = await roundtrip(body)
   const extract = (s: string): string[] => {
     const trimmed = s.trim()
     const fenceJson = trimmed.match(/```json\s*([\s\S]*?)```/i)
@@ -619,6 +1247,15 @@ export async function generateResumeSummary(params: {
     return trimmed.split(/\n\n+/).slice(0,2)
   }
   let paras = extract(raw).slice(0,2)
+  if ((!paras[0] && !paras[1]) && isGpt5(model)) {
+    // Try one more parse after a low-effort nudge if both paragraphs are empty
+    const input = [ { role: 'system', content: [{ type: 'input_text', text: system }] }, { role: 'user', content: [{ type: 'input_text', text: user }] } ]
+    const payloadN: any = { model, input, max_output_tokens: 1400, text: { format: { type: 'text' }, verbosity: 'medium' as const }, reasoning: { effort: 'low' as const }, tool_choice: 'none' as const, parallel_tool_calls: false as const }
+    const jsonN = await responsesCreate(apiKey, payloadN)
+    await writeDebugCapture('resume.summary.nudge.parse', { payload: payloadN, response: jsonN })
+    const rawN = extractOutputText(jsonN) || ''
+    paras = extract(rawN).slice(0,2)
+  }
   // Enforce per-paragraph max chars and basic sanitization with sentence-aware trimming
   const sanitize = (s: string) => s.replace(/[—–−]/g, '-').replace(/\s+/g, ' ').trim()
   function trimToBoundary(s: string, limit: number) {
@@ -653,6 +1290,7 @@ export async function generateResumeSkills(params: {
   candidates: string[]
   count: number
   maxCharsPerBullet?: number
+  reasoningEffort?: 'minimal'|'low'|'medium'|'high'
 }): Promise<string[]> {
   const { apiKey, lang, candidates } = params
   let model = params.model || 'gpt-5'
@@ -664,22 +1302,51 @@ export async function generateResumeSkills(params: {
   const angle = (params.angleText || '').replace(/\s+/g, ' ').slice(0, 300)
   const cands = candidates.slice(0, 20).map((c,i)=>`[${i+1}] ${c}`).join('\n')
   const user = `JD focus (do not copy):\n${jd}\n\nAngle hint (do not copy):\n${angle}\n\nCandidates (paraphrase only from this list; do not add new items):\n${cands}\n\nReturn JSON array of ${count} bullets.`
-  const body = JSON.stringify({ model, messages: [ { role:'system', content: sys }, { role:'user', content: user } ], temperature: 0.3 })
-  let resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body })
-  if (!resp.ok) {
-    const text = await resp.text()
-    if (String(text).toLowerCase().includes('model') || resp.status === 404 || resp.status === 400) {
-      model = 'gpt-4o'
-      const body2 = JSON.stringify({ model, messages: [ { role:'system', content: sys }, { role:'user', content: user } ], temperature: 0.3 })
-      resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body: body2 })
+  if (isGpt5(model)) {
+    const input = [
+      { role: 'system', content: [{ type: 'input_text', text: sys }] },
+      { role: 'user', content: [{ type: 'input_text', text: user }] },
+    ]
+    const payload = { model, input, max_output_tokens: 900, text: { format: { type: 'text' }, verbosity: 'medium' as const }, reasoning: { effort: (params.reasoningEffort || 'medium') as any } }
+    const json = await responsesCreate(apiKey, payload)
+    const content = extractOutputText(json)
+    const extract = (s: string): string[] => {
+      const trimmed = s.trim()
+      const fenceJson = trimmed.match(/```json\s*([\s\S]*?)```/i)
+      const text = fenceJson ? fenceJson[1].trim() : (()=>{ const any=trimmed.match(/```\s*([\s\S]*?)```/); return any? any[1].trim(): trimmed })()
+      try { const arr = JSON.parse(text); if (Array.isArray(arr)) return arr.map(x=>String(x)) } catch {}
+      return trimmed.split(/\n+/).filter(Boolean).slice(0, count)
     }
-    if (!resp.ok) {
-      const text2 = await resp.text()
-      throw new Error(`OpenAI error ${resp.status}: ${text2}`)
-    }
+    const out = extract(content).slice(0, count)
+    const sanitize = (s:string)=> s.replace(/[—–−]/g,'-').replace(/\.+$/,'').replace(/\s+/g,' ').trim().slice(0, maxLen)
+    return out.map(sanitize)
   }
-  const json = await resp.json()
-  const content = json?.choices?.[0]?.message?.content || ''
+  if (isGpt5(model)) {
+    const input = [
+      { role: 'system', content: [{ type: 'input_text', text: sys }] },
+      { role: 'user', content: [{ type: 'input_text', text: user }] },
+    ]
+    const payload = { model, input, max_output_tokens: 900, text: { verbosity: 'medium' as const } }
+    const json = await responsesCreate(apiKey, payload)
+    var content = extractOutputText(json) || ''
+  } else {
+    const body = JSON.stringify({ model, messages: [ { role:'system', content: sys }, { role:'user', content: user } ], temperature: 0.3 })
+    let resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body })
+  if (!resp.ok) {
+      const text = await resp.text()
+      if (String(text).toLowerCase().includes('model') || resp.status === 404 || resp.status === 400) {
+        model = 'gpt-4o'
+        const body2 = JSON.stringify({ model, messages: [ { role:'system', content: sys }, { role:'user', content: user } ], temperature: 0.3 })
+        resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body: body2 })
+      }
+      if (!resp.ok) {
+        const text2 = await resp.text()
+        throw new Error(`OpenAI error ${resp.status}: ${text2}`)
+      }
+    }
+    const json = await resp.json()
+    var content = json?.choices?.[0]?.message?.content || ''
+  }
   const extract = (s: string): string[] => {
     const trimmed = s.trim()
     const fenceJson = trimmed.match(/```json\s*([\s\S]*?)```/i)
@@ -702,6 +1369,7 @@ export async function generateResumeStrengths(params: {
   themes: { icon: 'i-puzzle'|'i-ai'|'i-heart'; theme: string }[]
   exemplars: { icon: string; title: string; description: string }[]
   maxDescChars?: number
+  reasoningEffort?: 'minimal'|'low'|'medium'|'high'
 }): Promise<{ icon: string; title: string; description: string }[]> {
   const { apiKey, lang, themes, exemplars } = params
   let model = params.model || 'gpt-5'
@@ -713,22 +1381,76 @@ export async function generateResumeStrengths(params: {
   const themeList = themes.map(t=>`{ icon: ${t.icon}, theme: ${t.theme} }`).join('\n')
   const exList = exemplars.map(e=>`{ icon: ${e.icon}, title: ${e.title}, description: ${e.description} }`).join('\n')
   const user = `JD focus (do not copy):\n${jd}\n\nAngle hint (do not copy):\n${angle}\n\nThemes (keep order):\n${themeList}\n\nExemplars (style only, do not copy):\n${exList}\n\nReturn JSON array of {icon,title,description}.`
-  const body = JSON.stringify({ model, messages: [ { role:'system', content: sys }, { role:'user', content: user } ], temperature: 0.35 })
-  let resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body })
-  if (!resp.ok) {
-    const text = await resp.text()
-    if (String(text).toLowerCase().includes('model') || resp.status === 404 || resp.status === 400) {
-      model = 'gpt-4o'
-      const body2 = JSON.stringify({ model, messages: [ { role:'system', content: sys }, { role:'user', content: user } ], temperature: 0.35 })
-      resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body: body2 })
+  if (isGpt5(model)) {
+    const input = [
+      { role: 'system', content: [{ type: 'input_text', text: sys }] },
+      { role: 'user', content: [{ type: 'input_text', text: user }] },
+    ]
+    const payload = { model, input, max_output_tokens: 1000, text: { format: { type: 'text' }, verbosity: 'medium' as const }, reasoning: { effort: (params.reasoningEffort || 'medium') as any } }
+    const json = await responsesCreate(apiKey, payload)
+    await writeDebugCapture('resume.strengths.typed', { payload, response: json })
+    let content = extractOutputText(json) || ''
+    if (!content) {
+      const payloadN: any = { model, input, max_output_tokens: 1200, text: { format: { type: 'text' }, verbosity: 'medium' as const }, reasoning: { effort: 'low' as const }, tool_choice: 'none' as const, parallel_tool_calls: false as const }
+      const jsonN = await responsesCreate(apiKey, payloadN)
+      await writeDebugCapture('resume.strengths.nudge', { payload: payloadN, response: jsonN })
+      content = extractOutputText(jsonN) || ''
+      if (!content) {
+        const payloadN2: any = { model, input, max_output_tokens: 1200, text: { format: { type: 'text' }, verbosity: 'medium' as const }, reasoning: { effort: 'minimal' as const }, tool_choice: 'none' as const, parallel_tool_calls: false as const }
+        const jsonN2 = await responsesCreate(apiKey, payloadN2)
+        await writeDebugCapture('resume.strengths.nudge.low', { payload: payloadN2, response: jsonN2 })
+        content = extractOutputText(jsonN2) || ''
+      }
     }
-    if (!resp.ok) {
-      const text2 = await resp.text()
-      throw new Error(`OpenAI error ${resp.status}: ${text2}`)
+    const extract = (s:string)=>{
+      const trimmed = s.trim()
+      const fence = trimmed.match(/```json\s*([\s\S]*?)```/i)
+      const text = fence ? fence[1].trim() : trimmed
+      try { const arr = JSON.parse(text); if (Array.isArray(arr)) return arr } catch{}
+      return [] as any[]
     }
+    const arr = extract(content)
+    const sanitize = (s:string)=> s.replace(/[—–−]/g,'-').replace(/\s+/g,' ').trim()
+    const out: { icon: string; title: string; description: string }[] = []
+    for (let i=0;i<themes.length;i++) {
+      const t = themes[i]
+      const obj = (arr[i] || {})
+      let title = sanitize(String(obj.title || ''))
+      let desc = sanitize(String(obj.description || ''))
+      if (!title) title = (lang==='da') ? 'Struktureret problemløsning' : 'Structured problem solving'
+      if (!desc) desc = (lang==='da') ? 'Kort, resultatorienteret sætning om temaet.' : 'Concise, outcome-focused sentence within the theme.'
+      desc = desc.slice(0, maxDesc)
+      out.push({ icon: t.icon, title, description: desc })
+    }
+    return out
   }
-  const json = await resp.json()
-  const content = json?.choices?.[0]?.message?.content || ''
+  let content = ''
+  if (isGpt5(model)) {
+    const input = [
+      { role: 'system', content: [{ type: 'input_text', text: sys }] },
+      { role: 'user', content: [{ type: 'input_text', text: user }] },
+    ]
+    const payload = { model, input, max_output_tokens: 1000, text: { verbosity: 'medium' as const } }
+    const json = await responsesCreate(apiKey, payload)
+    content = extractOutputText(json) || ''
+  } else {
+    const body = JSON.stringify({ model, messages: [ { role:'system', content: sys }, { role:'user', content: user } ], temperature: 0.35 })
+    let resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body })
+    if (!resp.ok) {
+      const text = await resp.text()
+      if (String(text).toLowerCase().includes('model') || resp.status === 404 || resp.status === 400) {
+        model = 'gpt-4o'
+        const body2 = JSON.stringify({ model, messages: [ { role:'system', content: sys }, { role:'user', content: user } ], temperature: 0.35 })
+        resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body: body2 })
+      }
+      if (!resp.ok) {
+        const text2 = await resp.text()
+        throw new Error(`OpenAI error ${resp.status}: ${text2}`)
+      }
+    }
+    const json = await resp.json()
+    content = json?.choices?.[0]?.message?.content || ''
+  }
   const extract = (s:string)=>{
     const trimmed = s.trim()
     const fence = trimmed.match(/```json\s*([\s\S]*?)```/i)

@@ -29,3 +29,12 @@ export async function revealInFinder(path: string): Promise<void> {
 export async function renderPdf(htmlPath: string): Promise<void> {
   return invoke('render_pdf', { htmlPath })
 }
+
+// Generic repo file IO (used for debug captures)
+export async function writeRepoFile(path: string, content: string): Promise<void> {
+  return invoke('write_repo_file', { path, content })
+}
+
+export async function readRepoFile(path: string): Promise<string> {
+  return invoke('read_repo_file', { path })
+}

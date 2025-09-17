@@ -1,0 +1,98 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Return only the final JSON object per the contract (keys: \"cover_letter_md\", \"evidence_map\", \"warnings\"). No commentary, no tool mentions."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 3600,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "low"
+    },
+    "tool_choice": "none",
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_006cc4e5ca7649420068ca6b12f8208195b75d4f06b0e7f1a7"
+  },
+  "response": {
+    "id": "resp_006cc4e5ca7649420068ca6b29904c81958e358342e46808d3",
+    "object": "response",
+    "created_at": 1758096169,
+    "status": "completed",
+    "background": false,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 3600,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_006cc4e5ca7649420068ca6b2a89a48195a795b646f2145e81",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "msg_006cc4e5ca7649420068ca6b36388c8195a4583a7ded08c971",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"cover_letter_md\": \"Dear Edda Group,\\n\\nYour ambition to modernize a multi‑audience platform and turn digital experiences into measurable business value is exactly the kind of transformation I’m energized to help drive. I’m drawn to this role’s mix of strategic alignment with the CTO direction and hands‑on ownership of roadmap, backlog, and delivery.\\n\\nI aligned business goals with IT changes and ensured on‑time delivery, reducing change implementation time by 30% and establishing a change framework still in use. At Novo Nordisk IT as Change Manager, I ensured timely delivery within constraints of deadlines, resources, and requirements while aligning business goals with infrastructure changes to minimize disruption — and I reduced change implementation time by 30% with a framework still in use. This is the discipline I would bring to value‑based prioritization and a roadmap that lands on time with clear impact.\\n\\nI coordinated cross‑functional teams across Denmark, Prague, and China and maintained service continuity on complex integrations, including the Rejsekort system, while acting as liaison among customers, internal teams, and partners. That combination — precise planning across geographies, continuity through change, and trusted stakeholder liaison work — is how I would partner with Sales and Operations while keeping engineering focused and protected.\\n\\nI delivered user‑centric, end‑to‑end digital solutions that streamlined handoffs and improved clarity through automated analysis, policy‑aligned drafting, and shareable dashboards. In practice, this meant building automated analysis with a shareable dashboard and a policy‑grounded drafting assistant that kept outputs consistent and verifiable — a useful pattern when modernizing UIs and turning propositions into repeatable value. I apply LLM/automation in small, practical ways to shorten handoffs, clarify ownership, and make progress visible — without disrupting core delivery.\\n\\nI drew on my DMJX education in Visual Communication (Creative Communication) to shape digital value propositions through strategic storytelling, concept development, and visual identity alignment. This training strengthens how I frame problems, translate opportunities into clear user journeys, and tie interface decisions to brand and business goals.\\n\\nAs a lightweight, practical contribution to this role, I would generate clarity maps from meeting notes — owners, next steps, and deadlines — to shorten handoffs without changing process.\\n\\nI’m excited about the chance to co‑own the roadmap with your CTO and architecture team, guide delivery with clear value milestones, and help Edda modernize interfaces and integrated workflows that scale across markets. Thank you for your consideration — I’d welcome a conversation.\\n\\nBest regards,\\nLuka Claudewitz\\n\\nPlease see more selected work at www.lukalike.com\",\n  \"evidence_map\": {\n    \"experience_bullets\": [\n      {\n        \"id\": \"nnit-b1\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"nnit-b7\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"nnit-b5\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"nnit-b6\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"nnit-b4\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"nnit-b2\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"admire-b4\",\n        \"file\": \"experience/admire_quality-coordinator_customer-service-lead.yaml\"\n      }\n    ],\n    \"achievements\": [\n      \"nnit_change_efficiency\",\n      \"nnit_rejsekort_integration\",\n      \"ibm_migration_aarhus_dublin\"\n    ],\n    \"projects\": [\n      \"ai-analyst\",\n      \"hoa-ai-responder\"\n    ],\n    \"phrasing_refs\": []\n  },\n  \"warnings\": [\n    \"Omitted claims about Danish/English fluency and specific Agile/Jira/Confluence expertise due to no verifiable evidence provided.\",\n    \"Omitted customer response time improvement metrics and staffing/recruitment domain expertise as they were not in the allowed evidence.\"\n  ]\n}"
+          }
+        ],
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_006cc4e5ca7649420068ca6b12f8208195b75d4f06b0e7f1a7",
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "low",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "none",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 5872,
+      "input_tokens_details": {
+        "cached_tokens": 2688
+      },
+      "output_tokens": 1682,
+      "output_tokens_details": {
+        "reasoning_tokens": 768
+      },
+      "total_tokens": 7554
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

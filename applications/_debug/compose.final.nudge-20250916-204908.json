@@ -1,0 +1,98 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Return only the final JSON object per the contract (keys: \"cover_letter_md\", \"evidence_map\", \"warnings\"). No commentary, no tool mentions."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 2400,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "low"
+    },
+    "tool_choice": "none",
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_00e5f721a29a1e040068c9b0c6f4ec81a3a4d1a818f97c487d"
+  },
+  "response": {
+    "id": "resp_00e5f721a29a1e040068c9b0efb84c81a38e3f8e73badcc3d5",
+    "object": "response",
+    "created_at": 1758048495,
+    "status": "completed",
+    "background": false,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 2400,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_00e5f721a29a1e040068c9b0f0929881a3a6da6656f632251a",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "msg_00e5f721a29a1e040068c9b10e7e5c81a397ec3f33faf3600b",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"cover_letter_md\": \"Dear Capgemini Engineering hiring team,\\n\\nI’m excited by this role’s focus on owning day‑to‑day client engagement and delivering against scope, time, and quality. That’s where I’ve created the most value.\\n\\nI led enterprise IT change at Novo Nordisk IT, aligning business goals with infrastructure changes, ensuring timely delivery within scope, time, and quality constraints, and reporting on KPIs to track engagement performance. This work translated into clear expectations for stakeholders and predictable delivery rhythms backed by regular metric reviews and impact reporting.\\n\\nI managed cross‑regional teams across Denmark, Prague, and China, coordinating responsibilities and stakeholder expectations while reducing change implementation time by 30%. That combination of coordination and measured improvement is how I de‑risk timelines and sustain momentum across distributed teams.\\n\\nI owned day‑to‑day client liaison and expectation management, addressing requests and collaborating across customers, internal teams, and partners. This gave me the muscle memory to handle requests quickly, resolve concerns early, and keep everyone aligned without adding noise.\\n\\nI strengthened operational delivery foundations through IT support and knowledge transfer, ensuring continuity during a department migration from Aarhus to Dublin. That experience reinforced the value of pragmatic documentation and steady handovers when continuity matters most.\\n\\nI would generate clarity maps from meeting notes — owners, next steps, and deadlines — to shorten handoffs without changing process.\\n\\nI’d welcome the chance to discuss how I can help your team manage engagement strategy, keep metrics meaningful, and make delivery feel smooth for your clients.\\n\\nBest regards,\\nLuka Claudewitz\\n\\nwww.lukalike.com\",\n  \"evidence_map\": {\n    \"experience_bullets\": [\n      {\n        \"id\": \"nnit-b1\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"nnit-b7\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"nnit-b3\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"nnit-b4\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"nnit-b5\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"admire-b4\",\n        \"file\": \"experience/admire_quality-coordinator_customer-service-lead.yaml\"\n      }\n    ],\n    \"achievements\": [\n      \"ibm_migration_aarhus_dublin\"\n    ],\n    \"projects\": [],\n    \"phrasing_refs\": []\n  },\n  \"warnings\": [\n    \"Omitted duration claims (e.g., specific years) due to lack of explicit validated evidence.\",\n    \"Did not claim GxP exposure or certifications (ITIL/ITSM/PM) since not in validated evidence.\",\n    \"Did not claim DevOps/ALM/cloud expertise beyond general process alignment to avoid overstatement.\",\n    \"Omitted the 40% response time improvement at ADmire, as it was not part of the validated claims set.\"\n  ]\n}"
+          }
+        ],
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_00e5f721a29a1e040068c9b0c6f4ec81a3a4d1a818f97c487d",
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "low",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "none",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 7069,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 1773,
+      "output_tokens_details": {
+        "reasoning_tokens": 1088
+      },
+      "total_tokens": 8842
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Output the plan now as plain text bullets. No JSON. Do not mention tools or tool access. Do not mention limitations. Just write the bullets."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 600,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "low"
+    },
+    "reasoning": {
+      "effort": "low"
+    },
+    "tool_choice": "none",
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_0c280ac3853e69e80068c9784349d4819fbae3521ea98129b8"
+  },
+  "response": {
+    "id": "resp_0c280ac3853e69e80068c9786b4a20819f9f2bb1f1d53b92a2",
+    "object": "response",
+    "created_at": 1758034027,
+    "status": "completed",
+    "background": false,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 600,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_0c280ac3853e69e80068c9786c9478819fbafe96ab1cf19b32",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "msg_0c280ac3853e69e80068c97875e96c819fb337f1edf040a1d2",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "- Focus my Novo Nordisk IT (NNIT) background to show Life Sciences familiarity and day-to-day ownership of scope/time/budget/quality; emphasize KPI reporting and stakeholder communication to match client satisfaction/accountability.\n- Highlight operational/project delivery track record: reduced change implementation time by 30%, built a change framework, and coordinated cross‑site delivery (DK/Prague/China).\n- Frame strong understanding of enterprise IT environments and application support from NNIT and IBM; position"
+          }
+        ],
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_0c280ac3853e69e80068c9784349d4819fbae3521ea98129b8",
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "low",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "low"
+    },
+    "tool_choice": "none",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 12343,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 549,
+      "output_tokens_details": {
+        "reasoning_tokens": 448
+      },
+      "total_tokens": 12892
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

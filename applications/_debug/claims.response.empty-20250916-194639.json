@@ -1,0 +1,58 @@
+{
+  "note": "No text extracted",
+  "last_response": {
+    "id": "resp_09a6304e8a8e1d7f0068c9a2514a208193b3ac4cbb4631eccc",
+    "object": "response",
+    "created_at": 1758044753,
+    "status": "completed",
+    "background": false,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": "\nYou are a claims extractor. Your job is to propose a small set of factual claims for a cover letter, strictly derived from the allowed evidence. You must:\n- Produce ONLY JSON per the schema below. No prose.\n- Propose 2–4 claims total. Cover JD must‑haves first.\n- You MAY add one optional differentiator claim if the JD explicitly signals innovation/automation/creative/experimentation; otherwise skip it.\n- Include at least one claim citing an experience_bullet when any experience bullets are available; if none are available, a project claim is acceptable.\n- Each claim MUST cite at least one evidence reference (experience bullet, project, or achievement). For training/education, set training=true and cite education_items.\n- Set tense to 'past' unless the cited experience shows end: present; then 'present' is allowed.\n\nFor copywriting/brand/storytelling JDs:\n- Prefer a claim with a concrete creative example (e.g., campaign or tagline) when present in evidence (taglines may be quoted verbatim).\n- Prefer agency/creative roles (e.g., Nord DDB, Pong) when available.\n\n- Write each claim_text so it naturally converts to first person in a cover letter (avoid awkward passive constructions).\n- Do not introduce tools, metrics, or employers beyond the evidence; if a term appears only in the JD, you may reference it only as familiarity/interest (not prior professional use).\n\nJSON Schema (informal):\n[\n  {\n    \"claim_text\": string,                // concise factual statement as it would appear in a cover letter\n    \"training\": boolean,                 // true only when claim comes from education/training\n    \"tense\": \"past\" | \"present\",\n    \"refs\": [\n      {\"type\": \"experience_bullet\", \"id\": string, \"org\"?: string, \"title\"?: string, \"file\": string},\n      {\"type\": \"project\", \"id\": string, \"title\"?: string},\n      {\"type\": \"achievement\", \"id\": string, \"title\"?: string},\n      {\"type\": \"education\", \"institution\"?: string, \"degree\"?: string}\n    ]\n  }\n]\n",
+    "max_output_tokens": 1200,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_09a6304e8a8e1d7f0068c9a251dd7c8193947a9ad2b6b6fdcb",
+        "type": "reasoning",
+        "summary": []
+      }
+    ],
+    "parallel_tool_calls": true,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "medium",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 2913,
+      "input_tokens_details": {
+        "cached_tokens": 2816
+      },
+      "output_tokens": 1152,
+      "output_tokens_details": {
+        "reasoning_tokens": 1152
+      },
+      "total_tokens": 4065
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

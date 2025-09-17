@@ -1,0 +1,98 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Return only the final JSON object per the contract (keys: \"cover_letter_md\", \"evidence_map\", \"warnings\"). No commentary, no tool mentions."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 1800,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "low"
+    },
+    "reasoning": {
+      "effort": "low"
+    },
+    "tool_choice": "none",
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_0fe615550d92bbbd0068c99b5450988194a207317e21ed32c6"
+  },
+  "response": {
+    "id": "resp_0fe615550d92bbbd0068c99b6f03648194a5f300bb21a2c990",
+    "object": "response",
+    "created_at": 1758042991,
+    "status": "completed",
+    "background": false,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_0fe615550d92bbbd0068c99b6f9d008194bcc100e93c445922",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "msg_0fe615550d92bbbd0068c99b86c7908194a1d73b632c0fc088",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"cover_letter_md\": \"I’m drawn to this role because it centers on owning scope, time, budget, and quality for complex client engagements in Pharma/MedTech — the kind of disciplined delivery I’ve practiced in Life Sciences contexts.\\n\\nI ensured timely delivery within tight deadlines, resource limits, and defined requirements during change initiatives at Novo Nordisk IT. Building on that, I developed a change management framework at Novo Nordisk IT that remained in use — a practical foundation for consistent execution and clear governance. Earlier, I led the migration of a customer‑service department from Aarhus to Dublin at IBM Dublin, translating and adapting processes to ensure operational continuity — a proof point for steady operations through change and careful expectation management.\\n\\nI would generate clarity maps from meeting notes — owners, next steps, and deadlines — to shorten handoffs without changing process.\\n\\nI’d welcome a conversation about how I can help manage day‑to‑day client satisfaction while keeping delivery on track.\\n\\nBest regards,\\nLuka Claudewitz\\n\\nwww.lukalike.com\",\n  \"evidence_map\": {\n    \"experience_bullets\": [\n      {\n        \"id\": \"nnit-b7\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"nnit-b6\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"ibm-b1\",\n        \"file\": \"experience/ibm_technical-support-specialist.yaml\"\n      }\n    ],\n    \"achievements\": [\n      \"ibm_migration_aarhus_dublin\"\n    ],\n    \"projects\": [],\n    \"phrasing_refs\": []\n  },\n  \"warnings\": [\n    \"No explicit evidence for GxP experience; omitted.\",\n    \"No explicit evidence for ITIL/ITSM or PM certifications; omitted.\",\n    \"No explicit evidence for DevOps/ALM/cloud application maintenance & support; omitted.\",\n    \"No explicit evidence for engagement KPI tracking/reporting details; omitted.\"\n  ]\n}"
+          }
+        ],
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_0fe615550d92bbbd0068c99b5450988194a207317e21ed32c6",
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "low",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "low"
+    },
+    "tool_choice": "none",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 4700,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 1337,
+      "output_tokens_details": {
+        "reasoning_tokens": 896
+      },
+      "total_tokens": 6037
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

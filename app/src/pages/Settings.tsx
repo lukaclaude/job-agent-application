@@ -8,6 +8,12 @@ export default function Settings() {
   const [suggestionIntensity, setSuggestionIntensity] = useState<'off'|'subtle'|'bold'|'auto'>('subtle')
   const [planTone, setPlanTone] = useState<'minimal'|'guided'|'expressive'>('guided')
   const [planStrictFirst, setPlanStrictFirst] = useState<boolean>(false)
+  // Per-step reasoning effort toggles
+  const [reasoningPlan, setReasoningPlan] = useState<'minimal'|'low'|'medium'|'high'>('medium')
+  const [reasoningClaims, setReasoningClaims] = useState<'minimal'|'low'|'medium'|'high'>('medium')
+  const [reasoningCompose, setReasoningCompose] = useState<'minimal'|'low'|'medium'|'high'>('high')
+  const [reasoningResume, setReasoningResume] = useState<'minimal'|'low'|'medium'|'high'>('medium')
+  const [reasoningSanitize, setReasoningSanitize] = useState<'minimal'|'low'|'medium'|'high'>('minimal')
 
   useEffect(() => {
     const saved = localStorage.getItem('settings')
@@ -20,11 +26,29 @@ export default function Settings() {
       setSuggestionIntensity(s.suggestionIntensity ?? 'subtle')
       setPlanTone(s.planTone ?? 'guided')
       setPlanStrictFirst(!!s.planStrictFirst)
+      setReasoningPlan(s.reasoningPlan ?? 'medium')
+      setReasoningClaims(s.reasoningClaims ?? 'medium')
+      setReasoningCompose(s.reasoningCompose ?? 'high')
+      setReasoningResume(s.reasoningResume ?? 'medium')
+      setReasoningSanitize(s.reasoningSanitize ?? 'minimal')
     }
   }, [])
 
   function save() {
-    localStorage.setItem('settings', JSON.stringify({ apiKey, strictMode, languageAuto, model, suggestionIntensity, planTone, planStrictFirst }))
+    localStorage.setItem('settings', JSON.stringify({
+      apiKey,
+      strictMode,
+      languageAuto,
+      model,
+      suggestionIntensity,
+      planTone,
+      planStrictFirst,
+      reasoningPlan,
+      reasoningClaims,
+      reasoningCompose,
+      reasoningResume,
+      reasoningSanitize,
+    }))
     alert('Saved settings')
   }
 
@@ -76,6 +100,51 @@ export default function Settings() {
           <option value="minimal">Minimal</option>
           <option value="guided">Guided (default)</option>
           <option value="expressive">Expressive</option>
+        </select>
+      </div>
+      <div className="field">
+        <label>Reasoning — Suggest Plan</label>
+        <select value={reasoningPlan} onChange={e=>setReasoningPlan(e.target.value as any)}>
+          <option value="minimal">minimal</option>
+          <option value="low">low</option>
+          <option value="medium">medium</option>
+          <option value="high">high</option>
+        </select>
+      </div>
+      <div className="field">
+        <label>Reasoning — Claims</label>
+        <select value={reasoningClaims} onChange={e=>setReasoningClaims(e.target.value as any)}>
+          <option value="minimal">minimal</option>
+          <option value="low">low</option>
+          <option value="medium">medium</option>
+          <option value="high">high</option>
+        </select>
+      </div>
+      <div className="field">
+        <label>Reasoning — Compose</label>
+        <select value={reasoningCompose} onChange={e=>setReasoningCompose(e.target.value as any)}>
+          <option value="minimal">minimal</option>
+          <option value="low">low</option>
+          <option value="medium">medium</option>
+          <option value="high">high</option>
+        </select>
+      </div>
+      <div className="field">
+        <label>Reasoning — Resume (all)</label>
+        <select value={reasoningResume} onChange={e=>setReasoningResume(e.target.value as any)}>
+          <option value="minimal">minimal</option>
+          <option value="low">low</option>
+          <option value="medium">medium</option>
+          <option value="high">high</option>
+        </select>
+      </div>
+      <div className="field">
+        <label>Reasoning — Sanitize/Refine</label>
+        <select value={reasoningSanitize} onChange={e=>setReasoningSanitize(e.target.value as any)}>
+          <option value="minimal">minimal</option>
+          <option value="low">low</option>
+          <option value="medium">medium</option>
+          <option value="high">high</option>
         </select>
       </div>
       <div className="actions">

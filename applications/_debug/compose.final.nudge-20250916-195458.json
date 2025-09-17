@@ -1,0 +1,98 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Return only the final JSON object per the contract (keys: \"cover_letter_md\", \"evidence_map\", \"warnings\"). No commentary, no tool mentions."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 2400,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "low"
+    },
+    "tool_choice": "none",
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_08f16c9f7db805b10068c9a432a4608195ac53c4af466f8514"
+  },
+  "response": {
+    "id": "resp_08f16c9f7db805b10068c9a44a2498819595adfbedf0bc2e8f",
+    "object": "response",
+    "created_at": 1758045258,
+    "status": "completed",
+    "background": false,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 2400,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_08f16c9f7db805b10068c9a44abc8c8195ad12b1e0cfa68884",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "msg_08f16c9f7db805b10068c9a462b20c8195a3b50db78fb38318",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"cover_letter_md\": \"I’m drawn to this role because owning scope, time, budget, and quality in complex engagements is where I’ve done my best work — and where I can help Capgemini Engineering deliver reliably for Pharma/MedTech clients.\\n\\nAt Novo Nordisk IT, I ensured delivery within deadlines, resources, and requirements, taking ownership of scope, time, budget, and quality. I developed a change management framework that remained in use and supported consistent, compliant delivery — a structure that helped teams align on scope and execute predictably across releases.\\n\\nI also led the migration of a customer-service department from Aarhus to Dublin and maintained operational continuity through adapted processes and clear handovers at IBM Dublin. That experience sharpened my ability to manage expectations, navigate day-to-day requests, and stabilize delivery when stakes and timelines were high.\\n\\nBeyond operations, I framed requirements and stakeholder considerations under app and delivery constraints in an innovation concept, demonstrating disciplined governance for new features. The same mindset translates to tracking what matters, keeping stakeholders aligned, and ensuring engagements stay within agreed scope and quality.\\n\\nI would generate clarity maps from meeting notes — owners, next steps, and deadlines — to shorten handoffs without changing process.\\n\\nI’d welcome a conversation about how I can support your client engagements and bring steady, outcome-focused leadership to this role.\\n\\nBest regards,\\nLuka Claudewitz\\n\\nPlease see more selected work at www.lukalike.com\",\n  \"evidence_map\": {\n    \"experience_bullets\": [\n      {\n        \"id\": \"nnit-b7\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"nnit-b6\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"ibm-b1\",\n        \"file\": \"experience/ibm_technical-support-specialist.yaml\"\n      }\n    ],\n    \"achievements\": [\n      \"ibm_migration_aarhus_dublin\"\n    ],\n    \"projects\": [\n      \"netflix-pause\"\n    ],\n    \"phrasing_refs\": []\n  },\n  \"warnings\": [\n    \"GxP experience not confirmed; omitted.\",\n    \"No evidence of DevOps/ALM tools or certifications; omitted.\",\n    \"No project management/ITIL certifications in evidence; omitted.\",\n    \"Cross-site coordination (Denmark/Prague/China) not evidenced; omitted.\",\n    \"Change implementation and response-time reduction metrics not evidenced; omitted.\",\n    \"ADmire role details not in allowed evidence set; omitted.\"\n  ]\n}"
+          }
+        ],
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_08f16c9f7db805b10068c9a432a4608195ac53c4af466f8514",
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "low",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "none",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 5830,
+      "input_tokens_details": {
+        "cached_tokens": 2944
+      },
+      "output_tokens": 1519,
+      "output_tokens_details": {
+        "reasoning_tokens": 960
+      },
+      "total_tokens": 7349
+    },
+    "user": null,
+    "metadata": {}
+  }
+}
