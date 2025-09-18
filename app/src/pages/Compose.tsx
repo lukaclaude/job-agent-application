@@ -1349,7 +1349,7 @@ export default function Compose() {
     setBusyAction('refine')
     try {
       const settings = JSON.parse(localStorage.getItem('settings') || '{}')
-      const rewritten = await refineDraftWithChatGPT({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', draft, claims: claims || [], instruction: refineText || '', reasoningEffort: (settings.reasoningSanitize || 'minimal') })
+      const rewritten = await refineDraftWithChatGPT({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', draft, claims: [], jd, instruction: refineText || '', reasoningEffort: (settings.reasoningSanitize || 'medium') })
       const before = (draft || '').trim()
       const after = (rewritten || '').trim()
       setDraft(rewritten)

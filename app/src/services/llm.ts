@@ -437,58 +437,44 @@ export async function refineDraftWithChatGPT(params: {
   draft: string
   claims: any[]
   instruction: string
+  jd?: string
   reasoningEffort?: 'minimal'|'low'|'medium'|'high'
 }): Promise<string> {
   const { apiKey, instruction } = params
   let model = params.model || 'gpt-5'
   const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` }
-  const sys = `You are a precise editor. Apply the user's small request with the lightest possible touch.`
-  const claims = Array.isArray(params.claims) ? params.claims : []
-  const claimsBlock = claims.length > 0 ? `- Preserve only these claims (no new facts):\n${JSON.stringify(claims, null, 2)}` : ''
-  const user = `Edit the draft minimally to satisfy this request:
-"""
-${instruction}
-"""
+  const sys = `You are an expert rewrite assistant.
+Apply the user's instruction fully while safeguarding content integrity.
+Defaults (unless the user explicitly instructs otherwise):
+- Retain all important narrative details and factual claims present in the draft.
+- Do not introduce new facts, employers, tool claims, or metrics beyond the existing draft.
+- Align language and terminology to the JD for consistency (tone and phrasing), but do not add JD-only facts unless asked.
+- You may restructure paragraphs and rephrase for clarity and flow.
+- Preserve portfolio/signature and citation policy.
+Return only the rewritten draft (no commentary).`
 
-Constraints:
-- Preserve existing content and structure as much as possible.
-- Do not add new facts. Only rephrase or insert short bridging language where necessary.
-- Enforce claim.tense exactly; do not change tenses.
-- Do not change the signature or the portfolio footer line(s).
-- Keep URLs out of paragraphs per policy.
-${claimsBlock}
-
-Draft:
-"""
-${params.draft}
-"""
-Return only the rewritten draft.`
+  const jdBlock = params.jd ? `Reference JD (for language/terminology only; do not add JD-only facts unless requested):\n"""\n${params.jd}\n"""\n` : ''
+  const user = `Instruction:\n"""\n${instruction}\n"""\n\n${jdBlock}Draft:\n"""\n${params.draft}\n"""\nReturn ONLY the rewritten draft.`
   if (isGpt5(model)) {
     const input = [
       { role: 'system', content: [{ type: 'input_text', text: sys }] },
       { role: 'user', content: [{ type: 'input_text', text: user }] },
     ]
-    const payload = { model, input, max_output_tokens: 1200, text: { format: { type: 'text' }, verbosity: 'low' as const }, reasoning: { effort: (params.reasoningEffort || 'minimal') as any } }
+    const payload = { model, input, max_output_tokens: 2000, text: { format: { type: 'text' }, verbosity: 'low' as const }, reasoning: { effort: (params.reasoningEffort || 'medium') as any } }
     const json = await responsesCreate(apiKey, payload)
     const content = extractOutputText(json)
     if (!content) throw new Error('No content returned when refining draft')
     return content
   }
-  const body = JSON.stringify({ model, messages: [ { role:'system', content: sys }, { role:'user', content: user } ], temperature: 0.3 })
-  let resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body })
-  if (!resp.ok) {
-    const text = await resp.text()
-    if (String(text).toLowerCase().includes('model') || resp.status === 404 || resp.status === 400) {
-      model = 'gpt-4o'
-      const body2 = JSON.stringify({ model, messages: [ { role:'system', content: sys }, { role:'user', content: user } ], temperature: 0.3 })
-      resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body: body2 })
-    }
-    if (!resp.ok) {
-      const text2 = await resp.text()
-      throw new Error(`OpenAI error ${resp.status}: ${text2}`)
-    }
+  const payload = { model, messages: [ { role:'system', content: sys }, { role:'user', content: user } ], temperature: 0.3 }
+  let text = await openaiChat({ apiKey, payload, tag: 'refine.chat' })
+  let json = JSON.parse(text)
+  if (!json?.choices && (String(text).toLowerCase().includes('model') || /invalid|unknown/i.test(text))) {
+    model = 'gpt-4o'
+    const payload2 = { model, messages: [ { role:'system', content: sys }, { role:'user', content: user } ], temperature: 0.3 }
+    text = await openaiChat({ apiKey, payload: payload2, tag: 'refine.chat.fallback4o' })
+    json = JSON.parse(text)
   }
-  const json = await resp.json()
   const content = json.choices?.[0]?.message?.content
   if (!content) throw new Error('No content returned when refining draft')
   return content
