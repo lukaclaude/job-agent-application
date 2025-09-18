@@ -21,7 +21,7 @@ High‑Level Architecture
   - Retrieval: analyze JD → map to umbrellas/facets/aliases → category weighting (Admin/CS, PM, Copy, UX, Strategy) → rank evidence with boosts (e.g., NNIT for Admin/CS/PM; agency creative for Copy) and project gating.
   - Composer: two‑stage flow (claims JSON → per‑claim validation → compose) with style/novelty rules → draft + `evidence_map`.
   - Angle engine: one‑sentence differentiator derived from validated AI/prototyping claims; context‑aware; evidence‑only.
-  - Suggestion engine: optional one‑sentence tactic (surprising but practical), only when additive and supported by claims; intensity configurable.
+  - Suggestion engine: optional, context‑aware one‑liner (JD + validated claims + persona) with a validator; omitted if not additive.
   - Export/History: create session folder; write artifacts; maintain logs.
 - Config: `.env` for `OPENAI_API_KEY`; provider switchable later.
 
@@ -30,9 +30,10 @@ Flow (Minimal Steps)
 2) Initialize (optional): build session memory (roles timeline, allowed tool terms, portfolio site, style pointers).
 3) Suggest Plan (optional, recommended): model browses your local `library/` via tools and inserts a short plan into Notes (focus points, suggested evidence, optional differentiator, cautions). Plan tone: Minimal/Guided/Expressive (Settings).
 4) Evidence Filter (optional): pick exactly which bullets/projects/achievements/skills to allow (Suggested vs All tabs). “Show selected only” gives a quick overview across both tabs.
-5) Generate Draft: two‑stage claims→compose, strictly from your allowed evidence; angle/suggestion only if additive.
-6) Refine Draft (optional): apply a small free‑text instruction with minimal changes (e.g., adjust tone, add a brief bridge).
-7) Export: Markdown + logs + debug.json.
+5) Generate Draft: two‑stage claims→compose, strictly from your allowed evidence; angle/suggestion only if additive. A progress banner shows current stage.
+6) Lukafy (optional): style‑only polish (DA/EN) that preserves content/citations, can merge closely related paragraphs for cohesion, and adds at most one micro‑flourish (toggle). Modal shows Original/Polished and controls; version cycling lets you step through variants; Accept updates the editor and saves to output‑archive.
+7) Refine Draft (optional): “do what I ask” rewrite with JD reference; by default retains important details; no new facts/orgs/tools/metrics beyond the draft unless you explicitly ask.
+8) Export: Markdown + logs + debug.json; HTML exports for cover letter and resume.
 
 Grounding & Guardrails
 - Evidence‑gated claims: model must cite bullet/achievement IDs and sources.

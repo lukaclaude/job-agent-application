@@ -59,11 +59,14 @@ Decisions (keep updated)
 
 015 — Angle + Suggestion
 - Status: Decided
-- Angle bridge: one sentence derived from validated AI/prototyping claims; context‑aware (copy/PM/UX/strategy/ops). Suggestion line: optional one sentence proposing a surprising, outcome‑focused tactic, only when additive and supported by claims; intensity configurable (Off/Subtle/Auto/Bold).
+- Angle bridge: one sentence derived from validated AI/prototyping claims; context‑aware (copy/PM/UX/strategy/ops).
+- Suggestion line: optional, GPT‑5–generated one‑liner (contextualized to JD + validated claims + persona), gated by a validator (language match, overlap, length). Omit if not additive.
 
 016 — Suggest Plan (Pre‑compose)
 - Status: Decided
 - A separate LLM step with tool‑calling that browses the local `library/` and proposes a short, plain‑text plan (focus points, suggested evidence, optional differentiator, cautions). Plan tone: Minimal/Guided/Expressive (Settings). Plan is advisory; it does not relax guardrails.
+- Motivation‑first: Bullet #1 reflects Notes motivation/angle.
+- Finalization nudges: aim for 6–10 concise bullets; never fabricate; one retry if underfilled; accept fewer when appropriate; normalize markers and remove near‑duplicates.
 
 017 — Evidence Filter (Manual Control)
 - Status: Decided
@@ -77,13 +80,15 @@ Decisions (keep updated)
 - Status: Decided
 - If a project claim is used, footer is “Please see more selected work at www.lukalike.com”; otherwise, plain “www.lukalike.com”. Never “Portfolio available upon request”.
 
-020 — Refine Draft (Minimal Edits)
+020 — Refine Draft (Rewrite with Defaults)
 - Status: Decided
-- One‑line, user‑provided instruction applied with minimal changes; preserves validated claims/tense and footer/signature. Does not introduce new facts.
+- User instruction is applied fully; defaults to retain important narrative details and claims. JD is provided for language/terminology. No new facts/orgs/tools/metrics beyond the draft unless explicitly requested.
 
-021 — Persona/Observations (Planned)
-- Status: Pending
-- Add `identity/observations.yaml` capturing traits, value patterns, and micro‑bridges (non‑factual) to infuse voice without adding facts. Gate to one sentence and only when additive. To be discussed and integrated after Suggest Plan/Filter stabilize.
+021 — Lukafy (Style‑Only Polish)
+- Status: Decided
+- Source of truth: `library/writing/lukafy.yaml` with semantic/rhetorical style dimensions (no fixed phrases). Observations text is not passed at runtime; it informs lukafy.yaml offline.
+- Controls: micro‑flourish (at most one line; off by default), merge similar paragraphs (on by default; max_merges=1).
+- Guards: no new facts/orgs/tools/metrics; evidence_map unchanged; JD language only; preserve portfolio/signature and document order.
 
 022 — Asset Copy Strategy (HTML Export)
 - Status: Decided

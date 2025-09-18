@@ -40,7 +40,7 @@ Legend: [ ] pending, [~] in progress, [x] done
  - [x] Dark‑themed filter UI and chat bubbles (green user, dark assistant)
 
 Next (pending)
-- [ ] Persona/Observations: add `identity/observations.yaml` (traits, value patterns, micro‑bridges). Gate to one sentence, evidence‑neutral, additive only.
+- [ ] Persona/Observations: reflected via `library/writing/lukafy.yaml` (semantic style dimensions). Observations text informs lukafy.yaml offline and is not passed at runtime.
 
 2025-09-14
 - [x] Decide HTML export asset strategy (copy variant assets; path rewrite)
@@ -68,3 +68,12 @@ Next (pending)
 - [ ] Settings toggle: "Suggest Plan – strict browsing" to force strict tool usage on first run (current behavior retries strict only when tools are not used)
 - [ ] Strengths editor: quick UI in Resume modal to tweak entries (icon/title/description/order) with Reset
 - [ ] Suggestion library review: reduce or rephrase forced tactics (e.g., “pressure‑test voice by simulating specialist vs executive readers”) and A/B testing bias; ensure Danish variants sound natural
+
+
+2025-09-18
+- [x] Suggest Plan refinements: motivation‑first bullet; finalization nudge (6–10; no fabrication; one retry); bullet normalization/de‑dup; DA/EN fidelity
+- [x] Contextual Suggestion: GPT‑5 generated with validator; omit if not additive; replaced static tactics
+- [x] Danish parity: validator includes JD tokens; increased DA tolerance; 2‑project retrieval for AI‑leaning JDs
+- [x] Refine rewrite: JD‑aware; defaults retain details; no new facts beyond draft; backend proxy fallback; empty‑instruction disabled; no‑change feedback
+- [x] Lukafy: style‑only polish via `library/writing/lukafy.yaml` (semantic style dimensions); modal with goals + toggles (micro‑flourish, merge paragraphs); version cycling; output‑archive writes; Undo/Redo in editor
+- [x] Progress banner across Plan/Draft/Summary/Resume export; Export Resume digest modal; toolbar groups with icons

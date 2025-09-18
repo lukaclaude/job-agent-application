@@ -259,12 +259,12 @@ Task: Optimize GPT‑5 Claims finalization (reduce fallback ladder)
 
 ---
 
-Updates — Suggest Plan Refinements (Applied)
+Updates — Suggest Plan Refinements (Merged)
 
-- Motivation‑first: Bullet #1 now distills Motivation/Angle from Notes (first‑person; one line).
-- Finalization nudge: aims for 6–10 concise bullets; NEVER fabricate; larger token cap; one retry if underfilled; accepts fewer bullets when appropriate.
-- Post‑process: bullet normalization + near‑duplicate removal before insertion.
-- Language fidelity: Nudges request output in the working language (DA/EN) to match prior turns.
+This section has been merged into:
+- docs/LLM_INTEGRATION.md (Prompting & Composition → Suggest Plan)
+- docs/DECISIONS.md (016 — Suggest Plan)
+- docs/CHANGELOG.md (Unreleased → Added)
 
 ## Section F — Transport Stabilization (Tauri Backend Proxy)
 
@@ -347,16 +347,13 @@ To‑Do / Next
 
 ---
 
-Additional Improvements (Applied)
+Additional Improvements (Merged)
 
-- Contextual Suggestion (Compose): Replaced static English “tactics” with a GPT‑5–generated, context‑aware suggestion line (JD + validated claims + persona). Strict validator enforces language match (DA/EN), overlap with JD/claims, and length window; suggestion is omitted if not additive.
-- Evidence Filter UX: “Apply” auto‑loads Suggested if needed and posts a selection summary. After Plan, Suggested auto‑loads, filter opens on Suggested, and plan‑referenced items are preselected.
-- Danish Parity: Claims validator includes JD tokens in the grounding lexicon and raises OOV tolerance for Danish; AI‑leaning retrieval pulls up to 2 projects to reduce false rejections.
-- Refine Draft: Prompt updated to apply the user’s instruction fully; defaults to retain important narrative details; JD passed for language alignment; no new facts/orgs/tools/metrics beyond the draft by default. Fallback routed via backend proxy; disabled on empty input; “No visible changes” feedback when identical.
-- History Editor: Fixed absolute‑path save in backend so Save/PDF work from the History tab editors.
-- Progress Banner: Added for Plan, Draft, Summary, and Resume export with intelligent subtext; monotonic bar.
-- Export Resume Digest: Post‑export modal summarizes adapted sections with Copy + Open in Finder.
-- Toolbar: Grouped into stages (Develop, Save, Polish, Export) with icons and stacked buttons for clarity.
+Merged into:
+- docs/LLM_INTEGRATION.md (contextual Suggestion; Refine defaults; transport notes)
+- docs/README.md and docs/RUNNING.md (flow, banner, Lukafy, toolbar)
+- docs/EXPORTS.md (output‑archive)
+- docs/CHANGELOG.md and docs/WORKLOG.md
 
 ## Section G — Lukafy Final Polish (To‑Do)
 

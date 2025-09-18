@@ -19,6 +19,9 @@ Files
 - `retrieval_log.json`: Queries run, files read, ranking scores, and decisions.
 - `chat.jsonl`: Transcript of the conversation (JSON Lines) for replay.
 - `debug.json`: Session memory, raw/validated claims, violations, per-claim tense flags, `angleBridge`, `suggestionLine`, and `{ model: { claims, compose } }` showing actual models used.
+ - `output-archive/`: accepted versions of polished drafts for later reference outside the app.
+   - `<YYYYMMDD-HHMMSS>-lukafy.md` — accepted Lukafy result
+   - `<YYYYMMDD-HHMMSS>-refine.md` — accepted Refine result
 
 HTML Exports (Cover Letter)
 - Path: `applications/<title>-<company>-<YYYY-MM-DD>/export/cover-letter/`

@@ -39,6 +39,7 @@ Prerequisites (macOS)
 
 6) Suggest a plan (optional)
 - Click "Suggest Plan" to have the model browse your local library and insert a short plan into Notes (focus points, suggested evidence, optional differentiator, cautions). Adjust Notes if needed.
+ - The first bullet reflects your motivation/angle from Notes. The plan aims for 6–10 concise bullets; it never fabricates and may return fewer.
 
 7) Pick allowed evidence (optional)
 - Open Evidence Filter → load Suggested and/or All, then select bullets/projects/achievements and skills.
@@ -46,9 +47,15 @@ Prerequisites (macOS)
 
 8) Generate a draft
 - Click "Generate Draft" — the draft uses only your allowed evidence. Review Draft, Evidence Map, Validated Claims, and Debug on the right.
+ - A progress banner shows the current stage and context (tool activity/snippets).
 
 9) Export
 - Click "Export Draft" to create `applications/<title>-<company>-<YYYY-MM-DD>/`
+
+9) Lukafy (optional)
+- Open the Lukafy modal from the Polish stage. It preserves content and citations and rewrites to your personal voice (EN/DA) using `lukafy.yaml`.
+- Style goals (optional), toggles: micro‑flourish (off by default), merge similar paragraphs (on by default, max 1). Version cycling lets you step through polished variants before accepting.
+- Accept updates the editor and writes the result to `output-archive/` under the session folder.
 
 10) Export HTML (Cover Letter)
 - Click "Export HTML" to produce an employer‑facing cover letter as HTML with assets.
@@ -87,3 +94,6 @@ Troubleshooting
   - Assets copied under `assets/`; paths are rewritten automatically
   - UI: "Generate Summary" and "Export Resume" show a spinner and disable while working
   - After export: the app offers to open the exported file in Finder
+
+Editor History
+- Undo/Redo buttons in the header step through accepted changes (Lukafy/Refine/manual). History persists during the session and clears on Reset Session; accepted versions are archived under `output-archive/`.

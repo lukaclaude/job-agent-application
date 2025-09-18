@@ -37,9 +37,12 @@ Outputs
 Prompting & Composition
 - Claims JSON → per‑claim validation (tense, tool provenance) → compose strictly from validated claims.
 - Angle bridge: one‑sentence differentiator derived from validated AI/prototyping claims; context‑aware (Copy/PM/UX/Strategy/Ops); inserts after the most relevant proof; no new facts.
-- Suggestion line: optional one‑sentence tactic (surprising but practical), chosen from a small tactic library per context (copy/PM/UX/strategy/ops), only when claims support it and JD doesn’t already ask for it; intensity is configurable (Off/Subtle/Auto/Bold).
+- Suggestion line: optional, GPT‑5–generated one‑liner (contextualized to JD + validated claims + persona). A validator enforces DA/EN language match, sufficient overlap with JD/claims, and a length window; omitted if not additive.
 - Suggest Plan (pre‑compose): separate system prompt with tool‑calling that browses `library/` and returns a short, plain‑text plan to seed the Notes field. Plan tone: Minimal/Guided/Expressive.
-  - Strict browsing: the app retries with strict browsing if tools were not used on the first pass. A Settings toggle can force strict on the first run (planned).
+  - Motivation‑first: Bullet #1 distills Motivation/Angle from Notes (first‑person; one line).
+  - Finalization: aims for 6–10 concise bullets; NEVER fabricate; larger cap; one retry if underfilled; accepts fewer bullets when appropriate.
+  - Post‑process: normalize bullet markers and remove near‑duplicates before insertion; DA/EN fidelity preserved.
+  - Strict browsing: the app retries with strict browsing if tools were not used on the first pass. A Settings toggle can force strict on the first run.
  - Resume fields: field‑specific prompts with strict novelty and length constraints. Summary uses two short paragraphs; strengths copy adheres to icon themes; experience rephrases within a small delta (fallback to original on violations).
 
 Voice, Openers, and Tactics — where to adjust
@@ -61,7 +64,14 @@ Logging
 Provider
 - ChatGPT (OpenAI) with function/tool calling.
 - Gemini plug‑in point mirrors the same tool signature; switchable in settings.
-- Model selection: default `gpt-5` with automatic fallback to `gpt-4o` if unavailable; actual model used is shown in UI and recorded in `debug.json`.
+- Model selection: default `gpt-5` (Responses API; temperature not sent) with automatic fallback to `gpt-4o` (Chat Completions via backend proxy) if unavailable; actual model used is shown in UI and recorded in `debug.json`.
+
+Lukafy — style‑only polish (post‑Compose)
+- Purpose: preserve content/citations and rewrite to Luka’s personal voice (DA/EN) using `library/writing/lukafy.yaml` style dimensions (semantic/rhetorical), not fixed phrases.
+- Inputs: current draft, JD, lukafy.yaml; optional style goals; toggles — micro_flourish (1 line max; off by default) and merge_similar_paragraphs (on by default; max_merges=1).
+- Guards: no new facts/orgs/tools/metrics beyond draft; evidence_map unchanged; portfolio/signature policy preserved; JD language only.
+- Transport: one GPT‑5 Responses call (tool_choice:none).
+- Debug: `lukafy.request-*`, `lukafy.response-*`.
 
 Portfolio Linking Policy
 - No in‑paragraph URLs.
