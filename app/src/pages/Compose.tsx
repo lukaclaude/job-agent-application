@@ -82,6 +82,11 @@ export default function Compose() {
   const [lukafyFlourish, setLukafyFlourish] = useState<boolean>(() => { try { return !!JSON.parse(localStorage.getItem('lukafy.settings')||'{}').flourish } catch { return false } })
   const [lukafyMerge, setLukafyMerge] = useState<boolean>(() => { try { const s=JSON.parse(localStorage.getItem('lukafy.settings')||'{}'); return (s.merge ?? true) } catch { return true } })
   const [lukafyMaxMerges, setLukafyMaxMerges] = useState<number>(() => { try { const s=JSON.parse(localStorage.getItem('lukafy.settings')||'{}'); return Number(s.maxMerges||1) } catch { return 1 } })
+  const [lukafyHistory, setLukafyHistory] = useState<string[]>(() => { try { return JSON.parse(localStorage.getItem('lukafy.history')||'[]') } catch { return [] } })
+  const [lukafyIndex, setLukafyIndex] = useState<number>(() => { try { return Number(localStorage.getItem('lukafy.index')||'-1') } catch { return -1 } })
+  // Draft version history (main editor)
+  const [draftHistory, setDraftHistory] = useState<string[]>(() => { try { return JSON.parse(localStorage.getItem('compose.draftHistory')||'[]') } catch { return [] } })
+  const [historyIndex, setHistoryIndex] = useState<number>(() => { try { return Number(localStorage.getItem('compose.historyIndex')||'-1') } catch { return -1 } })
   // Evidence filter state
   const [filterOpen, setFilterOpen] = useState<boolean>(false)
   const [filterTab, setFilterTab] = useState<'suggested'|'all'>('suggested')
@@ -1360,7 +1365,7 @@ export default function Compose() {
       const rewritten = await refineDraftWithChatGPT({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', draft, claims: [], jd, instruction: refineText || '', reasoningEffort: (settings.reasoningSanitize || 'medium') })
       const before = (draft || '').trim()
       const after = (rewritten || '').trim()
-      setDraft(rewritten)
+      applyNewDraft(rewritten, 'refine')
       if (after === before) {
         setMessages(m => [...m, { role:'assistant', content: 'No visible changes from Refine. Try a more specific instruction.' }])
       } else {
@@ -1395,6 +1400,10 @@ export default function Compose() {
         reasoningEffort: 'low',
       })
       setLukafyPreview(out)
+      // push into Lukafy history for cycling
+      const newHist = [...lukafyHistory, out].slice(-10)
+      setLukafyHistory(newHist)
+      setLukafyIndex(newHist.length - 1)
     } catch (e:any) {
       alert('Lukafy failed: ' + (e?.message || e))
     } finally {
@@ -1432,10 +1441,72 @@ export default function Compose() {
     setAllSkills(null); setSelSkills({})
     // Refine text
     setRefineText('')
+    // Clear Lukafy + history
+    setLukafyOpen(false); setLukafyPreview(''); setLukafyHistory([]); setLukafyIndex(-1)
+    try { localStorage.removeItem('lukafy.history'); localStorage.removeItem('lukafy.index') } catch {}
+    setDraftHistory([]); setHistoryIndex(-1)
+    try { localStorage.removeItem('compose.draftHistory'); localStorage.removeItem('compose.historyIndex') } catch {}
   }
 
   // Lukafy Modal UI
   const showLukafy = lukafyOpen
+
+  // Persist version histories
+  useEffect(() => { try { localStorage.setItem('lukafy.history', JSON.stringify(lukafyHistory)) } catch {} }, [lukafyHistory])
+  useEffect(() => { try { localStorage.setItem('lukafy.index', String(lukafyIndex)) } catch {} }, [lukafyIndex])
+  useEffect(() => { try { localStorage.setItem('compose.draftHistory', JSON.stringify(draftHistory)) } catch {} }, [draftHistory])
+  useEffect(() => { try { localStorage.setItem('compose.historyIndex', String(historyIndex)) } catch {} }, [historyIndex])
+
+  function sanitizeComponent(s: string): string {
+    const lower = (s||'').toLowerCase()
+    let out = ''
+    for (const ch of lower) {
+      if ((ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9')) out += ch
+      else if (ch === ' ' || ch === '_' || ch === '-') out += '-'
+    }
+    out = out.replace(/-+/g, '-').replace(/^-|-$/g, '')
+    return out || 'untitled'
+  }
+  function todayDate(): string {
+    const d = new Date(); const y=d.getFullYear(); const m=String(d.getMonth()+1).padStart(2,'0'); const dd=String(d.getDate()).padStart(2,'0'); return `${y}-${m}-${dd}`
+  }
+  function nowStampCompact(): string {
+    const d = new Date(); const y=d.getFullYear(); const m=String(d.getMonth()+1).padStart(2,'0'); const dd=String(d.getDate()).padStart(2,'0'); const h=String(d.getHours()).padStart(2,'0'); const mi=String(d.getMinutes()).padStart(2,'0'); const s=String(d.getSeconds()).padStart(2,'0'); return `${y}${m}${dd}-${h}${mi}${s}`
+  }
+  async function archiveDraft(kind: 'lukafy'|'refine'|'manual', text: string) {
+    try {
+      const titleS = sanitizeComponent(title)
+      const companyS = sanitizeComponent(company)
+      const folder = `applications/${titleS}-${companyS}-${todayDate()}/output-archive`
+      const fname = `${nowStampCompact()}-${kind}.md`
+      await writeRepoFile(`${folder}/${fname}`, text)
+    } catch {}
+  }
+  function applyNewDraft(newText: string, source: 'lukafy'|'refine'|'manual') {
+    // Push current draft into history stack (cap to 20)
+    const cap = 20
+    const hist = draftHistory.slice(0, historyIndex + 1)
+    if (draft) hist.push(draft)
+    while (hist.length > cap) hist.shift()
+    setDraftHistory(hist)
+    setHistoryIndex(hist.length - 1)
+    setDraft(newText)
+    archiveDraft(source, newText)
+  }
+  function undoDraft() {
+    if (historyIndex >= 0) {
+      const prev = draftHistory[historyIndex]
+      setHistoryIndex(historyIndex - 1)
+      if (typeof prev === 'string') setDraft(prev)
+    }
+  }
+  function redoDraft() {
+    if (historyIndex + 1 < draftHistory.length) {
+      const next = draftHistory[historyIndex + 1]
+      setHistoryIndex(historyIndex + 1)
+      if (typeof next === 'string') setDraft(next)
+    }
+  }
 
   return (
     <>
@@ -1451,7 +1522,11 @@ export default function Compose() {
         )}
         <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', gap:12}}>
           <h2 style={{margin:0}}>Compose Cover Letter</h2>
-          <button onClick={()=> setConfirmResetOpen(true)} disabled={busy}>Reset Session</button>
+          <div style={{display:'flex', gap:8}}>
+            <button onClick={undoDraft} disabled={busy || historyIndex < 0} title="Undo">⟲ Undo</button>
+            <button onClick={redoDraft} disabled={busy || historyIndex + 1 >= draftHistory.length} title="Redo">⟳ Redo</button>
+            <button onClick={()=> setConfirmResetOpen(true)} disabled={busy}>Reset Session</button>
+          </div>
         </div>
         {confirmResetOpen && (
           <div style={{marginTop:8, padding:8, border:'1px solid #f33', borderRadius:6, background:'#fff5f5'}}>
@@ -2038,8 +2113,12 @@ export default function Compose() {
                 </div>
                 <div className="actions" style={{display:'flex', gap:8, marginTop:10}}>
                   <button onClick={lukafyNow} disabled={lukafyBusy || !draft}>{lukafyBusy ? (<span>Polishing… <Spinner /></span>) : 'Polish'}</button>
-                  <button onClick={()=> { if (lukafyPreview) { setDraft(lukafyPreview); setMessages(m => [...m, { role:'assistant', content:'Lukafy applied.' }]); setLukafyOpen(false); } }} disabled={!lukafyPreview}>Accept</button>
+                  <button onClick={()=> { if (lukafyPreview) { applyNewDraft(lukafyPreview, 'lukafy'); setMessages(m => [...m, { role:'assistant', content:'Lukafy applied.' }]); setLukafyOpen(false); } }} disabled={!lukafyPreview}>Accept</button>
                   <button onClick={()=> setLukafyPreview('')} disabled={lukafyBusy || !lukafyPreview}>Revert preview</button>
+                  <div style={{marginLeft:'auto', display:'flex', gap:6}}>
+                    <button onClick={()=> { if (lukafyIndex > 0) { const i = lukafyIndex - 1; setLukafyIndex(i); setLukafyPreview(lukafyHistory[i] || '') } }} disabled={lukafyBusy || lukafyIndex <= 0}>Prev</button>
+                    <button onClick={()=> { if (lukafyIndex + 1 < lukafyHistory.length) { const i = lukafyIndex + 1; setLukafyIndex(i); setLukafyPreview(lukafyHistory[i] || '') } }} disabled={lukafyBusy || lukafyIndex + 1 >= lukafyHistory.length}>Next</button>
+                  </div>
                 </div>
               </div>
             </div>

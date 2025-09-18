@@ -1,0 +1,109 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "system",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "You write resume Strengths entries (Traditional). Constraints:\n- Output JSON array of objects: {icon, title, description}. Keep the same order as the provided themes.\n- Title: 4–6 words; Sentence case.\n- Description: one sentence; <= 140 characters; Danish.\n- Icon themes:\n  i-puzzle = structure, delivery, operations, problem-solving.\n  i-ai = applied AI/LLMs, automation, rapid prototyping.\n  i-heart = human-centered clarity, accessibility, communication.\n- JD-aware emphasis within each theme; resume-neutral wording.\n- Facts-neutral microcopy (no new metrics/tools/org names).\n- No first person; no em dashes; avoid buzzwords.\n- Novelty: do not copy exemplar sentences; paraphrase."
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "JD focus (do not copy):\nVil du være med til at udvikle AI løsninger og bygge agenter? Finder du kombinationen af at bygge egne produkter og spændende projekter for vores kunder spændende? Og elsker du at nørde med LLM'er, agent frameworks og vibecoding? Vi søger en dynamisk AI-udvikler på fuld tid til HverdagsAI. Du bliver en del af et lille, skarpt team med kort vej fra ide til handling, høj grad af selvstændighed og mulighed for at forfølge egne idéer og gøre dem til produkter, hvis de er gode. Din rolle Som AI agentudvikler bygger og forbedrer du AI-agenter og automations fra idé og prototype til drift og løbende \n\nAngle hint (do not copy):\n\n\nThemes (keep order):\n{ icon: i-puzzle, theme: Struktur, leverance, problemløsning }\n{ icon: i-ai, theme: Anvendt AI/LLMs, automation }\n{ icon: i-heart, theme: Klar, menneskecentreret kommunikation }\n\nExemplars (style only, do not copy):\n{ icon: i-puzzle, title: Datadrevet problemløsning, description: Oversætter brugerbehov til effektive, dataunderstøttede løsninger og sikrer fælles retning. }\n{ icon: i-ai, title: Anvendt AI‑kompetence, description: Praktisk erfaring med LLMs og automatisering til at accelerere research, levering og eksperimenter. }\n{ icon: i-heart, title: Menneskecentreret teknologi, description: Fokus på klarhed og tilgængelighed, så teknologi gavner både brugeroplevelse og forretning. }\n\nReturn JSON array of {icon,title,description}."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 1200,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "low"
+    },
+    "tool_choice": "none",
+    "parallel_tool_calls": false
+  },
+  "response": {
+    "id": "resp_68cc0e144ac081919a0287a15478eab2003f69cca1ea9d20",
+    "object": "response",
+    "created_at": 1758203412,
+    "status": "completed",
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 1200,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_68cc0e14a1848191972fcc7b53bf5c43003f69cca1ea9d20",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "msg_68cc0e1f1d608191bbf8570f6ad09d49003f69cca1ea9d20",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "[\n  {\n    \"icon\": \"i-puzzle\",\n    \"title\": \"Struktureret levering fra idé til drift\",\n    \"description\": \"Omsætter krav til enkle løsninger, prioriterer klart, leverer hurtigt og sikrer stabil drift med løbende forbedringer.\"\n  },\n  {\n    \"icon\": \"i-ai\",\n    \"title\": \"Anvendt agentudvikling og automation\",\n    \"description\": \"Bygger og forbedrer AI‑agenter og LLM‑drevne flows fra prototype til produktion med fokus på pålidelighed.\"\n  },\n  {\n    \"icon\": \"i-heart\",\n    \"title\": \"Klar, menneskecentreret kommunikation i samarbejde\",\n    \"description\": \"Skaber fælles forståelse, indsamler feedback og omsætter brugerbehov til enkle flows og tydelig produktretning.\"\n  }\n]"
+          }
+        ],
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "low",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "none",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 544,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 964,
+      "output_tokens_details": {
+        "reasoning_tokens": 768
+      },
+      "total_tokens": 1508
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

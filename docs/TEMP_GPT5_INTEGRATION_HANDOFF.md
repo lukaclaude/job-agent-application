@@ -389,6 +389,11 @@ Placement
   - Preview (before/after), Style goals (1‑liner), toggles (`micro_flourish`, `merge_similar_paragraphs`, `max_merges`).
   - Actions: Polish → Accept → Revert.
   - Runs one Responses call (tool_choice: 'none') with JD + lukafy.yaml + draft/evidence_map (read‑only).
+ 
+Versioning (in‑session + optional archive)
+- Lukafy Modal: maintains a small in‑session history of polished outputs (Prev/Next) persisted in localStorage; cleared by “Reset Session”.
+- Main editor: Undo/Redo for accepted drafts (Lukafy/Refine/manual), persisted in localStorage; cleared by “Reset Session”.
+- Output archive: On Accept, the polished draft is also written to `applications/<title>-<company>-<YYYY-MM-DD>/output-archive/<timestamp>-lukafy.md` (same for Refine — `*-refine.md`), so prior outputs remain accessible outside the app.
 
 Guardrails
 - Lukafy is optional and additive; does not alter prior flows.
