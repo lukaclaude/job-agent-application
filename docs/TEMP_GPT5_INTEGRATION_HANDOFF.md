@@ -259,6 +259,13 @@ Task: Optimize GPT‑5 Claims finalization (reduce fallback ladder)
 
 ---
 
+Updates — Suggest Plan Refinements (Applied)
+
+- Motivation‑first: Bullet #1 now distills Motivation/Angle from Notes (first‑person; one line).
+- Finalization nudge: aims for 6–10 concise bullets; NEVER fabricate; larger token cap; one retry if underfilled; accepts fewer bullets when appropriate.
+- Post‑process: bullet normalization + near‑duplicate removal before insertion.
+- Language fidelity: Nudges request output in the working language (DA/EN) to match prior turns.
+
 ## Section F — Transport Stabilization (Tauri Backend Proxy)
 
 Objective
@@ -340,6 +347,17 @@ To‑Do / Next
 
 ---
 
+Additional Improvements (Applied)
+
+- Contextual Suggestion (Compose): Replaced static English “tactics” with a GPT‑5–generated, context‑aware suggestion line (JD + validated claims + persona). Strict validator enforces language match (DA/EN), overlap with JD/claims, and length window; suggestion is omitted if not additive.
+- Evidence Filter UX: “Apply” auto‑loads Suggested if needed and posts a selection summary. After Plan, Suggested auto‑loads, filter opens on Suggested, and plan‑referenced items are preselected.
+- Danish Parity: Claims validator includes JD tokens in the grounding lexicon and raises OOV tolerance for Danish; AI‑leaning retrieval pulls up to 2 projects to reduce false rejections.
+- Refine Draft: Prompt updated to apply the user’s instruction fully; defaults to retain important narrative details; JD passed for language alignment; no new facts/orgs/tools/metrics beyond the draft by default. Fallback routed via backend proxy; disabled on empty input; “No visible changes” feedback when identical.
+- History Editor: Fixed absolute‑path save in backend so Save/PDF work from the History tab editors.
+- Progress Banner: Added for Plan, Draft, Summary, and Resume export with intelligent subtext; monotonic bar.
+- Export Resume Digest: Post‑export modal summarizes adapted sections with Copy + Open in Finder.
+- Toolbar: Grouped into stages (Develop, Save, Polish, Export) with icons and stacked buttons for clarity.
+
 ## Section G — Lukafy Final Polish (To‑Do)
 
 Objective
@@ -348,25 +366,33 @@ Objective
   - Infusing personal voice using the Observations document and key rules from `writing/style.yaml` (tone, phrasing, dash policy).
 
 Inputs
-- `cover_letter_md` and `evidence_map` from Compose.
-- Observations document (persona/voice cues) under `Data-inputs/...`.
-- Selected style guidelines from `writing/style.yaml`.
+- `cover_letter_md` and `evidence_map` from Compose (read‑only; do not change citations).
+- Persona style file `library/writing/lukafy.yaml` (authoritative, style‑only):
+  - Encodes abstracted style dimensions (warmth, cadence, directness, connector types, verb themes, imagery tolerance), opener/closer patterns (goals, not lines), anti‑robot heuristics, and optional controls (`micro_flourish`, `merge_similar_paragraphs`, `max_merges`).
+  - Built offline from `./Data-inputs/workfiles/Luka/personality_observations.txt` and prior letters (DA/EN). Observations are NOT passed verbatim at runtime.
+- JD text for language and terminology alignment (no addition of JD‑only facts).
 
 Hard Constraints
-- Do not introduce new facts, metrics, or org names not present in evidence.
+- No new facts, metrics, orgs, tools beyond the current draft.
 - Preserve first‑person voice and portfolio policy.
-- Preserve overall narrative (opener → claims → proof → close) and citations.
+- Maintain overall narrative (opener → claims → proof → close) and all citations (evidence_map unchanged).
+- Language fidelity: match JD language (DA/EN) exclusively.
 
 Outputs
 - Revised `cover_letter_md` (narrative retained, grounded, “Luka‑ified”).
-- `warnings` if any phrases were softened/removed due to weak grounding.
-- Debug captures: `lukafy.request-*`, `lukafy.response-*` with payload/preview (no secrets).
+- Optional merges: If `merge_similar_paragraphs` is on, merge up to `max_merges` adjacent paragraphs with strong topical overlap (e.g., closely related AI/LLM themes) for cohesion; keep all details; no fabricated bridges.
+- `warnings` if any requested stylistic move was skipped due to constraints.
+- Debug captures: `lukafy.request-*`, `lukafy.response-*`, and minimal `lukafy.diff-*` (no secrets).
 
 Placement
-- UI: Add a “Lukafy” button next to Export. Runs one Responses call (tool_choice: 'none') with Observations + style snippets + cover_letter_md + evidence_map.
+- UI: Add a “Lukafy (style polish)” button in the Polish stage (Compose toolbar). Opens a modal with:
+  - Preview (before/after), Style goals (1‑liner), toggles (`micro_flourish`, `merge_similar_paragraphs`, `max_merges`).
+  - Actions: Polish → Accept → Revert.
+  - Runs one Responses call (tool_choice: 'none') with JD + lukafy.yaml + draft/evidence_map (read‑only).
 
 Guardrails
-- No prompt changes to existing flows; Lukafy is optional and additive.
+- Lukafy is optional and additive; does not alter prior flows.
+- style.yaml is not passed at runtime; lukafy.yaml is the single style source for Lukafy. A preflight check ensures no direct contradictions with global policies (e.g., URL policy, dash usage).
 - gpt‑4o fallback unchanged.
 
 Tasks

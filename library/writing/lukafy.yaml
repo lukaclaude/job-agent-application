@@ -1,0 +1,99 @@
+version: 1
+
+guards:
+  # Runtime safety — keep content intact while polishing style
+  no_new_facts: true
+  preserve_evidence_map: true
+  language: inherit            # match JD language (DA/EN) strictly
+  no_urls_in_body: true
+  dash_policy_da: " - "
+  portfolio_policy: footer_only
+  structure_hint: keep_order   # opener → claims/proofs → close
+
+controls:
+  micro_flourish: false        # allow at most one short human touch line when helpful
+  merge_similar_paragraphs: true
+  max_merges: 1
+  intensity: balanced          # subtle | balanced | bold
+
+languages:
+  da:
+    cadence:
+      target_distribution: { short: 0.20, medium: 0.60, long: 0.20 }
+      max_consecutive_complex: 2
+      allow_short_emphasis: true
+      avoid_repeated_openers: true
+    lexicon:
+      everyday_danish: true              # use words a Dane would naturally use in everyday professional language
+      prefer_danish_equivalents: true    # choose Danish equivalents over anglicisms when natural
+      domain_terms_from_jd_allowed: true # keep domain terms that appear in the JD
+      if_term_feels_odd_in_da: rephrase_smoothly # paraphrase to a natural Danish expression when an English loan word would feel off
+    rhetorical_moves:
+      - id: identity_to_role
+        purpose: "forankre motivation/identitet i rolle/mission på 1–2 linjer"
+        constraints: "konkret, menneskelig; uden klichéer; pivotér hurtigt til anvendt værdi"
+      - id: tech_to_people
+        purpose: "bro mellem systemer/teknologi og menneskelige resultater"
+        constraints: "fremhæv klarhed, anvendelse og effekt; undgå jargontætte formuleringer"
+      - id: reason_why
+        purpose: "forklar hvorfor et valg/erfaring er relevant for opgaven"
+        constraints: "lige‑ud, jordnær forklaring; ingen slogans"
+      - id: future_looking
+        purpose: "vende blikket fremad mod samarbejde og næste skridt"
+        constraints: "én linje, inviterende, professionel"
+      - id: concise_wrap_up
+        purpose: "intelligent, kort opsummering af hvad jeg bidrager med før afslutning"
+        constraints: "én sætning; præcis og konkret"
+    imagery:
+      tolerance: moderate
+      triggers: "brug hvis det tydeliggør brand/identitet eller afklarer en kompleks idé"
+      constraints: "aldrig dekorativt; drop billedsprog hvis tvivl"
+    opener_pattern_goal: "justér identitet → rolle/mission i 1–2 linjer; pivotér straks til anvendt værdi"
+    closer_pattern_goal:
+      brand_flavored_condition: "brug brand‑tonet afslutning når JD/brand‑tone tydeligt inviterer det; ellers ren professionel afslutning"
+    cohesion:
+      merge_policy: "sammenlæg nært beslægtede afsnit (emnemæssigt overlap) for mere sammenhæng"
+      preserve_details: true
+      fabricate_bridges: false
+    anti_robot:
+      avoid_cliches: true
+      avoid_repeated_scaffolds: true
+      limit_adverbs_per_paragraph: 2
+
+  en:
+    cadence:
+      target_distribution: { short: 0.20, medium: 0.60, long: 0.20 }
+      max_consecutive_complex: 2
+      allow_short_emphasis: true
+      avoid_repeated_openers: true
+    rhetorical_moves:
+      - id: identity_to_role
+        purpose: "anchor motivation/identity to the role/mission in 1–2 lines"
+        constraints: "concrete, human; no clichés; pivot quickly to applied value"
+      - id: tech_to_people
+        purpose: "bridge systems/technology to human outcomes"
+        constraints: "emphasize clarity, applicability, and effect; avoid jargon‑heavy phrasing"
+      - id: reason_why
+        purpose: "explain why a choice/experience matters for this role"
+        constraints: "plain, grounded; no slogans"
+      - id: future_looking
+        purpose: "look ahead to collaboration and next steps"
+        constraints: "one line; inviting, professional"
+      - id: concise_wrap_up
+        purpose: "concise, intelligent summary of what I actually bring before the close"
+        constraints: "one sentence; crisp and concrete"
+    imagery:
+      tolerance: moderate
+      triggers: "use when it clarifies a complex idea or reinforces brand identity"
+      constraints: "never decorative; drop it if unsure"
+    opener_pattern_goal: "align identity → role/brand in 1–2 lines; pivot immediately to practical value"
+    closer_pattern_goal:
+      brand_flavored_condition: "use brand‑flavored close when JD/brand tone clearly invites it; otherwise use a clean professional close"
+    cohesion:
+      merge_policy: "merge adjacent paragraphs with strong topical overlap to improve cohesion"
+      preserve_details: true
+      fabricate_bridges: false
+    anti_robot:
+      avoid_cliches: true
+      avoid_repeated_scaffolds: true
+      limit_adverbs_per_paragraph: 2

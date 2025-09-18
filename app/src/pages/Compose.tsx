@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { listFiles, searchLibrary, readFile, parseYaml, exportSession, revealInFinder, renderPdf } from '@/services/tauri'
 import { exportHtmlCoverLetter, exportHtmlResume } from '@/services/exportHtml'
-import { generateResumeSummary, generateResumeSkills, generateResumeStrengths } from '@/services/llm'
+import { generateResumeSummary, generateResumeSkills, generateResumeStrengths, generateLukafyPolish } from '@/services/llm'
 import { composeSystemPrompt, buildComposeUserPrompt, claimsSystemPrompt, buildClaimsUserPrompt, planSystemPrompt, buildPlanUserPrompt } from '@/lib/prompts'
 import { composeWithChatGPT, buildClaimsWithChatGPT, sanitizeDraftWithChatGPT, suggestPlanWithChatGPT, refineDraftWithChatGPT, generateResumeExperienceLines } from '@/services/llm'
 import { retrieveEvidence } from '@/services/retrieval'
@@ -74,6 +74,14 @@ export default function Compose() {
   const [exportDigestText, setExportDigestText] = useState<string>('')
   const [exportDigestPath, setExportDigestPath] = useState<string|null>(null)
   const [digestCopied, setDigestCopied] = useState<boolean>(false)
+  // Lukafy modal + controls
+  const [lukafyOpen, setLukafyOpen] = useState<boolean>(false)
+  const [lukafyBusy, setLukafyBusy] = useState<boolean>(false)
+  const [lukafyPreview, setLukafyPreview] = useState<string>('')
+  const [lukafyGoals, setLukafyGoals] = useState<string>('')
+  const [lukafyFlourish, setLukafyFlourish] = useState<boolean>(() => { try { return !!JSON.parse(localStorage.getItem('lukafy.settings')||'{}').flourish } catch { return false } })
+  const [lukafyMerge, setLukafyMerge] = useState<boolean>(() => { try { const s=JSON.parse(localStorage.getItem('lukafy.settings')||'{}'); return (s.merge ?? true) } catch { return true } })
+  const [lukafyMaxMerges, setLukafyMaxMerges] = useState<number>(() => { try { const s=JSON.parse(localStorage.getItem('lukafy.settings')||'{}'); return Number(s.maxMerges||1) } catch { return 1 } })
   // Evidence filter state
   const [filterOpen, setFilterOpen] = useState<boolean>(false)
   const [filterTab, setFilterTab] = useState<'suggested'|'all'>('suggested')
@@ -1366,6 +1374,34 @@ export default function Compose() {
     }
   }
 
+  async function lukafyNow() {
+    try {
+      setLukafyBusy(true)
+      const settings = JSON.parse(localStorage.getItem('settings') || '{}')
+      if (!settings.apiKey) { alert('Please add your OpenAI API key in Settings.'); return }
+      // Persist current controls
+      try { localStorage.setItem('lukafy.settings', JSON.stringify({ flourish: lukafyFlourish, merge: lukafyMerge, maxMerges: lukafyMaxMerges })) } catch {}
+      // Load lukafy.yaml config
+      const cfg = await parseYaml('writing/lukafy.yaml')
+      const lang = (resumeLang === 'auto' ? detectLangFromJd(jd) : resumeLang) as 'en'|'da'
+      const out = await generateLukafyPolish({
+        apiKey: settings.apiKey,
+        model: settings.model || 'gpt-5',
+        jd,
+        draft,
+        lukafyConfig: cfg,
+        controls: { micro_flourish: lukafyFlourish, merge_similar_paragraphs: lukafyMerge, max_merges: lukafyMaxMerges, style_goals: lukafyGoals },
+        lang,
+        reasoningEffort: 'low',
+      })
+      setLukafyPreview(out)
+    } catch (e:any) {
+      alert('Lukafy failed: ' + (e?.message || e))
+    } finally {
+      setLukafyBusy(false)
+    }
+  }
+
   function clearFields() {
     setCompany(''); setTitle(''); setJd(''); setNotes('')
     localStorage.removeItem('composeInputs')
@@ -1397,6 +1433,9 @@ export default function Compose() {
     // Refine text
     setRefineText('')
   }
+
+  // Lukafy Modal UI
+  const showLukafy = lukafyOpen
 
   return (
     <>
@@ -1444,21 +1483,62 @@ export default function Compose() {
           <label>Thoughts / Rough Draft (optional)</label>
           <textarea value={notes} onChange={e=>setNotes(e.target.value)} placeholder="Key points you want included" />
         </div>
-        <div className="toolbar">
-          <button onClick={initialize} disabled={busy}>Initialize</button>
-          <button onClick={suggestPlan} disabled={disabled || busy}>
-            {busyAction==='plan' ? (<span>Generating… <Spinner /></span>) : 'Suggest Plan'}
-          </button>
-          <button onClick={draftNow} disabled={disabled || busy}>
-            {busyAction==='draft' ? (<span>Generating… <Spinner /></span>) : 'Generate Draft'}
-          </button>
-          <button onClick={exportInputs} disabled={disabled || busy}>Export Inputs</button>
-          <button onClick={exportAll} disabled={disabled || !draft || busy}>Export Draft</button>
-          <button onClick={sanitizeNow} disabled={!draft || !claims || busy}>
-            {busyAction==='sanitize' ? (<span>Generating… <Spinner /></span>) : 'Sanitize Draft'}
-          </button>
-          <button onClick={()=> setHtmlOpen(true)} disabled={!draft || busy}>Export HTML</button>
-          <button onClick={()=> openResumeModal()} disabled={!draft || busy}>Export Resume HTML</button>
+        <div className="toolbar-row" style={{display:'flex', gap:16, margin:'10px 0 6px', overflowX:'auto', paddingBottom:6, alignItems:'flex-start'}}>
+          {/* Stage 1 */}
+          <div style={{minWidth:260, paddingLeft:6}}>
+            <div style={{display:'flex', alignItems:'center', gap:6, marginBottom:6}}>
+              <span aria-hidden style={{fontSize:14}}>🧭</span>
+              <div style={{fontWeight:700, fontSize:12.5, letterSpacing:.2, opacity:.85}}>Stage 1 — Develop</div>
+            </div>
+            <div style={{display:'flex', flexDirection:'column', gap:6}}>
+              <button onClick={initialize} disabled={busy} style={{width:'100%'}}>Initialize</button>
+              <button onClick={suggestPlan} disabled={disabled || busy} style={{width:'100%'}}>
+                {busyAction==='plan' ? (<span>Generating… <Spinner /></span>) : 'Suggest Plan'}
+              </button>
+              <button onClick={draftNow} disabled={disabled || busy} style={{width:'100%'}}>
+                {busyAction==='draft' ? (<span>Generating… <Spinner /></span>) : 'Generate Draft'}
+              </button>
+            </div>
+          </div>
+          {/* Divider */}
+          <div aria-hidden style={{alignSelf:'stretch', width:1, background:'#2a2f35'}}/>
+          {/* Stage 2 */}
+          <div style={{minWidth:220, paddingLeft:6}}>
+            <div style={{display:'flex', alignItems:'center', gap:6, marginBottom:6}}>
+              <span aria-hidden style={{fontSize:14}}>💾</span>
+              <div style={{fontWeight:700, fontSize:12.5, letterSpacing:.2, opacity:.85}}>Stage 2 — Save</div>
+            </div>
+            <div style={{display:'flex', flexDirection:'column', gap:6}}>
+              <button onClick={exportInputs} disabled={disabled || busy} style={{width:'100%'}}>Export Inputs</button>
+              <button onClick={exportAll} disabled={disabled || !draft || busy} style={{width:'100%'}}>Export Draft</button>
+            </div>
+          </div>
+          <div aria-hidden style={{alignSelf:'stretch', width:1, background:'#2a2f35'}}/>
+          {/* Stage 3 */}
+          <div style={{minWidth:220, paddingLeft:6}}>
+            <div style={{display:'flex', alignItems:'center', gap:6, marginBottom:6}}>
+              <span aria-hidden style={{fontSize:14}}>✨</span>
+              <div style={{fontWeight:700, fontSize:12.5, letterSpacing:.2, opacity:.85}}>Stage 3 — Polish</div>
+            </div>
+            <div style={{display:'flex', flexDirection:'column', gap:6}}>
+              <button onClick={sanitizeNow} disabled={!draft || !claims || busy} style={{width:'100%'}}>
+                {busyAction==='sanitize' ? (<span>Generating… <Spinner /></span>) : 'Sanitize Draft'}
+              </button>
+              <button onClick={()=> setLukafyOpen(true)} disabled={!draft || busy} style={{width:'100%'}}>Lukafy</button>
+            </div>
+          </div>
+          <div aria-hidden style={{alignSelf:'stretch', width:1, background:'#2a2f35'}}/>
+          {/* Stage 4 */}
+          <div style={{minWidth:260, paddingLeft:6}}>
+            <div style={{display:'flex', alignItems:'center', gap:6, marginBottom:6}}>
+              <span aria-hidden style={{fontSize:14}}>📤</span>
+              <div style={{fontWeight:700, fontSize:12.5, letterSpacing:.2, opacity:.85}}>Stage 4 — Export</div>
+            </div>
+            <div style={{display:'flex', flexDirection:'column', gap:6}}>
+              <button onClick={()=> setHtmlOpen(true)} disabled={!draft || busy} style={{width:'100%'}}>Export Cover Letter</button>
+              <button onClick={()=> openResumeModal()} disabled={!draft || busy} style={{width:'100%'}}>Export Resume</button>
+            </div>
+          </div>
         </div>
 
         <div className="refine" style={{marginTop:8}}>
@@ -1912,6 +1992,57 @@ export default function Compose() {
                 <pre style={{whiteSpace:'pre-wrap'}}>{JSON.stringify((debug as any)?.strengths_validator || [], null, 2)}</pre>
               </div>
             )}
+          </div>
+        </div>
+      )}
+      {lukafyOpen && (
+        <div style={{position:'fixed', inset:0, background:'rgba(0,0,0,0.5)', display:'flex', alignItems:'center', justifyContent:'center', zIndex:1000}}>
+          <div style={{background:'#141517', color:'#e6edf3', border:'1px solid #2a2f35', borderRadius:8, padding:16, width:900, maxWidth:'95%', maxHeight:'85vh', overflow:'auto'}}>
+            <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:8}}>
+              <strong>Lukafy — Style Polish</strong>
+              <button onClick={()=> setLukafyOpen(false)} style={{background:'#22272e', color:'#e6edf3', border:'1px solid #3a3f45', borderRadius:6, padding:'6px 10px'}}>Close</button>
+            </div>
+            <div style={{display:'grid', gridTemplateColumns:'1fr 320px', gap:12}}>
+              <div>
+                <div style={{fontWeight:600, marginBottom:6}}>Preview</div>
+                <div style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap:8}}>
+                  <div style={{border:'1px solid #2a2f35', borderRadius:6, padding:8}}>
+                    <div style={{fontSize:12, opacity:.8, marginBottom:6}}>Original</div>
+                    <pre style={{whiteSpace:'pre-wrap', margin:0}}>{draft}</pre>
+                  </div>
+                  <div style={{border:'1px solid #2a2f35', borderRadius:6, padding:8}}>
+                    <div style={{fontSize:12, opacity:.8, marginBottom:6}}>Polished</div>
+                    <pre style={{whiteSpace:'pre-wrap', margin:0}}>{lukafyPreview || '(Run Lukafy to preview...)'}</pre>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div className="field">
+                  <label>Style goals (optional)</label>
+                  <input value={lukafyGoals} onChange={e=> setLukafyGoals(e.target.value)} placeholder="e.g., slightly more personal tone; keep cadence varied" style={{background:'#0f1214', color:'#e6edf3', border:'1px solid #2a2f35', borderRadius:6, padding:'6px 8px', width:'100%'}} />
+                </div>
+                <div className="field" style={{marginTop:6}}>
+                  <label><input type="checkbox" checked={lukafyFlourish} onChange={e=> setLukafyFlourish(e.target.checked)} /> Allow one micro‑flourish</label>
+                </div>
+                <div className="field" style={{marginTop:6}}>
+                  <label><input type="checkbox" checked={lukafyMerge} onChange={e=> setLukafyMerge(e.target.checked)} /> Merge similar paragraphs</label>
+                  {lukafyMerge && (
+                    <div style={{display:'flex', alignItems:'center', gap:8, marginTop:6}}>
+                      <span style={{fontSize:12, opacity:.8}}>Max merges</span>
+                      <select value={lukafyMaxMerges} onChange={e=> setLukafyMaxMerges(Number(e.target.value))} style={{background:'#0f1214', color:'#e6edf3', border:'1px solid #2a2f35', borderRadius:6, padding:'4px 6px'}}>
+                        <option value={1}>1</option>
+                        <option value={2}>2</option>
+                      </select>
+                    </div>
+                  )}
+                </div>
+                <div className="actions" style={{display:'flex', gap:8, marginTop:10}}>
+                  <button onClick={lukafyNow} disabled={lukafyBusy || !draft}>{lukafyBusy ? (<span>Polishing… <Spinner /></span>) : 'Polish'}</button>
+                  <button onClick={()=> { if (lukafyPreview) { setDraft(lukafyPreview); setMessages(m => [...m, { role:'assistant', content:'Lukafy applied.' }]); setLukafyOpen(false); } }} disabled={!lukafyPreview}>Accept</button>
+                  <button onClick={()=> setLukafyPreview('')} disabled={lukafyBusy || !lukafyPreview}>Revert preview</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       )}

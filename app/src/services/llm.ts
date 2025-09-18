@@ -129,6 +129,57 @@ async function writeDebugCapture(kind: string, data: any) {
   } catch (e) { /* swallow */ }
 }
 
+export async function generateLukafyPolish(params: {
+  apiKey: string
+  model?: string
+  jd: string
+  draft: string
+  lukafyConfig: any
+  controls?: { micro_flourish?: boolean; merge_similar_paragraphs?: boolean; max_merges?: number; style_goals?: string }
+  lang: 'en'|'da'
+  reasoningEffort?: 'minimal'|'low'|'medium'
+}): Promise<string> {
+  const { apiKey, jd, draft, lukafyConfig, lang } = params
+  let model = params.model || 'gpt-5'
+  const sys = `You are a style‑polish assistant.
+Maintain content and citations; do not introduce new facts, employers, tools, or metrics beyond the existing draft.
+Match the JD language strictly (${lang === 'da' ? 'Danish' : 'English'}). Keep portfolio/signature/citation policy intact.
+Use the persona style cues and controls below to adjust voice, cadence, connectors, and rhythm.
+Never mention persona or configuration; interpret style cues implicitly. Return only the rewritten draft.`
+  const config = JSON.stringify(lukafyConfig || {}, null, 2)
+  const goals = (params.controls?.style_goals || '').trim()
+  const controls = {
+    micro_flourish: !!params.controls?.micro_flourish,
+    merge_similar_paragraphs: !!params.controls?.merge_similar_paragraphs,
+    max_merges: Math.max(0, Math.min(5, params.controls?.max_merges ?? 1)),
+    intensity: String((lukafyConfig?.controls?.intensity || 'balanced')).toLowerCase()
+  }
+  const user = `JD (for language/terminology alignment only; do not add JD‑only facts):\n"""\n${jd}\n"""\n\nPersona style config (lukafy.yaml — do not quote; interpret as style):\n${config}\n\nControls:\n${JSON.stringify(controls)}\n${goals ? `\nStyle goals (optional):\n${goals}\n` : ''}\n\nDraft:\n"""\n${draft}\n"""\n\nTasks:\n- Preserve all meaningful content; no new facts/orgs/tools/metrics.\n- Rewrite to reflect persona style (cadence, connectors, verb themes, imagery tolerance).\n- Language: ${lang === 'da' ? 'Danish' : 'English'} only; no mixing.\n- If merge_similar_paragraphs is true, merge up to max_merges adjacent paragraphs with strong topical overlap to improve cohesion; keep all details; do not fabricate bridges.\n- If micro_flourish is true, you may add at most one short human touch line where it naturally improves flow.\n- Keep opener → proofs → close shape and footer policy.\n- Return ONLY the rewritten draft.`
+  if (isGpt5(model)) {
+    const input = [ { role:'system', content:[{type:'input_text', text: sys}] }, { role:'user', content:[{type:'input_text', text: user}] } ]
+    const payload = { model, input, max_output_tokens: 2400, text: { format: { type:'text' }, verbosity: 'low' as const }, reasoning: { effort: (params.reasoningEffort || 'low') as any }, tool_choice: 'none' as const, parallel_tool_calls: false as const }
+    await writeDebugCapture('lukafy.request', { lang, controls, cfg_keys: Object.keys(lukafyConfig||{}), jd_chars: jd.length })
+    const json = await responsesCreate(apiKey, payload, { tag: 'lukafy.generate' })
+    const out = extractOutputText(json)
+    await writeDebugCapture('lukafy.response', { preview: (out||'').slice(0, 800) })
+    if (!out) throw new Error('No content returned from Lukafy polish')
+    return out
+  }
+  // Chat fallback
+  const payload = { model, messages: [ { role:'system', content: sys }, { role:'user', content: user } ], temperature: 0.3 }
+  let text = await openaiChat({ apiKey, payload, tag: 'lukafy.chat' })
+  let json = JSON.parse(text)
+  if (!json?.choices && (String(text).toLowerCase().includes('model') || /invalid|unknown/i.test(text))) {
+    model = 'gpt-4o'
+    const payload2 = { model, messages: [ { role:'system', content: sys }, { role:'user', content: user } ], temperature: 0.3 }
+    text = await openaiChat({ apiKey, payload: payload2, tag: 'lukafy.chat.fallback4o' })
+    json = JSON.parse(text)
+  }
+  const content = json.choices?.[0]?.message?.content
+  if (!content) throw new Error('No content returned from Lukafy polish')
+  return content
+}
+
 export async function suggestPlanWithChatGPT(params: {
   apiKey: string
   systemPrompt: string

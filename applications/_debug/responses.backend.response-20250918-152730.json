@@ -1,0 +1,7 @@
+{
+  "attempt": 1,
+  "elapsed_ms": 14339,
+  "ok": true,
+  "tag": "lukafy.generate",
+  "url": "https://api.openai.com/v1/responses"
+}

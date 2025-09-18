@@ -1,0 +1,16 @@
+{
+  "lang": "da",
+  "controls": {
+    "micro_flourish": true,
+    "merge_similar_paragraphs": true,
+    "max_merges": 1,
+    "intensity": "balanced"
+  },
+  "cfg_keys": [
+    "controls",
+    "guards",
+    "languages",
+    "version"
+  ],
+  "jd_chars": 4546
+}
