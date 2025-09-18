@@ -1,0 +1,5 @@
+- Fokus i ansøgning: vise evne til at undervise og rådgive i Copilot (Studio + O365), omsætte kundebehov til konkrete løsninger, holde mig opdateret og forbedre kursusmateriale løbende, samt demonstrere
+
+Ansøgning skal være rodfæstet i min passion for LLM-sprogmodeller, teknologiens udvikling og mit eget ønske om at udvikle mig med den. Jeg tror på, at teknologien bliver en del af fundamentet for den fremtid vi går i møde, og udover at jeg gerne vil være en del af det, så vil jeg også gerne være med til at forme den.
+Fremhæv i sær mine erfaringer og projekter, som har involveret AI, automatisering og kodning, foruden at supplere med, at min brede erfaring med service-management i enterprise IT-sektoren og uddannelse indenfor kreativ konceptudvikling, skaber et unikt fundament for at jeg udfolde mig og favne bredt.
+Fokuser på motivation og interesse, underbyg med evner.

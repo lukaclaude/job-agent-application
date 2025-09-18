@@ -1,0 +1,101 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Return only the final JSON object per the contract (keys: \"cover_letter_md\", \"evidence_map\", \"warnings\"). No commentary, no tool mentions."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 3600,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "low"
+    },
+    "tool_choice": "none",
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_68cbdbf7c3488193b026d1d96511e476016f95b4782f4b89"
+  },
+  "response": {
+    "id": "resp_68cbdc14e18c81939190fa2ffb4e69a4016f95b4782f4b89",
+    "object": "response",
+    "created_at": 1758190613,
+    "status": "completed",
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 3600,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_68cbdc15b25081939447ea88c2fc138d016f95b4782f4b89",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "msg_68cbdc24348c8193af00c3156c8dbbc8016f95b4782f4b89",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"cover_letter_md\": \"Kombinationen af at bygge målrettede AI‑agenter og levere værdi i virkeligheden tiltaler mig – især jeres miks af produktudvikling og kundeprojekter samt plads til eksperimenter.\\n\\nJeg har bygget en domæneforankret drafting‑agent til en ejerforeningsbestyrelse, der genererede policy‑alignerede svar og deep‑linkede til kilder for verificering. Det er samme princip, jeg vil tage med ind i at designe robuste agenter med tydelig værktøjsbrug, klare beslutningsrammer og sporbarhed fra input til output. Jeg bruger letvægts‑prototyper med LLM’er til hurtigt at teste koncepter og stramme feedback‑loopet, så beslutninger forbliver brugerfokuserede og on brief.\\n\\nJeg har også konstrueret en end‑to‑end automatiseret analyseflow til finansdata, der aggregerede data, brugte AI til scoring og syntese, skrev til både Sheets og Firestore og publicerede planlagte outputs til et delbart dashboard. Det viser den driftstænkning I efterspørger – fra integrationer og orkestrering til synlige outputs, der kan monitoreres og forbedres løbende via logs, feedback og klare artefakter.\\n\\nFra en mere kompleks driftsvinkel har jeg koordineret integrationen af Rejsekort‑systemet for DSB med præcis planlægning og eksekvering for at bevare servicekontinuitet – og leverede inden for deadlines og rammer. Den disciplin vil jeg bruge til at tænke i observability fra start og definere fejlstrategier, så agenter og flows kan køre stabilt og blive forbedret iterativt.\\n\\nJeg har desuden optimeret support‑workflows, bygget en omfattende vidensbase og fungeret som bindeled mellem kunder, interne teams og partnere for at styrke responsivitet. Det spejler jeres fokus på løsninger, der virker i praksis – med dokumenterede beslutninger og komponenter, som kan genbruges på tværs.\\n\\nSom lille, praktisk forslag til jeres interne produkter vil jeg starte med et let eval‑ og observability‑lag omkring agenterne: en kompakt metrik‑ og logopsamling plus en enkel feedback‑loop, så læring hurtigt omsættes til forbedringer og komponenterne bliver nemme at genbruge.\\n\\nJeg vil gerne tage en samtale om, hvordan jeg kan bygge og udvikle agenter hos HverdagsAI – og hvordan vi kan omsætte nysgerrighed og eksperimenter til stabile, værdiskabende løsninger.\\n\\nDe bedste hilsner\\nLuka Claudewitz\\n\\nPlease see more selected work at www.lukalike.com\",\n  \"evidence_map\": {\n    \"experience_bullets\": [\n      {\n        \"id\": \"nnit-b2\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"nnit-b7\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"admire-b3\",\n        \"file\": \"experience/admire_quality-coordinator_customer-service-lead.yaml\"\n      },\n      {\n        \"id\": \"admire-b2\",\n        \"file\": \"experience/admire_quality-coordinator_customer-service-lead.yaml\"\n      },\n      {\n        \"id\": \"admire-b4\",\n        \"file\": \"experience/admire_quality-coordinator_customer-service-lead.yaml\"\n      }\n    ],\n    \"achievements\": [\n      \"nnit_rejsekort_integration\"\n    ],\n    \"projects\": [\n      \"ai-analyst\",\n      \"hoa-ai-responder\"\n    ],\n    \"phrasing_refs\": []\n  },\n  \"warnings\": [\n    \"No hands-on Python, n8n, or RAG experience claimed; can be added if you want to include training or examples.\",\n    \"No claims about GitHub/Microsoft Copilot usage, vector databases, or specific eval frameworks included due to lack of grounded evidence.\",\n    \"Language fluency and teaching preferences were not asserted; confirm if you want them mentioned.\"\n  ]\n}"
+          }
+        ],
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_68cbdbf7c3488193b026d1d96511e476016f95b4782f4b89",
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "low",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "none",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 8210,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 1829,
+      "output_tokens_details": {
+        "reasoning_tokens": 896
+      },
+      "total_tokens": 10039
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

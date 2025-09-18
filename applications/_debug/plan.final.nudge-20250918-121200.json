@@ -1,0 +1,101 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Write in the same language as earlier (Danish or English) plan bullets now. Aim for 6–10 concise bullets; NEVER fabricate. If fewer are supported, return fewer.\n- Bullet 1: Motivation/angle distilled from the Notes (first-person, one line).\n- Keep lines short and concrete.\n- Plain text bullets only; no JSON; no meta commentary; no tool mentions."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 2000,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "low"
+    },
+    "reasoning": {
+      "effort": "low"
+    },
+    "tool_choice": "none",
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_68cbdab58d14819091bb65b420da5fca0260786f3ee6aaac"
+  },
+  "response": {
+    "id": "resp_68cbdac97fec81908c3c463df2d1222a0260786f3ee6aaac",
+    "object": "response",
+    "created_at": 1758190281,
+    "status": "completed",
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 2000,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_68cbdacaa3588190a3ae3e4344f1c9640260786f3ee6aaac",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "msg_68cbdae51ba48190a85b7e626174662f0260786f3ee6aaac",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "- Jeg vil fremhæve min passion for AI-assisteret kode, LLM’er og at lære hurtigt i takt med teknologien – og at rollen rammer min kombi af vibecoding, automatisering og kundeværdi.\n- Prioritér at adressere: bygge målrettede AI‑agenter med værktøjsbrug/planlægning; orkestrere integrationsflows og fejlstrategier; API/database-integration; drift/observability med metrics/logs; bidrag til interne produkter og eksperimentdag.\n- Vise E2E-automatisering: min AI‑Analyst platform samler data, scorer/syntetiserer med AI, skriver til Sheets + Firestore og publicerer planlagte outputs til et delbart dashboard (projects/ai-analyst.yaml).\n- Vise domæne‑grounded agent: HOA Board AI Responder genererer svar forankret i vedtægter og deep‑linker kilder for verificering – målrettet “rigtige agenter” frem for generiske bots (projects/hoa-ai-responder.yaml).\n- Underbyg drift/forbedring: erfaring med KPI‑rapportering og at reducere gennemløbstid (−30%) samt rammer for stabil eksekvering og dokumentation (experience/novo-nordisk-it_change-manager.yaml; achievements/nnit_change_efficiency.yaml).\n- Underbyg servicefokus: dokumenteret forbedring af svartider (−40%) og opbygning af vidensbaser/flows, som spejler HverdagsAIs fokus på værdi i virkeligheden (experience/admire_quality-coordinator_customer-service-lead.yaml; achievements/admire_response_time.yaml).\n- LLM‑værktøjsrutine: fremhæve arbejde med Claude/Gemini/Codex via CLI + VS Code/GitHub og grundlæggende n8n‑forståelse; positionere hurtig ramp‑up til Python/n8n i praksis med fokus på kvalitet og iteration.\n- Idea (differentiator): foreslå et letvægts eval‑/observability‑modul til interne agenter (metrics, log‑samling, feedback‑loop) for hurtigere iteration og genbrugelige komponenter.\n- Kilder at referere: projects/ai-analyst.yaml; projects/hoa-ai-responder.yaml; experience/novo-nordisk-it_change-manager.yaml; achievements/nnit_change_efficiency.yaml; experience/admire_quality-coordinator_customer-service-lead.yaml; achievements/admire_response_time.yaml.\n- Caution: ikke oversælge hands‑on Python/n8n produktionserfaring (ram det som læringsklar + overførbarhed); undgå at love RAG/vektordatabaser/eval‑rammer, medmindre jeg tydeligt kan binde det til ovenstående evidens."
+          }
+        ],
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_68cbdab58d14819091bb65b420da5fca0260786f3ee6aaac",
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "low",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "low"
+    },
+    "tool_choice": "none",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 13153,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 1827,
+      "output_tokens_details": {
+        "reasoning_tokens": 1216
+      },
+      "total_tokens": 14980
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

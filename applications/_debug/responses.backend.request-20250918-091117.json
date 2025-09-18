@@ -1,0 +1,5 @@
+{
+  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_cV89beNGy2kCvMQjYpeMQoe4\",\"output\":\"capability: project_management\\numbrella: delivery_operations\\nvariants:\\n  - context_role: \\\"Associate Technical Program Manager (LEGO)\\\"\\n    lang: en\\n    doc_type: cover_letter\\n    rhetorical_move: proof\\n    register: balanced\\n    facets: [project_management, change_management, stakeholder_alignment]\\n    text: |\\n      I bring experience from leading a service and support department at Admire and managing complex change initiatives at Novo Nordisk IT. Over a four-year period, I was responsible for planning and coordinating IT infrastructure changes for clients like DSB - projects that required cross-team alignment, stakeholder confidence, and the ability to deliver on time i",
+  "tag": null,
+  "url": "https://api.openai.com/v1/responses"
+}

@@ -1,0 +1,278 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "type": "function_call_output",
+        "call_id": "call_EOOPrJMim95KSxfyjbQ0DkWt",
+        "output": "capability: ai_and_automation\numbrella: automation_systems\nvariants:\n  - context_role: \"Associate Technical Program Manager (LEGO)\"\n    lang: en\n    doc_type: cover_letter\n    rhetorical_move: claim\n    register: balanced\n    facets: [llm_ai, automation, system_orchestration]\n    text: |\n      My technical foundation spans multiple levels of IT - from hardware and software to the orchestration of system transitions and, more recently, to experimenting with small-scale LLM and automation projects. I take great interest in how emerging technologies can be applied practically and meaningfully - not just to optimise workflows, but to enhance clarity, collaboration, and value across organisations.\n    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Associate Technical Program Manager - Lego/Cover Letter - Associate Technical Program Manager with LEGO - Luka Claudewitz.txt\n\n  - context_role: \"Copywriter (Relesys)\"\n    lang: en\n    doc_type: cover_letter\n    rhetorical_move: proof\n    register: balanced\n    facets: [automation]\n    text: |\n      I'm already experimenting with Al in my own workflows - using it for brainstorming, automation, and day-to-day problem solving - so writing about these innovations in a way that feels approachable (and not too \"techy\") is right up my alley.\n    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Copywriter - Relesys/Cover Letter - Copywriter - Luka Claudewitz.txt\n\n  - context_role: \"Udviklingskonsulent, voice/chatbot (Københavns Kommune)\"\n    lang: da\n    doc_type: cover_letter\n    rhetorical_move: proof\n    register: balanced\n    facets: [llm_ai]\n    text: |\n      Min interesse og erfaring med generativ Al går helt tilbage til de første offentlige modeller. Jeg arbejder aktivt og rutineret med værktøjer som ChatGPT (Plus/Pro), Gemini, Perplexity, DALL-E, Midjourney og Runway i interesse-opgaver, der spænder fra automatisering og problemløsning til kreativ udvikling.\n    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/Dansk/Voice og Chatbot udviklingskonsulent - Københavns Kommune/Ansøgning - Voice- og chatbot udviklingskonsulent - Luka Claudewitz.txt\n\n  - context_role: \"AI Implementation Manager (VEO)\"\n    lang: en\n    doc_type: resume\n    rhetorical_move: proof\n    register: formal\n    facets: [llm_ai, automation]\n    text: \"Integrated generative Al tools to enhance ideation, streamline workflows, and alignment with the brand's vision.\"\n    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/AI Superhero - VEO/CV - AI implementation manager - Luka Claudewitz.txt\n\n  - context_role: \"AI Product Owner (Københavns Kommune)\"\n    lang: da\n    doc_type: cover_letter\n    rhetorical_move: proof\n    register: balanced\n    facets: [llm_ai, automation]\n    text: |\n      Jeg har eksempelvis udviklet en AI‑drevet vidensbank til vores boligejerforening, der kombinerede vedtægter, retningslinjer og tidligere beslutninger for at levere præcise, automatiserede svar og reducere manuelle fejl.\n    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/Dansk/AI Product Owner - Københavns Kommune/Ansøgning - AI Product Owner - Luka Claudewitz.rtf"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "name": "list_files",
+        "description": "List files under the library folder, optionally within a subdirectory",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "dir": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "required": []
+        }
+      },
+      {
+        "type": "function",
+        "name": "search_library",
+        "description": "Search for a plain-text query across the library files (basic grep-like)",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "globs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      {
+        "type": "function",
+        "name": "read_file",
+        "description": "Read a file by relative path under library, with optional line range",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "start": {
+              "type": "number",
+              "nullable": true
+            },
+            "end": {
+              "type": "number",
+              "nullable": true
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      },
+      {
+        "type": "function",
+        "name": "parse_yaml",
+        "description": "Parse a YAML file and optionally select top-level keys",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      }
+    ],
+    "max_output_tokens": 1200,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "high"
+    },
+    "parallel_tool_calls": false,
+    "tool_choice": "auto",
+    "previous_response_id": "resp_68cbcdfa5d988197bcefb08b742c4de4034009dd30c9e3db"
+  },
+  "response": {
+    "id": "resp_68cbcdfd02708197aea220405888edd9034009dd30c9e3db",
+    "object": "response",
+    "created_at": 1758187005,
+    "status": "completed",
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 1200,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_68cbcdfdc4b48197a9b5af10b04d3ab8034009dd30c9e3db",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "fc_68cbcdfe08e481978e36880983edec57034009dd30c9e3db",
+        "type": "function_call",
+        "status": "completed",
+        "arguments": "{\"path\":\"phrasing/technology_excellence.yaml\",\"start\":1,\"end\":400}",
+        "call_id": "call_VgvYgZhi1kGN4oH5cauPfGxE",
+        "name": "read_file"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_68cbcdfa5d988197bcefb08b742c4de4034009dd30c9e3db",
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "high",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tools": [
+      {
+        "type": "function",
+        "description": "List files under the library folder, optionally within a subdirectory",
+        "name": "list_files",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "dir": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "required": [
+            "dir"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "description": "Search for a plain-text query across the library files (basic grep-like)",
+        "name": "search_library",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "globs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "query",
+            "globs"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "description": "Read a file by relative path under library, with optional line range",
+        "name": "read_file",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "start": {
+              "type": "number",
+              "nullable": true
+            },
+            "end": {
+              "type": "number",
+              "nullable": true
+            }
+          },
+          "required": [
+            "path",
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "description": "Parse a YAML file and optionally select top-level keys",
+        "name": "parse_yaml",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "path",
+            "keys"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 9644,
+      "input_tokens_details": {
+        "cached_tokens": 8832
+      },
+      "output_tokens": 34,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 9678
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

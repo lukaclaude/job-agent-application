@@ -80,7 +80,7 @@ export function buildComposeUserPrompt(params: {
   const employmentHint = hasCurrentRole ? 'You may refer to current responsibilities only if the specific role indicates end: present.' : 'Do NOT claim a current role; use past tense for all roles and avoid the phrase "in my current role".'
   const claimsBlock = `\nValidated claims (you MUST limit factual content strictly to these; do not add new claims):\n${JSON.stringify(claims, null, 2)}\n`
   const angleBlock = angleBridge ? `\nAngle bridge (insert this one sentence naturally after the most relevant proof; do not add new facts; rephrase lightly if needed but keep meaning):\n${angleBridge}\n` : ''
-  const suggestionBlock = suggestionLine ? `\nSuggestion line (insert exactly as one sentence if additive; do not expand, do not add new facts):\n${suggestionLine}\n` : ''
+  const suggestionBlock = suggestionLine ? `\nSuggestion line (translate/adapt to the letter language and tone; include only if it improves clarity and aligns with the validated claims; omit if redundant; do not add new facts):\n${suggestionLine}\n` : ''
   const portfolioBlock = portfolioRequested ? `\nPortfolio requested by JD: include a concise in‑body textual mention (no URL) such as 'selected work in my portfolio,' and still add the portfolio site after the signature as per policy.\n` : ''
   return `
 Compose a cover letter for the role below with grounded creativity.
@@ -202,6 +202,10 @@ Task:
   - 3–5 suggested evidence references (ids/files) if helpful
   - One optional differentiator idea if clearly additive
   - 1–2 cautions (wording, policy)
+
+Structure and count:
+- Bullet 1: Motivation/angle distilled from "Existing Notes" (first person; 1 line; keep it concrete and non-generic).
+- Aim for 6–10 concise bullets in total; NEVER fabricate. If fewer are materially supported, return the smaller set.
 
 Perspective and phrasing:
 - Write in first person as my own plan (e.g., "Showcase my experience …", not "Showcase your experience …").

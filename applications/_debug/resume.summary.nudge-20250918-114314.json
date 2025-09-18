@@ -1,0 +1,109 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "system",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "You write resume Summaries (Traditional). Constraints:\n- Output exactly two paragraphs as JSON array of strings.\n- Each paragraph: 2–3 sentences, Danish.\n- Length per paragraph: aim ~300 characters; do not exceed 360.\n- Resume-neutral: broad arc, not JD-specific; no brand names from JD.\n- Facts-only: derive from provided roles/skills; do not invent tools, employers, or metrics.\n- Perspective: first person (I/my). You may address the reader as “you” sparingly when directly addressing the employer; do NOT refer to me as “the candidate” or “this professional”.\n- No em dashes; avoid buzzwords; keep clear and outcome-oriented.\n- Novelty: do not copy sentences from exemplars or JD or cover-letter angle; paraphrase."
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Cover-letter angle (do not copy):\n\n\nJD (for focus cues; do not copy):\nCopilot Konsulent/Underviser Hybrid Er du skarp til at omsætte teknisk viden til praktiske løsninger? Og brænder du for at hjælpe andre med at mestre fremtidens værktøjer? Du behøver ikke være Copilot-ekspert – vi sørger for grundig oplæring! Din rolle Som Copilot Konsulent/Underviser bliver du en central del af HverdagsAI's mission om at gøre AI tilgængeligt for danske virksomheder. Vi ved, at Copilot er nyt og i rivende udvikling, derfor fokuserer vi på din evne til at lære og formidle frem for års erfaring. Du skal primært: Undervise og rådgive i Microsoft Copilot (særligt Copilot Studio og Office 365) Analysere kunders behov og omsætte dem til konkrete Copilot-løsninger Holde dig opdateret på den nyeste udvikling og bidrage til at forbedre vores kursusmateriale Vi tilbyder To måneders \n\nTarget company/role (mention one in the second paragraph's final sentence):\nCompany: HverdagsAI\nRole: Copilot Konsulent/Underviser\n\nRoles timeline (source of truth):\nCreative — Nord DDB Copenhagen; Quality Coordinator and Customer Service Lead — ADmire ApS; Technical Support Specialist — IBM Dublin; Creative Concept Developer — Pong; Photographer and Creative Consultant — Freelance; Content and web Developer — Café Sofa1; Change Manager — Novo Nordisk IT\n\nTop skills (source of truth):\nBusiness Strategy, Technology Excellence, Creative Direction, The Bridge, Project Management, AI & Automation, Rapid Prototyping, CX/CRM Excellence\n\nStyle exemplars (do not copy — emulate voice/shape/length only):\n[1] Med en baggrund i IT, serviceledelse og kreativ kommunikation arbejder jeg i krydsfeltet mellem teknologi, proces og menneskelig forståelse. Jeg har erfaring med at omsætte komplekse idéer til konkrete løsninger, der skaber værdi – både for brugere og organisation.\n[2] Gennem arbejde med generativ AI og sprogmodeller har jeg oparbejdet praktisk forståelse for automatisering, integration og optimering, og jeg holder mig naturligt opdateret på teknologiske trends. Min erfaring som Service Manager og afdelingsansvarlig har givet mig stærke kompetencer i koordinering, brobygning og implementering.\n\nReturn JSON array of two paragraphs (strings) that satisfy all constraints."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 1400,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "low"
+    },
+    "tool_choice": "none",
+    "parallel_tool_calls": false
+  },
+  "response": {
+    "id": "resp_68cbd4220ed481908424dfe91baa9c71000239a79343b12b",
+    "object": "response",
+    "created_at": 1758188578,
+    "status": "completed",
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 1400,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_68cbd422a9fc8190b38f2ce6e944a6ce000239a79343b12b",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "msg_68cbd430cb0c819093b0faf5ef5f2266000239a79343b12b",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "[\n  \"Jeg arbejder i krydsfeltet mellem teknologi, service og kreativitet og omsætter komplekse behov til klare løsninger. Erfaring fra support, change management, kundeservice og kreativ udvikling har givet mig stærk projektstyring, CX/CRM-forståelse og brobygning mellem fagligheder. Jeg trives i iterative forløb med hurtig feedback.\",\n  \"Jeg formidler teknisk viden i øjenhøjde, analyserer brugerbehov og prototyper hurtigt for at skabe værdi. Mit arbejde med AI og automatisering, forretningsstrategi og projektledelse gør mig tryg ved at rådgive og støtte teams i adoption. Jeg søger rollen som Copilot Konsulent/Underviser hos HverdagsAI.\"\n]"
+          }
+        ],
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "low",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "none",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 718,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 1130,
+      "output_tokens_details": {
+        "reasoning_tokens": 960
+      },
+      "total_tokens": 1848
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

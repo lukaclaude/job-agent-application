@@ -1,0 +1,109 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "system",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "You write short resume description lines for Experience entries. Constraints:\n- Facts-only: Use only the provided facts per employer. Do not add tools, metrics, or claims not present there.\n- Keep employer, title, and years untouched (omit them). Return only the description line.\n- Language: Danish.\n- Length: <= 225 characters (target around 225; ok if 210–235). Single line of text.\n- Tone: concise, outcome-oriented, resume-neutral (not JD-specific).\n- No em dashes; use basic punctuation; avoid jargon; no first person.\n- Novelty: Do NOT copy sentences from the facts or from the exemplars. Paraphrase and compress.\n- Use the angle hint only to bias verb choice; do not copy any phrase from it."
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Angle hint (do not copy):\nAngle: JD focus: categories [admin/cs] invitesInnovation=true. Keywords: copilot, konsulent, underviser, hybrid, skarp, omsætte, teknisk, viden, praktiske, løsninger, brænder, hjælpe\n\nStyle exemplars (emulate structure/voice/length; do not copy):\nEmployer: Nord DDB Copenhagen\nExample (style only; do not copy): Udviklede koncepter og kampagner for eksisterende og nye kunder i tæt samarbejde med kreative teams.\nEmployer: PONG\nExample (style only; do not copy): Koncepter baseret på data og målgruppeindsigt. Understøttede brand-alignment og kreativ strategi.\nEmployer: Freelance\nExample (style only; do not copy): Portræt-, mode- og gadefotografi med fokus på lys, komposition og efterbehandling.\nEmployer: Novo Nordisk IT\nExample (style only; do not copy): Planlagde og eksekverede komplekse infrastrukturændringer og sikrede alignment på tværs af interessenter.\nEmployer: ADmire ApS\nExample (style only; do not copy): Drev serviceprocesser, dokumentation og forbedringer med fokus på struktur og brugertilfredshed.\nEmployer: IBM Dublin\nExample (style only; do not copy): Supporterede interne og eksterne systemer med fejlsøgning og teknisk assistance.\n\nFor each employer below, write exactly one short description line that fits the constraints. Keep entries in the same order. Return JSON array of {\"employer\",\"line\"}.\n\nEmployer: Nord DDB Copenhagen\nFacts:\nWorked on creative campaign development, focusing on storytelling, brand messaging, and visual identity alignment. Collaborated with designers, art directors, and strategists to craft impactful marketing campaigns, including copywriting, content strategy, and concept development. Contributed to a national McDonald's campaign for a chili product launch; tagline 'Sæt ild til dine favoritter' used across media. Collaborated cross-functionally on storytelling, brand messaging, and visual identity alignment. Integrated generative AI tools to enhance ideation and streamline workflows in creative development.\n\nEmployer: PONG\nFacts:\n\n\nEmployer: Freelance\nFacts:\nWorked as a freelance photographer and creative consultant focusing on portrait, fashion, and street photography. Developed skills in lighting, composition, and post-production using Photoshop and Lightroom; consulted on branding, visual storytelling, and content creation. Delivered portrait, fashion, and street photography with post-production. Consulted on branding, visual storytelling, and content creation. Built portfolio and creative expertise across Adobe suite. Matched visual identities to purpose and audience across projects.\n\nEmployer: Novo Nordisk IT\nFacts:\nPlanned and implemented changes to clients' IT systems, collaborating with internal teams and external stakeholders to ensure smooth transitions and effective adoption. Managed risk assessments, stakeholder communication, and implementation strategies; translated complex technical updates into clear communication for non-technical stakeholders. Aligned business goals with IT infrastructure changes to minimize operational disruption. Coordinated integration of the Rejsekort system for DSB (planning and execution focus). Reported on KPIs related to system performance and change impact; improved efficiency. Structured and coordinated task/responsibility distribution across Denmark, Prague, and China. Reduced change implementation time by 30%. Developed a change management framework still in use. Ensured timely delivery within constraints of deadlines, resources, and requirements.\n\nEmployer: ADmire ApS\nFacts:\nLed a team of 2–6 employees overseeing customer support and quality standards. Responsibilities included training staff, optimizing workflows, and maintaining a knowledge database; primary liaison between customers, internal teams, and external partners to resolve inquiries. Implemented quality control processes that reduced response time by 40%. Built and maintained a comprehensive internal knowledge database. Trained and mentored new team members; optimized support workflows. Acted as liaison among customers, internal teams, and external partners.\n\nEmployer: IBM Dublin\nFacts:\nCustomer-facing technical support for business clients with hands-on experience in enterprise IT infrastructure. Contributed to department migration and knowledge management. Led migration of customer-service department from Aarhus to Dublin. Developed comprehensive knowledge database for the support team."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 1400,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "low"
+    },
+    "tool_choice": "none",
+    "parallel_tool_calls": false
+  },
+  "response": {
+    "id": "resp_68cbd45d282c819f9b06db5f87a3f3aa04ddbac51047dbd0",
+    "object": "response",
+    "created_at": 1758188637,
+    "status": "completed",
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 1400,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_68cbd45da7e0819f9a431987a8d8f1a704ddbac51047dbd0",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "msg_68cbd469de6c819fa2c73b6c4ddf031204ddbac51047dbd0",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "[\n  {\n    \"employer\": \"Nord DDB Copenhagen\",\n    \"line\": \"Udviklede koncepter og content med skarp storytelling, brandbudskaber og visuel alignment; samarbejdede med kreative teams og brugte generativ AI som copilot; bidrog til national McDonald's chili-lancering.\"\n  },\n  {\n    \"employer\": \"PONG\",\n    \"line\": \"\"\n  },\n  {\n    \"employer\": \"Freelance\",\n    \"line\": \"Portræt-, mode- og gadefoto med fokus på lys, komposition og efterbehandling; konsulent på branding, visuel fortælling og content; matchede identitet til målgruppe; byggede portefølje og viden i Adobe.\"\n  },\n  {\n    \"employer\": \"Novo Nordisk IT\",\n    \"line\": \"Planlagde og gennemførte IT-ændringer; omsatte tekniske opdateringer til klar kommunikation; koordinerede DSB Rejsekort-integration; reducerede ændringstid 30%; etablerede rammeværk og rapporterede på KPI'er.\"\n  },\n  {\n    \"employer\": \"ADmire ApS\",\n    \"line\": \"Ledte 2–6 i support; trænede medarbejdere, optimerede workflows og byggede vidensbase; bindeled til kunder, interne og eksterne; kvalitetstiltag sænkede svartid 40% og styrkede standarder.\"\n  },\n  {\n    \"employer\": \"IBM Dublin\",\n    \"line\": \"Kundesupport på enterprise IT med teknisk assistance; ledte migration af serviceafdeling fra Aarhus til Dublin og udviklede vidensbase; styrkede videnstyring og overgang.\"\n  }\n]"
+          }
+        ],
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "low",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "none",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 1036,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 1153,
+      "output_tokens_details": {
+        "reasoning_tokens": 768
+      },
+      "total_tokens": 2189
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

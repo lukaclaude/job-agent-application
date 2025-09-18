@@ -374,6 +374,34 @@ Tasks
 - [ ] Wire UI button and modal confirmation.
 - [ ] Pass Observations + style rules; enforce hard constraints in the prompt wrapper.
 
+User Instruction (optional)
+- Add a small free‑form text field in the Lukafy modal (1–2 sentences) to steer polish without changing facts.
+  - Examples:
+    - “Rewrite with a clear narrative of passion about applied AI training — more personal than formal.”
+    - “Tighten flow and reduce corporate phrasing; keep first person.”
+  - Guardrails (strict):
+    - Must not introduce new facts, metrics, employers, or tool claims not present in claims/evidence.
+    - Treat user instruction as tone/structure guidance only; no new content besides connective tissue.
+    - Respect `writing/style.yaml` and portfolio policy.
+
+Language & Tone Alignment
+- Lukafy output must match the JD language (EN/DA) and inherit tone rules from `writing/style.yaml`.
+- If inputs are mixed‑language, prefer the JD language.
+- Emit `warnings` when any requested edit is dropped due to hard constraints.
+
+Placement and UX
+- Modal shows:
+  - The current draft preview (left), guidance field + constraints summary (right).
+  - “Polish” button triggers a single Responses call (`tool_choice: 'none'`, low effort), then shows a diff‑preview.
+  - Keep a one‑click “Revert” to the original draft for safety.
+
+Debug and Traceability
+- Captures: `lukafy.request-*` (payload summary with redactions), `lukafy.response-*` (preview text), and a minimal `lukafy.diff-*` (line‑oriented change list).
+- Do not write API keys or full profile data; only include hashes/lengths where needed.
+
+Out‑of‑Scope (initial)
+- No prompt engineering beyond tone/style; no new claims; no re‑grounding or new citations (future consideration only).
+
 Open Question
 - Should Lukafy run automatically before export, or remain user‑triggered only? (Default: user‑triggered.)
 

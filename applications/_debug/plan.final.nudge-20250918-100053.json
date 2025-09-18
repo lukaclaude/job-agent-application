@@ -1,0 +1,87 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Output the plan now as plain text bullets. No JSON. Do not mention tools or tool access. Do not mention limitations. Just write the bullets."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 1200,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "low"
+    },
+    "reasoning": {
+      "effort": "low"
+    },
+    "tool_choice": "none",
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_68cbbbf41aac819f88d9219447200b3507386529454b1861"
+  },
+  "response": {
+    "id": "resp_68cbbc1865f4819fa6a469a4cdd9e2eb07386529454b1861",
+    "object": "response",
+    "created_at": 1758182424,
+    "status": "completed",
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 1200,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_68cbbc1a7090819f8d147bf67512358207386529454b1861",
+        "type": "reasoning",
+        "summary": []
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_68cbbbf41aac819f88d9219447200b3507386529454b1861",
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "low",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "low"
+    },
+    "tool_choice": "none",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 8951,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 1152,
+      "output_tokens_details": {
+        "reasoning_tokens": 1152
+      },
+      "total_tokens": 10103
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

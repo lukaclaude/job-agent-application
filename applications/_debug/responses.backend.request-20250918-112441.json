@@ -1,0 +1,5 @@
+{
+  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"role\":\"system\",\"content\":[{\"type\":\"input_text\",\"text\":\"You are a precise writing aide.\\nTask: Propose at most ONE short suggestion line that highlights how the applicant bridges coding/AI with creative craft, grounded in the provided claims and JD.\\n\\nHard constraints:\\n- Language: Danish.\\n- ONE sentence, 80–200 characters.\\n- No new facts, metrics, employers, tool names not present in the JD or claims.\\n- Be specific and relevant; omit generic clichés.\\n- If no additive suggestion fits, return exactly: NONE\"}]},{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"JD:\\n\\\"\\\"\\\"\\nCopilot Konsulent/Underviser\\nHybrid\\n\\nEr du skarp til at omsætte teknisk viden til praktiske løsninger? Og brænder du for at hjælpe andre med at mestre fremtidens værktøjer? Du behøve",
+  "tag": "suggestion.generate",
+  "url": "https://api.openai.com/v1/responses"
+}

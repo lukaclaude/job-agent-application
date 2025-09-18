@@ -1,0 +1,5 @@
+{
+  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_RU718FKFn0CRN26ssp9MadkJ\",\"output\":\"org: \\\"Nord DDB Copenhagen\\\"\\ntitle: \\\"Creative\\\"\\nrole_aliases: [\\\"Junior Creative\\\", \\\"Junior Kreativ\\\"]\\nlocation: \\\"Copenhagen, Denmark\\\"\\nperiod:\\n  start_year: 2024\\n  end_year: 2024\\nsummary: |\\n  Worked on creative campaign development, focusing on storytelling, brand messaging, and visual identity alignment. Collaborated with designers, art directors, and strategists to craft impactful marketing campaigns, including copywriting, content strategy, and concept development.\\nfunctions: [creative]\\nbullets:\\n  - id: nordddb-b1\\n    text: \\\"Contributed to a national McDonald's campaign for a chili product launch; tagline 'Sæt ild til dine favoritter' used across media.\\\"\\n  - id",
+  "tag": null,
+  "url": "https://api.openai.com/v1/responses"
+}

@@ -212,6 +212,45 @@ export async function suggestPlanWithChatGPT(params: {
     let previousId: string | undefined
     let pendingOutputs: { call_id: string; output: string }[] = []
     let turn = 0
+    function normalizeBullets(text: string): { clean: string; bullets: string[] } {
+      const lines = (text || '').split(/\r?\n/)
+      const items: string[] = []
+      for (let raw of lines) {
+        let s = String(raw || '').trim()
+        if (!s) continue
+        // Normalize leading markers
+        s = s.replace(/^[-*•]\s*/, '').replace(/^\d+\.?\s+/, '')
+        // Drop extremely short/generic lines
+        if (s.length < 12) continue
+        items.push('- ' + s)
+      }
+      // De-dup near-identical lines
+      const seen = new Set<string>()
+      const uniq: string[] = []
+      for (const b of items) {
+        const sig = b.toLowerCase().replace(/[^a-z0-9æøå ]/gi,'').replace(/\s+/g,' ').slice(0,90)
+        if (seen.has(sig)) continue
+        seen.add(sig)
+        uniq.push(b)
+      }
+      return { clean: uniq.join('\n'), bullets: uniq }
+    }
+
+    function buildFinalNudge(previousId: string|undefined, langHint: string) {
+      const input2: any[] = [ { role: 'user', content: [{ type: 'input_text', text: `Write ${langHint} plan bullets now. Aim for 6–10 concise bullets; NEVER fabricate. If fewer are supported, return fewer.\n- Bullet 1: Motivation/angle distilled from the Notes (first-person, one line).\n- Keep lines short and concrete.\n- Plain text bullets only; no JSON; no meta commentary; no tool mentions.` }] } ]
+      const payload2: any = { model, input: input2, max_output_tokens: 2000, text: { format: { type: 'text' }, verbosity: 'low' as const }, reasoning: { effort: 'low' as const }, tool_choice: 'none' as const, parallel_tool_calls: false as const }
+      if (previousId) payload2.previous_response_id = previousId
+      return { input2, payload2 }
+    }
+
+    function buildRetryNudge(previousId: string|undefined, langHint: string) {
+      const input3: any[] = [ { role: 'user', content: [{ type: 'input_text', text: `Return ${langHint} plan bullets. You may return fewer than 6 if only fewer are well supported. Keep bullets concrete and non-generic. Plain text bullets only.` }] } ]
+      const payload3: any = { model, input: input3, max_output_tokens: 2000, text: { format: { type: 'text' }, verbosity: 'low' as const }, reasoning: { effort: 'minimal' as const }, tool_choice: 'none' as const, parallel_tool_calls: false as const }
+      if (previousId) payload3.previous_response_id = previousId
+      return { input3, payload3 }
+    }
+
+    const langHint = (params.reasoningEffort ? '' : '') // placeholder
     while (true) {
       const input: any[] = []
       if (!previousId) {
@@ -271,23 +310,35 @@ export async function suggestPlanWithChatGPT(params: {
       }
       let text = extractOutputText(json)
       if (!text) {
-        // One-shot nudge: request final plan explicitly, disable tool calls
-        const input2: any[] = [ { role: 'user', content: [{ type: 'input_text', text: 'Output the plan now as plain text bullets. No JSON. Do not mention tools or tool access. Do not mention limitations. Just write the bullets.' }] } ]
-        const payload2: any = { model, input: input2, max_output_tokens: 1200, text: { format: { type: 'text' }, verbosity: 'low' as const }, reasoning: { effort: 'low' as const }, tool_choice: 'none' as const, parallel_tool_calls: false as const, previous_response_id: previousId }
+        // Nudge: request final plan explicitly (aim 6–10, no fabrication)
+        const { input2, payload2 } = buildFinalNudge(previousId, 'in the same language as earlier (Danish or English)')
         const json2 = await responsesCreate(apiKey, payload2)
         await writeDebugCapture('plan.final.nudge', { payload: payload2, response: json2 })
         text = extractOutputText(json2)
+        // Retry once if still empty
         if (!text) {
-          // Last fallback: minimal effort, low verbosity, tool_choice none
-          const payload3: any = { model, input: input2, max_output_tokens: 1200, text: { format: { type: 'text' }, verbosity: 'low' as const }, reasoning: { effort: 'minimal' as const }, tool_choice: 'none' as const, parallel_tool_calls: false as const, previous_response_id: previousId }
+          const { input3, payload3 } = buildRetryNudge(previousId, 'in the same language')
           const json3 = await responsesCreate(apiKey, payload3)
           await writeDebugCapture('plan.final.fallback_low', { payload: payload3, response: json3 })
           text = extractOutputText(json3)
         }
       }
-      await writeDebugCapture('plan.final', { text })
-      msgs.push({ role: 'assistant', content: text })
-      return { text, chat: msgs, retrievalLog, modelUsed: model }
+      // Post-process: de-dup + sanity on bullet count
+      const norm = normalizeBullets(text || '')
+      let outText = norm.clean
+      // If severely underfilled (<3 bullets), try one minimal-effort retry nudge
+      if ((norm.bullets || []).length < 3) {
+        const { input3, payload3 } = buildRetryNudge(previousId, 'in the same language')
+        const json3 = await responsesCreate(apiKey, payload3)
+        await writeDebugCapture('plan.final.retry_underfilled', { payload: payload3, response: json3 })
+        const t3 = extractOutputText(json3)
+        const n3 = normalizeBullets(t3 || '')
+        // Use whichever has more usable bullets
+        outText = (n3.bullets.length > norm.bullets.length) ? n3.clean : norm.clean
+      }
+      await writeDebugCapture('plan.final', { text: outText })
+      msgs.push({ role: 'assistant', content: outText })
+      return { text: outText, chat: msgs, retrievalLog, modelUsed: model }
     }
   }
 
@@ -681,6 +732,85 @@ export async function buildClaimsWithChatGPT(params: {
     }
   }
   return { claims: parsed, chat: messages.concat([{ role: 'assistant', content }]), modelUsed: model }
+}
+
+export async function generateContextualSuggestion(params: {
+  apiKey: string
+  model?: string
+  lang: 'en'|'da'
+  jdText: string
+  claims: any[]
+  persona?: any
+  reasoningEffort?: 'minimal'|'low'|'medium'
+}): Promise<string|null> {
+  const { apiKey } = params
+  let model = params.model || 'gpt-5'
+  const lang = params.lang
+  const claims = Array.isArray(params.claims) ? params.claims : []
+  const persona = params.persona || {}
+  const sys = `You are a precise writing aide.
+Task: Propose at most ONE short suggestion line that highlights how the applicant bridges coding/AI with creative craft, grounded in the provided claims and JD.
+
+Hard constraints:
+- Language: ${lang === 'da' ? 'Danish' : 'English'}.
+- ONE sentence, 80–200 characters.
+- No new facts, metrics, employers, tool names not present in the JD or claims.
+- Be specific and relevant; omit generic clichés.
+- If no additive suggestion fits, return exactly: NONE` 
+  const user = `JD:
+"""
+${params.jdText}
+"""
+
+Validated claims (facts only; do not add beyond these):
+${JSON.stringify(claims, null, 2)}
+
+Persona (optional):
+${JSON.stringify(persona, null, 2)}
+
+Return just the sentence (no quotes, no code fences); or NONE.`
+  // Prefer Responses for GPT-5
+  if (isGpt5(model)) {
+    const input = [
+      { role: 'system', content: [{ type: 'input_text', text: sys }] },
+      { role: 'user', content: [{ type: 'input_text', text: user }] },
+    ]
+    const payload = {
+      model,
+      input,
+      max_output_tokens: 240,
+      text: { format: { type: 'text' }, verbosity: 'low' as const },
+      reasoning: { effort: (params.reasoningEffort || 'low') as any },
+      tool_choice: 'none' as const,
+      parallel_tool_calls: false as const,
+    }
+    await writeDebugCapture('suggestion.request', { payload_preview: { model, lang, claims_len: claims.length, persona_keys: Object.keys(persona||{}), jd_chars: params.jdText.length } })
+    const json = await responsesCreate(apiKey, payload, { tag: 'suggestion.generate' })
+    const text = extractOutputText(json).trim()
+    await writeDebugCapture('suggestion.response', { text_preview: text.slice(0, 240) })
+    if (!text || /^none$/i.test(text)) return null
+    return text
+  }
+  // Chat Completions fallback
+  const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` }
+  const body = JSON.stringify({ model, messages: [ { role:'system', content: sys }, { role:'user', content: user } ], temperature: 0.3 })
+  let resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body })
+  if (!resp.ok) {
+    const text = await resp.text()
+    if (String(text).toLowerCase().includes('model') || resp.status === 404 || resp.status === 400) {
+      model = 'gpt-4o'
+      const body2 = JSON.stringify({ model, messages: [ { role:'system', content: sys }, { role:'user', content: user } ], temperature: 0.3 })
+      resp = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers, body: body2 })
+    }
+    if (!resp.ok) {
+      const text2 = await resp.text()
+      throw new Error(`OpenAI error ${resp.status}: ${text2}`)
+    }
+  }
+  const json = await resp.json()
+  const content = json.choices?.[0]?.message?.content?.trim()
+  if (!content || /^none$/i.test(content)) return null
+  return content
 }
 
 export async function composeWithChatGPT(params: {

@@ -1,0 +1,101 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Return only the final JSON object per the contract (keys: \"cover_letter_md\", \"evidence_map\", \"warnings\"). No commentary, no tool mentions."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 3600,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "low"
+    },
+    "tool_choice": "none",
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_68cbc7ede79481908ef0ce6890641b950b78a99ad01bd1b6"
+  },
+  "response": {
+    "id": "resp_68cbc812631481909969e4ab631582e40b78a99ad01bd1b6",
+    "object": "response",
+    "created_at": 1758185490,
+    "status": "completed",
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 3600,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_68cbc81362008190b55b03cb319309310b78a99ad01bd1b6",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "msg_68cbc8306e448190853bc14ae78ff1710b78a99ad01bd1b6",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"cover_letter_md\": \"Kære HverdagsAI-team\\n\\nJeg brænder for at gøre ny teknologi konkret og brugbar for mennesker i hverdagen – og netop derfor vil jeg gerne tage del i jeres mission. Jeg trives med at lære hurtigt, formidle enkelt og omsætte behov til løsninger, og jeg ser dette som en chance for at hjælpe danske virksomheder med at få reel værdi ud af Copilot-økosystemet.\\n\\nJeg arbejder bedst, når jeg kan oversætte kompleksitet til klar handling. Som Change Manager hos Novo Nordisk IT koordinerede jeg integrationen af Rejsekort-systemet for DSB med præcis planlægning og eksekvering, så kontinuiteten holdt gennem en kompleks udrulning. Den disciplin lærer mig at gå struktureret til værks, holde styr på interessenter og fokusere på adoption – alt sammen relevant, når kunders Copilot-behov skal afdækkes og omsættes til praktiske løsninger.\\n\\nJeg har trænet min formidling gennem kreativt arbejde og kundevendte præsentationer. Hos Pong udviklede jeg campaign narratives og brand messaging og støttede kundepræsentationer, så komplekse idéer blev klare og engagerende. Hos Nord DDB bidrog jeg til en national McDonald’s‑lancering med tagline \\\"Sæt ild til dine favoritter\\\" – et eksempel på at omsætte strategi til et enkelt, mindeværdigt greb på tværs af kanaler. Side om side med håndværket bruger jeg LLM‑assisteret idéudvikling og let prototyping til at holde varianter on‑brand – nyttigt, når tone og copy skal finjusteres på tværs af kanaler.\\n\\nJeg står på et solidt, træningsbaseret fundament i AI. På DMJX færdiggjorde jeg en Bachelor i Visuel Kommunikation, hvor jeg eksperimenterede med AI‑drevne værktøjer og integrerede generativ AI i kreative workflows – en ballast jeg vil bruge til hurtigt at tilegne mig Copilot Studio og Office 365 i dybden og holde mig ajour med nye features.\\n\\nHvis jeg får muligheden i denne rolle, vil jeg gå metodisk til behovsafklaring, prioritere de mest forretningsnære Copilot‑anvendelser og løbende forbedre kursusmateriale, så det er let at forstå, lige til at anvende og hurtigt at adoptere. I would pressure‑test voice by simulating specialist versus executive readers — to catch blind spots before creative review.\\n\\nTak for jeres tid. Jeg vil glæde mig til at bidrage til et ambitiøst team, der kobler skarp tænkning med praktisk impact – og til at vise, hvor hurtigt jeg kan omsætte læring til effekt hos jeres kunder.\\n\\nBedste hilsner\\nLuka Claudewitz\\n\\nPlease see more selected work at www.lukalike.com\",\n  \"evidence_map\": {\n    \"experience_bullets\": [\n      {\n        \"id\": \"nnit-b2\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"pong-b1\",\n        \"file\": \"experience/pong_creative-concept-developer.yaml\"\n      },\n      {\n        \"id\": \"nordddb-b1\",\n        \"file\": \"experience/nord-ddb_creative.yaml\"\n      }\n    ],\n    \"achievements\": [\n      \"nnit_rejsekort_integration\"\n    ],\n    \"projects\": [\n      \"chili-med-ild\"\n    ],\n    \"phrasing_refs\": []\n  },\n  \"warnings\": [\n    \"Omitted IBM support/process migration claims due to missing verified evidence.\",\n    \"Omitted maker/automation projects (AI‑analyst, knowledge‑base responder) and small‑business implementations (Sofa1, Pong, Nord DDB as AI use cases) because they are not in the allowed evidence.\",\n    \"Kept Copilot experience as learning intent/familiarity only to avoid overstating expertise.\"\n  ]\n}"
+          }
+        ],
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_68cbc7ede79481908ef0ce6890641b950b78a99ad01bd1b6",
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "low",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "none",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 4760,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 2048,
+      "output_tokens_details": {
+        "reasoning_tokens": 1152
+      },
+      "total_tokens": 6808
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

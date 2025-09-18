@@ -1,0 +1,5 @@
+{
+  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_UBwvSmNOe3TEr3VR9yj91hjN\",\"output\":\"id: nnit_rejsekort_integration\\ntitle: \\\"Coordinated Rejsekort system integration for DSB\\\"\\nperiod:\\n  start_year: 2013\\n  end_year: 2019\\ncontext: \\\"Change Manager at Novo Nordisk IT (NNIT)\\\"\\nimpact: \\\"Maintained service continuity through precise planning and execution\\\"\\nskills: [project_management, technology_excellence]\\nevidence:\\n  - experience: novo-nordisk-it_change-manager.yaml\\nsources:\\n  - path: Data-inputs/Projects-and-work-experience/Experience skills and interests.rtf\\n    anchor: \\\"integration of the Rejsekort system for DSB\\\"\\n\"}],\"tools\":[{\"type\":\"function\",\"name\":\"list_files\",\"description\":\"List files under the library folder, optionally within a subdirectory\",",
+  "tag": null,
+  "url": "https://api.openai.com/v1/responses"
+}

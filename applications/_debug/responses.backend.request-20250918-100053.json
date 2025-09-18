@@ -1,0 +1,5 @@
+{
+  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Output the plan now as plain text bullets. No JSON. Do not mention tools or tool access. Do not mention limitations. Just write the bullets.\"}]}],\"max_output_tokens\":1200,\"text\":{\"format\":{\"type\":\"text\"},\"verbosity\":\"low\"},\"reasoning\":{\"effort\":\"minimal\"},\"tool_choice\":\"none\",\"parallel_tool_calls\":false,\"previous_response_id\":\"resp_68cbbbf41aac819f88d9219447200b3507386529454b1861\"}",
+  "tag": null,
+  "url": "https://api.openai.com/v1/responses"
+}

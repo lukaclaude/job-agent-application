@@ -241,12 +241,12 @@ fn read_repo_file(path: String) -> Result<String, String> {
 #[tauri::command]
 fn write_repo_file(path: String, content: String) -> Result<(), String> {
     let (repo, _lib) = repo_and_library_root().map_err(|e| e.to_string())?;
-    // Resolve relative path under repo
-    let rel = Path::new(&path);
-    if rel.is_absolute() { return Err("Absolute paths are not allowed".to_string()); }
-    let target_abs = repo.join(rel);
-    // Create parent directory first, then validate it lies under repo
+    // Accept absolute or repo-relative path, but ensure it stays under the repo root
+    let input = std::path::Path::new(&path);
+    let target_abs = if input.is_absolute() { input.to_path_buf() } else { repo.join(input) };
+    // Create parent directory first
     if let Some(parent) = target_abs.parent() { fs::create_dir_all(parent).map_err(|e| e.to_string())?; }
+    // Safety: ensure the parent of the target (and thus the file) lies under the repo root
     let canon_repo = repo.canonicalize().map_err(|e| e.to_string())?;
     let canon_parent = target_abs.parent().unwrap_or(&repo).canonicalize().map_err(|e| e.to_string())?;
     if !canon_parent.starts_with(&canon_repo) { return Err("Path escapes allowed directory".to_string()); }

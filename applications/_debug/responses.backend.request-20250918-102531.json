@@ -1,0 +1,5 @@
+{
+  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_EYINO4rHnqWHGd2qjARCAkly\",\"output\":\"Creative Technologist — Quick Assembly Guide\\n\\nUse-cases\\n- Creative technologist, innovation/experimentation, concept-to-demo roles\\n\\nEvidence to pull\\n- Roles: PONG, Nord DDB, Café Sofa1\\n- Projects: ai-analyst, aisha, netflix-pause, karen-volf\\n- Achievements: ycca_nomination\\n\\nPhrasing to skim (rephrase, don’t reuse)\\n- phrasing/rapid_prototyping.yaml\\n- phrasing/creative_communication.yaml\\n- phrasing/ai_and_automation.yaml\\n\\nSkeleton (cover letter)\\n- Hook: imagination → useful prototypes\\n- Claim: turn concepts into demos; bridge creative + systems\\n- Proof: 2–3 projects with outcomes (links if allowed)\\n- Close: momentum + curiosity\\n\\nSkeleton (resume)\\n- Order: PONG/No",
+  "tag": null,
+  "url": "https://api.openai.com/v1/responses"
+}

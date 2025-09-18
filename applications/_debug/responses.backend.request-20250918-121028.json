@@ -1,0 +1,5 @@
+{
+  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_NpNtBi3T7Q6FWBVYO0mGm31k\",\"output\":\"id: \\\"trx-motion\\\"\\ntitle: \\\"TRX Motion\\\"\\nportfolio_link: \\\"lukalike.com/trx-motion.html\\\"\\ndescription: \\\"Behavior change campaign using gamification to promote physical activity.\\\"\\ncategory: \\\"creative\\\"\\nimage: \\\"https://static.wixstatic.com/media/6e2ef2_b2bfb1832a894c90a3869397af113da0~mv2.gif\\\"\\ntags: [\\\"Campaign\\\", \\\"Behavioral Design\\\", \\\"Strategy\\\"]\\naccent: \\\"#FFE500\\\"\\nproblem: |\\n  58.6% of Danish adults don’t meet WHO activity recommendations; main barriers are time and access.\\ninsight: |\\n  TRX can be used anywhere, leveraging short daily moments.\\n  Activation needed to meet people where they are; we aligned on short, repeatable behaviors in everyday contexts.\\nsolu",
+  "tag": null,
+  "url": "https://api.openai.com/v1/responses"
+}

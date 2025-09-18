@@ -1,0 +1,5 @@
+{
+  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_NgGKGwBNSgp9qYjw4AJJCvET\",\"output\":\"org: \\\"Novo Nordisk IT\\\"\\ntitle: \\\"Change Manager\\\"\\nrole_aliases: [\\\"Service Manager\\\"]\\nperiod:\\n  start_year: 2013\\n  end_year: 2019\\nsummary: |\\n  Planned and implemented changes to clients' IT systems, collaborating with internal teams and external stakeholders to ensure smooth transitions and effective adoption. Managed risk assessments, stakeholder communication, and implementation strategies; translated complex technical updates into clear communication for non-technical stakeholders.\\nfunctions: [business, technology, pm]\\nbullets:\\n  - id: nnit-b1\\n    text: \\\"Aligned business goals with IT infrastructure changes to minimize operational disruption.\\\"\\n  - id: nnit-b2\\n    ",
+  "tag": null,
+  "url": "https://api.openai.com/v1/responses"
+}

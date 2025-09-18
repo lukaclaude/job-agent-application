@@ -1,0 +1,5 @@
+{
+  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_CMTv5anM6eHRC01fM9f6QPBq\",\"output\":\"tone_descriptors_en:\\n  - \\\"Confident, natural, and engaging\\\"\\n  - \\\"Professional but human; avoid stiff or overly formal language\\\"\\n  - \\\"Enthusiasm grounded in genuine interest\\\"\\n  - \\\"Conversational with clarity; dynamic rhythm to avoid monotony\\\"\\n\\ncover_letter_structure_en:\\n  openings:\\n    - \\\"Avoid generic openings; lead with a strong, engaging hook.\\\"\\n    - \\\"Opener purpose (choose one intelligently based on the JD and my evidence):\\\"\\n    - \\\"  1) Strong skill match → lead with the value I bring on the top JD need.\\\"\\n    - \\\"  2) User‑centric need → start from a user friction the role cares about and how I address it.\\\"\\n    - \\\"  3) Role–company nexus → show a preci",
+  "tag": "compose.turn3",
+  "url": "https://api.openai.com/v1/responses"
+}

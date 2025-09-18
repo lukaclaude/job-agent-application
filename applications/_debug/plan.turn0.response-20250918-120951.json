@@ -1,0 +1,290 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "system",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "\nYou are a sharp, minimally constrained planning assistant.\n\nRules\n- You MUST browse the local 'library/' using tools (list/search/read/parse) to locate relevant evidence (experience bullets, achievements, projects).\n- Be practical and JD-driven; do not fabricate facts.\n- Output plain text bullets (no JSON).\n - Voice: write bullets as my own notes/instructions in first person (I/my). Avoid addressing the reader (no \"you/your\"), and do not use third person (no \"the candidate\"/\"this professional\").\n"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "\nRespond in: Danish.\nWrite all bullets in Danish.\nLanguage: Danish\n\nJob Description:\n\"\"\"\nVil du være med til at udvikle AI løsninger og bygge agenter? Finder du kombinationen af at bygge egne produkter og spændende projekter for vores kunder spændende? Og elsker du at nørde med LLM'er, agent frameworks og vibecoding?\n\n \n\nVi søger en dynamisk AI-udvikler på fuld tid til HverdagsAI. Du bliver en del af et lille, skarpt team med kort vej fra ide til handling, høj grad af selvstændighed og mulighed for at forfølge egne idéer og gøre dem til produkter, hvis de er gode.\n\n \n\nDin rolle\nSom AI agentudvikler bygger og forbedrer du AI-agenter og automations fra idé og prototype til drift og løbende læring, på både kundeprojekter og interne produkter. Du vil primært:\n\nKode og bygge AI-agenter (Python og n8n) med værktøjsbrug, planlægning og styring af flows i flere trin\n\nOrkestrere processer i n8n (eller tilsvarende), herunder integrationer, datahåndtering og fejlstrategier\n\nIntegrere mod API’er og databaser (REST/GraphQL, webhooks, SQL m.m.)\n\nKvalitetssikre, monitorere og forbedre agenter løbende, baseret på metrics, logs og feedback\n\nBygge og vedligeholde komponenter til vores egne produkter og interne platforme\n\nUdnytte GitHub Copilot og Microsoft Copilot Studio hvor det giver mening. Vi stiller licenser til rådighed og opfordrer til relevante kurser og certificeringer\n\n \n\nBemærk: Du behøver ikke forhåndserfaring med n8n, hvis du har faktisk erfaring med at kode agenter (fx OpenAI og Google agentøkosystemer, LangChain/LangGraph, CrewAI, AutoGen eller lignende). I så fald får du 1 til 2 måneders oplæring i n8n.\n\nKundescenarier: Vi bygger ikke one size fits all supportbots. Vi designer målrettede agenter. Erfaring med RAG er et plus (ikke et krav), men fokus er at bygge rigtige, værdiskabende agenter til den konkrete virksomheds behov samt på vores egne produkter under udvikling.\n\n Projektmix: Ca. 50 til 70 procent eksterne projekter og 30 til 50 procent interne. Bliver eksternt arbejde for dominerende over tid, skalerer vi teamet eller siger pænt nej for at beskytte fokus på vores egne produkter.\n\n Undervisning (valgfrit): Mulighed for 1 til 3 undervisningsdage pr. måned, hvis du synes det er sjovt. Det skærper ofte håndværket at formidle det, man bygger til dagligt.\n\n \n\nVi tilbyder\nOnboarding tilpasses dine styrker inden for agentbygning og det ansvar og ejerskab du ønsker\n\n1 dag om ugen til eksperimenter, med mulighed for at forfølge egne idéer, som kan blive til rigtige features eller produkter\n\nFleksible arbejdstider og sted (hybrid, kontor ved DR Byen / Woods Augusthus)\n\nKonkurrencedygtig løn med mulighed for medejerskab\n\nGode rammer: pension, frokost, moderne udstyr og budget til kurser og konferencer\n\n \n\nDu er sandsynligvis den rette, hvis du\nEr blandt de 10% skarpeste til at se mønstre, tænke hurtigt og skære kompleksitet til. Vi går efter kolleger, der vil arbejde med andre skarpe profiler\n\nKan bygge robuste AI-agenter og løbende gøre dem bedre via data, test og iteration\n\nHar Python som dit primære værktøj. Erfaring med andre sprog er et plus\n\nHar erfaring med mindst ét agent eller LLM framework (fx OpenAI og Google agentøkosystemer, LangChain eller LangGraph, CrewAI, AutoGen eller lignende)\n\nKan integrere mod API’er og databaser og tænke i drift og observability\n\nTrives i et miljø med høj nysgerrighed og eksperimenter (vibecoding, nye frameworks, nye evalueringsmetoder)\n\nTaler flydende dansk, men hvis du kun taler engelsk og ellers acer alt andet, så søg alligevel\n\n\n\nNice to have (ikke krav) erfaring med: RAG, Vektordatabaser, Evalueringsrammer (fx LangSmith/Phoenix), CI/CD og Git flow, GitHub Copilot og Microsoft Copilot Studio\n\nCloud: Vi stiller ikke krav. Vi bruger primært Hetzner og Google Cloud. Hvis du er mere komfortabel i Azure, er det også fint.\n\nRejseaktivitet: Sjældent (primært konferencer). Ellers maks 2 dage hos kunder, og kun når det giver mening.\n\n \n\nDin hverdag\nBygge, teste og udrulle agenter og flows til kunder og interne produkter\n\nIntegrere services og datastrømme. Sikre stabilitet, logging og fejlstrategier\n\nIterere på prompts, policies og værktøjsbrug. Køre hurtige eksperimenter\n\nDokumentere vigtige beslutninger og skabe genbrugelige komponenter\n\n(Valgfrit) undervise 1 til 3 dage per måned\n\n \n\nOm HverdagsAI\nHverdagsAI bygger nyskabende og praktiske AI løsninger, der ”virker i virkeligheden”, og som er med til at forme, hvordan fremtidens AI-agenter bruges i dansk erhvervsliv.\n\nLæs mere på www.hverdagsai.dk. Vi driver også andre platforme, men i denne rolle er fokus primært på produkt- og løsningsudvikling frem for kursusdrift.\n\n\"\"\"\n\nExisting Notes (optional):\n\"\"\"\nDet vigtigste fokus for denne ansøgning, er at understrege min passion for ai-assiteret kode, LLM-teknologi helt generelt og stærk interesse for at min egen udvikling følger teknologiens rivende udvikling.\n\nSørg for at fremhæve den fuldt ud end-to-end automatiserede AI-analyst aktieanalyse platform, som jeg har bygget og som hostes på www.ai-analyst.lukalike.com (som kan prøves gratis), samt at mit portfolio-site på www.lukalike.com ligeledes er bygget med ai-assisteret kode.\n\nSørg for at fremhæve, at jeg har erfaring med Claude Code, Codex og Gemini, primært brugt via CLI og i kombination med VScode og GitHub. Jeg har en grundlæggende forståelse for n8n, og at få lov at arbejde med noget, som jeg selv planlægger, at begive mig ud på et personligt plan, er en kæmpe bonus.\n\nBrug mine erfaring fra IT-industrien i Novo NOrdisk IT (NNIT), IBM og ADmire, til at underbygge mit IT-faglige fundament og min kreative erfaring/uddannelse, som krydderiet der gør at jeg har en metodisk tilgang til at tænke kreativt, når jeg udvikler og planlægger arkitekturen i de ting jeg bygger.\n\nJeg er drevet af kundeoplevelse og service, hvorfor rollen forener mine største interesser med nogle af mine mest indfødte forretningsmæssige værdier. (LLM/vibe-coding/automatisering og kunderejse- og service)\n\"\"\"\n\nTask:\n- Your ultimate purpose is to find the absolute most valuable details to highlight so I appear as an attractive candidate for the job description below.\n- Skim the JD.\n- Browse 'library/' to identify strong, role-aligned evidence (experience bullets, achievements, projects).\n- Suggest a short plan with:\n  - The 3–5 most valuable JD details to address\n  - 3–5 suggested evidence references (ids/files) if helpful\n  - One optional differentiator idea if clearly additive\n  - 1–2 cautions (wording, policy)\n\nStructure and count:\n- Bullet 1: Motivation/angle distilled from \"Existing Notes\" (first person; 1 line; keep it concrete and non-generic).\n- Aim for 6–10 concise bullets in total; NEVER fabricate. If fewer are materially supported, return the smaller set.\n\nPerspective and phrasing:\n- Write in first person as my own plan (e.g., \"Showcase my experience …\", not \"Showcase your experience …\").\n- Keep bullets succinct and actionable; these are my internal notes to guide the draft.\n\nEvidence grounding and citations:\n- Use tools to browse the library and prefer citing 3–5 specific ids/files where helpful.\n- Do not invent tools or metrics; stick to facts present in my evidence or explicitly in the JD/Notes.\n\nOptional cross-skill Idea (at most one):\n- If my background includes creative/coding skills that are not explicitly required but plausibly additive, propose a single clearly marked Idea bullet.\n- Keep it small, practical, and user-centric; avoid tool name-drops unless present in evidence or JD; skip the Idea if tenuous.\n\n- 6–10 bullets; include 3–5 evidence ids/files; one optional differentiator; 1–2 cautions.\n- Use tools as needed to find specific ids/files to cite.\n\nOutput only plain text bullets, no JSON, suitable to drop into a Notes field.\nSession memory (optional profile):\n{\n  \"roles\": [\n    {\n      \"org\": \"Nord DDB Copenhagen\",\n      \"title\": \"Creative\",\n      \"start\": 2024,\n      \"end\": 2024,\n      \"is_current\": false\n    },\n    {\n      \"org\": \"ADmire ApS\",\n      \"title\": \"Quality Coordinator and Customer Service Lead\",\n      \"start\": 2009,\n      \"end\": 2013,\n      \"is_current\": false\n    },\n    {\n      \"org\": \"IBM Dublin\",\n      \"title\": \"Technical Support Specialist\",\n      \"start\": 2008,\n      \"end\": 2009,\n      \"is_current\": false\n    },\n    {\n      \"org\": \"Pong\",\n      \"title\": \"Creative Concept Developer\",\n      \"start\": 2023,\n      \"end\": 2024,\n      \"is_current\": false\n    },\n    {\n      \"org\": \"Freelance\",\n      \"title\": \"Photographer and Creative Consultant\",\n      \"start\": 2019,\n      \"is_current\": false\n    },\n    {\n      \"org\": \"Café Sofa1\",\n      \"title\": \"Content and web Developer\",\n      \"start\": 2025,\n      \"is_current\": false\n    },\n    {\n      \"org\": \"Novo Nordisk IT\",\n      \"title\": \"Change Manager\",\n      \"start\": 2013,\n      \"end\": 2019,\n      \"is_current\": false\n    }\n  ],\n  \"skills\": [\n    {\n      \"id\": \"business_strategy\",\n      \"name\": \"Business Strategy\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"technology_excellence\",\n      \"name\": \"Technology Excellence\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"creative_direction\",\n      \"name\": \"Creative Direction\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"the_bridge\",\n      \"name\": \"The Bridge\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"project_management\",\n      \"name\": \"Project Management\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"ai_and_automation\",\n      \"name\": \"AI & Automation\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"rapid_prototyping\",\n      \"name\": \"Rapid Prototyping\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"cx_crm_excellence\",\n      \"name\": \"CX/CRM Excellence\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"ux_ui_design\",\n      \"name\": \"UX/UI Design\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"audio_editing_production\",\n      \"name\": \"Audio Editing & Production\",\n      \"provenance\": \"mixed\"\n    }\n  ],\n  \"allowed_tool_terms\": [],\n  \"style\": {\n    \"danish_dash\": \" - \"\n  },\n  \"portfolio_site\": \"https://www.lukalike.com\"\n}\n"
+          }
+        ]
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "name": "list_files",
+        "description": "List files under the library folder, optionally within a subdirectory",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "dir": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "required": []
+        }
+      },
+      {
+        "type": "function",
+        "name": "search_library",
+        "description": "Search for a plain-text query across the library files (basic grep-like)",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "globs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      {
+        "type": "function",
+        "name": "read_file",
+        "description": "Read a file by relative path under library, with optional line range",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "start": {
+              "type": "number",
+              "nullable": true
+            },
+            "end": {
+              "type": "number",
+              "nullable": true
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      },
+      {
+        "type": "function",
+        "name": "parse_yaml",
+        "description": "Parse a YAML file and optionally select top-level keys",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      }
+    ],
+    "max_output_tokens": 1200,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "high"
+    },
+    "parallel_tool_calls": false,
+    "tool_choice": "auto"
+  },
+  "response": {
+    "id": "resp_68cbda6a3d948190b271124566dacf250260786f3ee6aaac",
+    "object": "response",
+    "created_at": 1758190186,
+    "status": "completed",
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 1200,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_68cbda6b18688190be13d0dd632ea1450260786f3ee6aaac",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "fc_68cbda6f72c88190903c0793a69453b20260786f3ee6aaac",
+        "type": "function_call",
+        "status": "completed",
+        "arguments": "{\"dir\": \"\"}",
+        "call_id": "call_updSNdoMuQQpEulYOKeQ1ttv",
+        "name": "list_files"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "high",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tools": [
+      {
+        "type": "function",
+        "description": "List files under the library folder, optionally within a subdirectory",
+        "name": "list_files",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "dir": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "required": [
+            "dir"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "description": "Search for a plain-text query across the library files (basic grep-like)",
+        "name": "search_library",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "globs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "query",
+            "globs"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "description": "Read a file by relative path under library, with optional line range",
+        "name": "read_file",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "start": {
+              "type": "number",
+              "nullable": true
+            },
+            "end": {
+              "type": "number",
+              "nullable": true
+            }
+          },
+          "required": [
+            "path",
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "description": "Parse a YAML file and optionally select top-level keys",
+        "name": "parse_yaml",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "path",
+            "keys"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 3032,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 276,
+      "output_tokens_details": {
+        "reasoning_tokens": 256
+      },
+      "total_tokens": 3308
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

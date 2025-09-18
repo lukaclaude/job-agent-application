@@ -12,7 +12,7 @@ export function validateClaims(
   rawClaims: any[],
   evidence: Evidence,
   hasCurrentRole: boolean,
-  options?: { model?: string }
+  options?: { model?: string; jd?: string }
 ) {
   const evTextTokens = new Set<string>()
   const workTerms = new Set<string>()
@@ -51,6 +51,10 @@ export function validateClaims(
   function norm(t: string) { return t.toLowerCase().replace(/(ing|ings|ed|es|s)$/i, '') }
   const evLex = new Set<string>()
   for (const t of Array.from(evTextTokens)) evLex.add(norm(t))
+  // Also include JD tokens to avoid penalizing language/phrasing differences (e.g., Danish wording)
+  if (options?.jd) {
+    for (const t of Array.from(tokens(options.jd))) evLex.add(norm(t as any))
+  }
   // Resume-neutral safe words that shouldn't trigger OOV penalties
   const safe = new Set<string>([
     'clarity','clear','consistent','consistency','handoff','handoffs','alignment','align','aligned','structure','structured','user','users','focus','focused','delivery','outcome','outcomes','team','teams','system','systems','workflow','workflows','dependency','dependencies','ownership','scale','scaling','operation','operations','channel','channels','market','markets','visibility','progress','integrate','integrated','integration','cohesive','platform','program','programs','across','stakeholder','stakeholders','communication','communicate','communicating','inclusive','diverse'
@@ -60,7 +64,8 @@ export function validateClaims(
     'validate','validation','validated','roi','conversion','conversions','adoption','retention','engagement','mrr','arr','revenue','profit','profits','throughput'
   ])
   const isG5 = !!(options?.model && options.model.toLowerCase().startsWith('gpt-5'))
-  const ratioThreshold = isG5 ? 0.35 : 0.45
+  const isDanish = !!(options?.jd && /[æøåÆØÅ]/.test(options.jd))
+  const ratioThreshold = isG5 ? (isDanish ? 0.55 : 0.35) : (isDanish ? 0.55 : 0.45)
   for (const c of rawClaims || []) {
     let ok = true
     const claimTokens = tokens(c.claim_text || '')

@@ -8,7 +8,8 @@ import { retrieveEvidence } from '@/services/retrieval'
 import { buildProfileMemory } from '@/services/memory'
 import { validateClaims } from '@/services/validate'
 import { buildAngleBridge } from '@/services/angle'
-import { buildSuggestion } from '@/services/suggest'
+import { validateSuggestion } from '@/services/suggest'
+import { generateContextualSuggestion } from '@/services/llm'
 
 type Message = { role: 'user'|'assistant'; content: string }
 
@@ -66,6 +67,13 @@ export default function Compose() {
   // Fine-grained busy flags for resume modal actions
   const [busyResumeSummary, setBusyResumeSummary] = useState<boolean>(false)
   const [busyResumeExport, setBusyResumeExport] = useState<boolean>(false)
+  // Resume QA panel toggle (debug-only)
+  const [resumeQaOpen, setResumeQaOpen] = useState<boolean>(false)
+  // Export digest modal
+  const [exportDigestOpen, setExportDigestOpen] = useState<boolean>(false)
+  const [exportDigestText, setExportDigestText] = useState<string>('')
+  const [exportDigestPath, setExportDigestPath] = useState<string|null>(null)
+  const [digestCopied, setDigestCopied] = useState<boolean>(false)
   // Evidence filter state
   const [filterOpen, setFilterOpen] = useState<boolean>(false)
   const [filterTab, setFilterTab] = useState<'suggested'|'all'>('suggested')
@@ -89,6 +97,18 @@ export default function Compose() {
   const [collapsedGroupsAll, setCollapsedGroupsAll] = useState<Record<string, boolean>>({})
   const [confirmResetOpen, setConfirmResetOpen] = useState<boolean>(false)
   const disabled = useMemo(()=>!(company && title && jd), [company,title,jd])
+  // Progress banner (loading bar) for long-running steps
+  const [progress, setProgress] = useState<{ visible: boolean; label: string; sub?: string; percent: number }>({ visible: false, label: '', sub: '', percent: 0 })
+  function startProgress(label: string, sub?: string) { setProgress({ visible: true, label, sub, percent: 3 }) }
+  function updateProgress(percent: number, sub?: string) {
+    setProgress(p => ({
+      ...p,
+      // keep progress monotonic and clamped
+      percent: Math.max(p.percent, Math.max(0, Math.min(100, percent))),
+      sub: (sub !== undefined ? sub : p.sub)
+    }))
+  }
+  function endProgress() { setProgress({ visible: false, label: '', sub: '', percent: 0 }) }
 
   // Persist draft and evidence filter selections across tab switches and restarts
   useEffect(() => {
@@ -156,6 +176,7 @@ export default function Compose() {
     if (disabled) return
     setBusy(true)
     setBusyAction('plan')
+    startProgress('Suggesting plan…', 'Browsing your library')
     setMessages(m => [...m, { role:'user', content: 'Suggest a plan for this JD.' }])
     try {
       const settings = JSON.parse(localStorage.getItem('settings') || '{}')
@@ -170,15 +191,46 @@ export default function Compose() {
       }
       const langPlan = detectLangFromJd(jd)
       const user = buildPlanUserPrompt({ jd, notes, memory: memory || undefined, tone: (settings.planTone || 'guided'), strictBrowse: !!settings.planStrictFirst, lang: langPlan as any })
-      let out = await suggestPlanWithChatGPT({ apiKey: settings.apiKey, systemPrompt: planSystemPrompt, userPrompt: user, model: settings.model || 'gpt-5', reasoningEffort: (settings.reasoningPlan || 'medium'), onToolCall: (entry)=>console.debug('plan.tool', entry) })
+      const humanizePlanTool = (entry: { name: string; args: any }) => {
+        try {
+          const nm = String(entry.name||'').toLowerCase()
+          const a = entry.args || {}
+          if (nm==='list_files') return a.dir ? `Listing ${a.dir}/` : 'Listing library'
+          if (nm==='search_library') return a.query ? `Searching "${String(a.query).slice(0,50)}"` : 'Searching library'
+          if (nm==='read_file') {
+            const p = String(a.path||'')
+            const short = p.replace(/^library\//,'')
+            const span = (a.start&&a.end) ? ` (lines ${a.start}-${a.end})` : ''
+            return `Reading ${short}${span}`
+          }
+          if (nm==='parse_yaml') return a.path ? `Parsing ${String(a.path).replace(/^library\//,'')}` : 'Parsing YAML'
+        } catch {}
+        return 'Browsing…'
+      }
+      let out = await suggestPlanWithChatGPT({
+        apiKey: settings.apiKey,
+        systemPrompt: planSystemPrompt,
+        userPrompt: user,
+        model: settings.model || 'gpt-5',
+        reasoningEffort: (settings.reasoningPlan || 'medium'),
+        onToolCall: (entry)=>{ try { updateProgress(25, humanizePlanTool(entry)) } catch {} }
+      })
       // Enforce browse: if no tool calls were used, re-run once with strictBrowse=true
       const usedTools = (out.retrievalLog || []).some(x => x.tool)
       if (!usedTools) {
         const langPlan2 = detectLangFromJd(jd)
         const user2 = buildPlanUserPrompt({ jd, notes, memory: memory || undefined, tone: (settings.planTone || 'guided'), strictBrowse: true, lang: langPlan2 as any })
-        out = await suggestPlanWithChatGPT({ apiKey: settings.apiKey, systemPrompt: planSystemPrompt, userPrompt: user2, model: settings.model || 'gpt-5', reasoningEffort: (settings.reasoningPlan || 'medium'), onToolCall: (entry)=>console.debug('plan.tool', entry) })
+        out = await suggestPlanWithChatGPT({
+          apiKey: settings.apiKey,
+          systemPrompt: planSystemPrompt,
+          userPrompt: user2,
+          model: settings.model || 'gpt-5',
+          reasoningEffort: (settings.reasoningPlan || 'medium'),
+          onToolCall: (entry)=>{ try { updateProgress(30, humanizePlanTool(entry)) } catch {} }
+        })
       }
       const planText = (out.text || '').trim()
+      updateProgress(80, 'Synthesizing outline…')
       if (planText) {
         setNotes(planText)
         setMessages(m => [...m, { role:'assistant', content: 'Inserted a suggested plan into Notes.' }])
@@ -186,6 +238,14 @@ export default function Compose() {
         setRetrievalLog(prev => ([...(prev||[]), { step:'plan', model: out.modelUsed }, ...(out.retrievalLog||[])]))
         // Add to debug
         setDebug(prev => ({ ...(prev||{}), plan: { text: planText, model: out.modelUsed } }))
+        // Auto-load Suggested evidence and open the filter for immediate review
+        try {
+          await loadEvidenceForFilter()
+          setFilterOpen(true)
+          setFilterTab('suggested')
+          preselectFromPlanText(planText)
+          setMessages(m => [...m, { role:'assistant', content: 'Loaded Suggested evidence based on the plan.' }])
+        } catch {}
       } else {
         setMessages(m => [...m, { role:'assistant', content: 'No plan content returned.' }])
       }
@@ -194,6 +254,7 @@ export default function Compose() {
     } finally {
       setBusy(false)
       setBusyAction(null)
+      endProgress()
     }
   }
 
@@ -277,6 +338,8 @@ export default function Compose() {
       const settings = JSON.parse(localStorage.getItem('settings') || '{}')
       if (!settings.apiKey) { return }
       setBusyResumeSummary(true)
+      startProgress('Generating resume summary…', 'Preparing inputs…')
+      setMessages(m => [...m, { role:'assistant', content:'Generating resume summary…' }])
       const lang = resumeLang === 'auto' ? detectLangFromJd(jd) : resumeLang
       // Gather roles timeline (org/title/current)
       const expFiles = (await listFiles('experience')).filter(p => p.endsWith('.yaml'))
@@ -285,12 +348,14 @@ export default function Compose() {
         const data = await parseYaml(f)
         roles.push({ org: data?.org, title: data?.title, is_current: (data?.period?.end === 'present' || data?.period?.end_year === 'present') })
       }
+      updateProgress(20, 'Scanning experience…')
       // Skills snapshot (names only)
       let topSkills: string[] = []
       try {
         const s = await parseYaml('skills/skills.yaml')
         if (Array.isArray(s?.skills)) topSkills = (s.skills as any[]).map(x => x?.name_en || x?.name_da).filter(Boolean).slice(0, 12)
       } catch {}
+      updateProgress(35, 'Collecting skills…')
       // Exemplars from template JSON
       const exemplars = (lang === 'da')
         ? [
@@ -303,13 +368,20 @@ export default function Compose() {
           ]
       const angleText = (debug?.angleBridge || '').toString()
       const jdText = jd
+      updateProgress(50, 'Composing summary…')
       const out = await generateResumeSummary({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', lang: (lang as any), angleText, jdText, roles, topSkills, exemplars, targetPerPara: 300, maxPerPara: 360, targetCompany: company, targetRole: title, reasoningEffort: (settings.reasoningResume || 'medium') })
       if (out?.paragraphs?.[0]) setResumeSummary1(out.paragraphs[0])
       if (out?.paragraphs?.[1]) setResumeSummary2(out.paragraphs[1])
+      if (out?.paragraphs?.[0]) {
+        const snip = '“' + out.paragraphs[0].slice(0, 60) + (out.paragraphs[0].length>60?'…':'') + '”'
+        updateProgress(100, `First sentence: ${snip}`)
+        setMessages(m => [...m, { role:'assistant', content: 'Summary: ' + out.paragraphs[0].slice(0, 60) + (out.paragraphs[0].length>60?'…':'') }])
+      }
     } catch (e) {
       console.warn('LLM summary generation failed; keeping current entries', e)
     } finally {
       setBusyResumeSummary(false)
+      endProgress()
     }
   }
 
@@ -423,6 +495,7 @@ export default function Compose() {
     if (disabled) return
     setBusy(true)
     setBusyAction('draft')
+    startProgress('Generating draft…', 'Retrieving evidence…')
     setMessages(m => [...m, { role:'user', content: `Generate draft for ${title} at ${company}.` }])
     try {
       const settings = JSON.parse(localStorage.getItem('settings') || '{}')
@@ -432,7 +505,10 @@ export default function Compose() {
         return
       }
       // Retrieve evidence first to enforce grounding (always gather a fresh log)
-      const { evidence, log, hasCurrentRole } = await retrieveEvidence(jd, notes)
+      const cat0 = detectCategoryLite(jd + ' ' + notes)
+      const limits = cat0.invitesInnovation ? { projects: 2 } : undefined
+      const { evidence, log, hasCurrentRole } = await retrieveEvidence(jd, notes, limits as any)
+      updateProgress(20, 'Retrieving evidence…')
       setRetrievalLog(log)
       let allowedEvidence = evidence
       if (filterActive) {
@@ -479,9 +555,15 @@ export default function Compose() {
       }
       const claimsUser = buildClaimsUserPrompt({ jd, notes, language: undefined, evidence: allowedEvidence, memory: memory || undefined, hasCurrentRole })
       const claimsOut = await buildClaimsWithChatGPT({ apiKey: settings.apiKey, systemPrompt: claimsSystemPrompt, userPrompt: claimsUser, model: settings.model || 'gpt-5', reasoningEffort: (settings.reasoningClaims || 'medium') })
-      const { validated, violations, perClaimDebug } = validateClaims(claimsOut.claims, allowedEvidence as any, hasCurrentRole, { model: claimsOut.modelUsed })
+      updateProgress(55, 'Extracting claims…')
+      const { validated, violations, perClaimDebug } = validateClaims(claimsOut.claims, allowedEvidence as any, hasCurrentRole, { model: claimsOut.modelUsed, jd })
       setClaims(validated)
       setClaimsModel(claimsOut.modelUsed)
+      if (validated && validated[0]?.claim_text) {
+        setMessages(m => [...m, { role:'assistant', content: 'Claims: ' + validated[0].claim_text.slice(0, 80) + (validated[0].claim_text.length>80?'…':'') }])
+        const snip = '“' + validated[0].claim_text.slice(0, 60) + (validated[0].claim_text.length>60?'…':'') + '”'
+        updateProgress(65, `First claim: ${snip}`)
+      }
       if (violations.length > 0) {
         console.warn('Claim violations', violations)
       }
@@ -493,7 +575,23 @@ export default function Compose() {
 
       // Build angle bridge (one-sentence differentiator) if eligible
       const angleBridge = buildAngleBridge(jd, notes, validated)
-      const suggestionLine = buildSuggestion(jd, notes, validated, (settings.suggestionIntensity || 'subtle'))
+      // Contextual suggestion (optional): generate and validate; insert only if strong
+      let suggestionLine: string | null = null
+      try {
+        const mode = (settings.suggestionIntensity || 'preview') as 'off'|'preview'|'auto'
+        if (mode !== 'off') {
+          const lang = detectLangFromJd(jd)
+          const sug = await generateContextualSuggestion({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', lang, jdText: jd, claims: validated, persona: memory || undefined, reasoningEffort: 'low' })
+          if (sug) {
+            const v = validateSuggestion(sug, jd, validated, lang)
+            if (v.ok) {
+              suggestionLine = sug
+            } else {
+              console.warn('Suggestion rejected by validator', v)
+            }
+          }
+        }
+      } catch (e) { console.warn('Suggestion generation failed', e) }
       // Stage 2: Compose strictly from validated claims
       const composeUser = buildComposeUserPrompt({ company, title, jd, notes, evidence: allowedEvidence, hasCurrentRole, claims: validated, memory: memory || undefined, angleBridge, suggestionLine, portfolioRequested: jdRequestsPortfolio(jd) })
       const out = await composeWithChatGPT({
@@ -503,8 +601,20 @@ export default function Compose() {
         strictMode: !!settings.strictMode,
         model: settings.model || 'gpt-5',
         reasoningEffort: (settings.reasoningCompose || 'high'),
-        onToolCall: (entry) => { console.debug('tool', entry) }
+        onToolCall: (entry) => {
+          try {
+            const nm = String(entry.name||'').toLowerCase()
+            const a = entry.args || {}
+            let sub = ''
+            if (nm==='parse_yaml' && /writing\/style\.yaml/i.test(String(a.path||''))) sub = 'Reading style guidelines…'
+            else if (nm==='read_file') sub = `Reading ${(String(a.path||'').replace(/^library\//,''))}`
+            else if (nm==='search_library') sub = a.query ? `Searching "${String(a.query).slice(0,50)}"` : 'Searching library'
+            else if (nm==='list_files') sub = a.dir ? `Listing ${a.dir}/` : 'Listing library'
+            if (sub) updateProgress(70, sub)
+          } catch {}
+        }
       })
+      updateProgress(90, 'Composing cover letter…')
       setComposeModel(out.modelUsed)
       // Validate evidence_map not empty
       const result = out.result
@@ -521,6 +631,12 @@ export default function Compose() {
       const site = (memory && (memory as any).portfolio_site) ? String((memory as any).portfolio_site) : undefined
       const normalized = normalizePortfolioRendering(result.cover_letter_md, site, jdRequestsPortfolio(jd), result.evidence_map)
       setDraft(normalized)
+      if (normalized) setMessages(m => [...m, { role:'assistant', content: 'Compose: ' + normalized.split(/\n/)[0].slice(0, 80) + (normalized.length>80?'…':'') }])
+      if (normalized) {
+        const firstLine = normalized.split(/\n/)[0]
+        const snip = '“' + firstLine.slice(0, 60) + (firstLine.length>60?'…':'') + '”'
+        updateProgress(100, `Opening line: ${snip}`)
+      }
       setEvidenceMap(result.evidence_map)
       setRetrievalLog([...(log||[]), ...(out.retrievalLog||[])])
       const chatDump = out.chat.map(m => JSON.stringify(m))
@@ -532,6 +648,7 @@ export default function Compose() {
     } finally {
       setBusy(false)
       setBusyAction(null)
+      endProgress()
     }
   }
 
@@ -645,10 +762,16 @@ export default function Compose() {
     return `Selected — Bullets: ${sb} • Projects: ${sp} • Achievements: ${sa} • Skills: ${sk}`
   }
 
-  function applyFilter() {
-    if (!rawEvidence) return
-    setFilterActive(true)
-    setMessages(m => [...m, { role:'assistant', content: 'Filter applied. Generate when ready.' }])
+  async function applyFilter() {
+    try {
+      if (!rawEvidence) {
+        await loadEvidenceForFilter()
+      }
+      setFilterActive(true)
+      setMessages(m => [...m, { role:'assistant', content: `Filter applied. ${selectionSummary()}` }])
+    } catch {
+      // no-op
+    }
   }
 
   function clearFilter() {
@@ -659,6 +782,52 @@ export default function Compose() {
     setSelBullets(bSel); setSelAchs(aSel); setSelProjs(pSel)
     setIncludeEducation(!!rawEvidence.education_items && rawEvidence.education_items.length > 0)
     setFilterActive(false)
+  }
+
+  // Preselect items referenced in a plan text (ids or file paths)
+  function preselectFromPlanText(plan: string) {
+    try {
+      if (!plan || !rawEvidence) return
+      const text = plan.toLowerCase()
+      // Experience files referenced: select all bullets under that file if present in Suggested
+      const expFileMatches = Array.from(text.matchAll(/experience\/[a-z0-9_\-]+\.yaml/g))
+      const expFiles = new Set(expFileMatches.map(m => m[0]))
+      if (expFiles.size > 0) {
+        setSelBullets(prev => {
+          const next = { ...prev }
+          for (const b of (rawEvidence.experience_bullets||[])) {
+            if (b.file && expFiles.has(String(b.file).toLowerCase())) next[b.id] = true
+          }
+          return next
+        })
+      }
+      // Project ids referenced
+      if (Array.isArray(rawEvidence.projects)) {
+        const ids = new Set(rawEvidence.projects.map((p:any)=> String(p.id).toLowerCase()))
+        const found: string[] = []
+        ids.forEach(id => { if (text.includes(id)) found.push(id) })
+        if (found.length) {
+          setSelProjs(prev => {
+            const next = { ...prev }
+            for (const p of (rawEvidence.projects||[])) if (found.includes(String(p.id).toLowerCase())) next[p.id] = true
+            return next
+          })
+        }
+      }
+      // Achievement ids referenced
+      if (Array.isArray(rawEvidence.achievements)) {
+        const ids = new Set(rawEvidence.achievements.map((a:any)=> String(a.id).toLowerCase()))
+        const found: string[] = []
+        ids.forEach(id => { if (text.includes(id)) found.push(id) })
+        if (found.length) {
+          setSelAchs(prev => {
+            const next = { ...prev }
+            for (const a of (rawEvidence.achievements||[])) if (found.includes(String(a.id).toLowerCase())) next[a.id] = true
+            return next
+          })
+        }
+      }
+    } catch {}
   }
 
   async function exportAll() {
@@ -732,6 +901,7 @@ export default function Compose() {
     try {
       setBusy(true)
       setBusyResumeExport(true)
+      startProgress('Exporting resume…', 'Gathering profile and experience…')
       const lang = resumeLang === 'auto' ? detectLangFromJd(jd) : resumeLang
       const cvLabel = 'CURRICULUM VITAE'
       // Capture raw generations explicitly for debug (avoid relying on async state)
@@ -823,6 +993,7 @@ export default function Compose() {
           const isG5 = String(settings.model || 'gpt-5').toLowerCase().startsWith('gpt-5')
           // Bias GPT‑5 to 225 to leave room for boundary trimming; keep 235 for 4o
           llmLines = await generateResumeExperienceLines({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', lang: (lang as any), angleText, roles, exemplars, maxChars: isG5 ? 225 : 235, reasoningEffort: (settings.reasoningResume || 'medium') })
+          if (llmLines && llmLines[0]?.line) setMessages(m => [...m, { role:'assistant', content: 'Experience: ' + llmLines[0].line.slice(0, 80) + (llmLines[0].line.length>80?'…':'') }])
         }
       } catch (e) {
         console.warn('Resume LLM lines failed, using defaults', e)
@@ -844,7 +1015,7 @@ export default function Compose() {
           const genTokens = tokenize(desc)
           const oov = genTokens.filter(t => !factsTokens.has(t))
           const overlap = oov.filter(t => jdTokens.has(t) && t.length > 3 && !stop.has(t))
-          const tooMuchLeak = overlap.length > 3
+          const tooMuchLeak = overlap.length > (lang === 'da' ? 5 : 3)
           if (tooMuchLeak) desc = defaultDesc[employer] || desc
           // Additional guard: require minimal overlap with facts and forbid refusal/generic placeholders
           const contentOverlap = genTokens.filter(t => factsTokens.has(t) && t.length > 3).length
@@ -855,6 +1026,15 @@ export default function Compose() {
         }
         return { employer, title: item.title, period: item.period, description: desc }
       })
+      try {
+        const expFirst = expItems[0]?.description || ''
+        if (expFirst) {
+          const snip = '“' + expFirst.slice(0, 60) + (expFirst.length>60?'…':'') + '”'
+          updateProgress(40, `First one‑liner: ${snip}`)
+        } else {
+          updateProgress(35, 'Experience ready')
+        }
+      } catch {}
 
       // Education: keep as curated (do not adapt)
       const education = (lang === 'da')
@@ -895,6 +1075,7 @@ export default function Compose() {
         if (settings.apiKey) {
           const sk = await generateResumeSkills({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', lang: (lang as any), jdText: jd, angleText: (debug?.angleBridge||'').toString(), candidates: skillsCandidates, count: 7, maxCharsPerBullet: 75, reasoningEffort: (settings.reasoningResume || 'medium') })
           if (Array.isArray(sk) && sk.length === 7) {
+            if (sk[0]) setMessages(m => [...m, { role:'assistant', content: 'Skills: ' + String(sk[0]).slice(0, 60) + (String(sk[0]).length>60?'…':'') }])
             // Lexical check: ensure generated bullets don't introduce JD-only qualifiers outside candidates
             const candLex = new Set<string>()
             skillsCandidates.forEach(s => tokenize(s).forEach(t => candLex.add(t)))
@@ -903,7 +1084,7 @@ export default function Compose() {
             // Expand safe lexicon for GPT‑5 paraphrases (JD‑aware, resume‑neutral)
             const isG5 = String(settings.model || 'gpt-5').toLowerCase().startsWith('gpt-5')
             if (isG5) ['systems','workflows','dependencies','ownership','scaling','operations','teams','channels','markets','visibility','progress','integrated','integration','cohesive','cross','cross-organization','cross‑organization','across'].forEach(t => safe.add(t))
-            const leakThreshold = isG5 ? 9 : 5
+            const leakThreshold = (lang === 'da') ? (isG5 ? 12 : 8) : (isG5 ? 9 : 5)
             const filtered = sk.map((b, idx) => {
               const toks = tokenize(b)
               const extra = toks.filter(t => !candLex.has(t))
@@ -918,6 +1099,15 @@ export default function Compose() {
           }
         }
       } catch (e) { console.warn('Skills generation failed; using defaults', e) }
+      try {
+        const sk0 = skills?.[0] || ''
+        if (sk0) {
+          const snip = '“' + String(sk0).slice(0, 60) + (String(sk0).length>60?'…':'') + '”'
+          updateProgress(60, `First skill: ${snip}`)
+        } else {
+          updateProgress(55, 'Skills ready')
+        }
+      } catch {}
 
       // Strengths (Traditional): fixed icons; adapt microcopy via LLM (fallback to localized defaults)
       const strengthsDefault = (lang === 'da')
@@ -953,6 +1143,7 @@ export default function Compose() {
           // Always record raw generation for debug regardless of acceptance outcome
           try { strengthsRawGenerated = Array.isArray(gen) ? gen : null } catch {}
           if (Array.isArray(gen) && gen.length === 3) {
+            if (gen[0]?.title) setMessages(m => [...m, { role:'assistant', content: 'Strengths: ' + gen[0].title + ' — ' + String(gen[0].description||'').slice(0, 40) + (String(gen[0].description||'').length>40?'…':'') }])
             // Tolerant lexical check: allow JD-aware but resume-neutral microcopy
             const exLex = exUsed.map(e => new Set<string>(tokenize(`${e.title} ${e.description}`)))
             const stop = new Set<string>(['and','the','with','from','for','that','this','into','across','over','under','also','plus','using','while','among','their','there','these','those','within','without','about','above','below'])
@@ -961,8 +1152,8 @@ export default function Compose() {
             const safe = new Set<string>(baseSafe)
             if (isG5) ['systems','system','workflows','workflow','dependencies','dependency','ownership','own','owning','scaling','scale','operations','operation','teams','team','channels','channel','markets','market','visibility','visible','progress','integrated','integration','integrate','cohesive','cohere','cross','cross-organization','cross‑organization','across','modernize','modernization','platform','program','programs','inclusive','diverse','audiences','audience','communication','communicate','communicating'].forEach(t => safe.add(t))
             const jdNorm = new Set<string>(normalizeTokens(Array.from(jdTokens)))
-            const leakRatioThreshold = isG5 ? 0.38 : 0.20
-            const leakCountThreshold = isG5 ? 10 : 3
+            const leakRatioThreshold = (lang === 'da') ? (isG5 ? 0.45 : 0.28) : (isG5 ? 0.38 : 0.20)
+            const leakCountThreshold = (lang === 'da') ? (isG5 ? 13 : 6) : (isG5 ? 10 : 3)
             const strengthsDecisions: { index:number; title:string; description:string; tokens_total:number; extra_tokens:string[]; jd_overlap:string[]; ratio:number; accepted:boolean; reason:string }[] = []
             strengths = gen.map((g, i) => {
               const lex = new Set<string>()
@@ -988,6 +1179,15 @@ export default function Compose() {
       if (!usedGeneratedStrengths && Array.isArray(strengthsRawGenerated) && strengthsRawGenerated.length === 3) {
         strengths = strengthsRawGenerated
       }
+      try {
+        const st0 = strengths?.[0]
+        if (st0 && (st0.title || st0.description)) {
+          const snip = '“' + (st0.title || '').toString() + (st0.description ? (' — ' + String(st0.description).slice(0, 40) + (String(st0.description).length>40?'…':'')) : '') + '”'
+          updateProgress(80, `First strength: ${snip}`)
+        } else {
+          updateProgress(75, 'Strengths ready')
+        }
+      } catch {}
 
       const summary = [resumeSummary1, resumeSummary2].map(s=> s.trim()).filter(Boolean)
 
@@ -1031,6 +1231,7 @@ export default function Compose() {
         }
       }
 
+      updateProgress(90, 'Writing HTML…')
       const res = await exportHtmlResume({
         title, company, role: title, variant: resumeVariant, lang: lang as any, cvLabel: 'CURRICULUM VITAE',
         identity,
@@ -1042,18 +1243,43 @@ export default function Compose() {
         debug: debugLog,
         overwrite: true,
       })
+      updateProgress(98, 'Export complete')
       setMessages(m => [...m, { role:'assistant', content: `Exported Resume HTML to ${res.file}` }])
       setLastResumeExportFile(res.file)
       setResumeOpen(false)
       if (renderPdfResume) {
-        try { await renderPdf(res.file); setMessages(m => [...m, { role:'assistant', content: `Also saved PDF next to HTML.` }]) } catch (e:any) { setMessages(m => [...m, { role:'assistant', content: `PDF render failed: ${e?.message||e}` }]) }
+        try {
+          updateProgress(99, 'Rendering PDF…')
+          await renderPdf(res.file)
+          setMessages(m => [...m, { role:'assistant', content: `Also saved PDF next to HTML.` }])
+        } catch (e:any) {
+          setMessages(m => [...m, { role:'assistant', content: `PDF render failed: ${e?.message||e}` }])
+        }
       }
-      if (window.confirm('Open in Finder?')) { try { await revealInFinder(res.file) } catch {} }
+      // Post-export digest of adapted sections
+      try {
+        const expSummary = expItems.map((it, i) => {
+          const gen = llmByOrg[it.employer]
+          const usedGen = !!gen && (trimOneLine(gen, 235) === it.description)
+          return `${it.employer}: ${usedGen ? 'adapted' : 'template'}`
+        }).join('\n  - ')
+        const skillsSummary = skills.map((s, i) => {
+          const base = skillsCandidates[i] || ''
+          return `${i+1}. ${s}${s !== base ? ' (adapted)' : ' (template)'}`
+        }).slice(0, 7).join('\n  - ')
+        const strengthsSummary = (includeStrengths ? strengths : []).map((st, i) => `${i+1}. ${st.title || ''}${st.description ? ' — ' + st.description : ''}`).join('\n  - ')
+        const digest = `Resume export completed.\n\nSections adapted:\n- Experience:\n  - ${expSummary || 'n/a'}\n- Skills:\n  - ${skillsSummary || 'n/a'}\n- Strengths:\n  - ${strengthsSummary || (includeStrengths ? 'n/a' : 'skipped')}`
+        setExportDigestText(digest)
+        setExportDigestPath(res.file)
+        setExportDigestOpen(true)
+      } catch {}
+      // Finder prompt moved into the digest modal
     } catch (e:any) {
       alert(e?.message || String(e))
     } finally {
       setBusy(false)
       setBusyResumeExport(false)
+      endProgress()
     }
   }
 
@@ -1124,8 +1350,14 @@ export default function Compose() {
     try {
       const settings = JSON.parse(localStorage.getItem('settings') || '{}')
       const rewritten = await refineDraftWithChatGPT({ apiKey: settings.apiKey, model: settings.model || 'gpt-5', draft, claims: claims || [], instruction: refineText || '', reasoningEffort: (settings.reasoningSanitize || 'minimal') })
+      const before = (draft || '').trim()
+      const after = (rewritten || '').trim()
       setDraft(rewritten)
-      setMessages(m => [...m, { role:'assistant', content: 'Refined draft applied.' }])
+      if (after === before) {
+        setMessages(m => [...m, { role:'assistant', content: 'No visible changes from Refine. Try a more specific instruction.' }])
+      } else {
+        setMessages(m => [...m, { role:'assistant', content: 'Refined draft applied.' }])
+      }
     } catch (e:any) {
       setMessages(m => [...m, { role:'assistant', content: `Refine failed: ${e.message || e}` }])
     } finally {
@@ -1169,6 +1401,15 @@ export default function Compose() {
   return (
     <>
       <div className="left">
+        {progress.visible && (
+          <div style={{marginBottom:8, padding:'6px 8px', border:'1px solid #2a2f35', background:'#0f1214', borderRadius:6, color:'#e6edf3'}}>
+            <div style={{fontWeight:600}}>{progress.label}</div>
+            {progress.sub && <div style={{opacity:.85, fontSize:12}}>{progress.sub}</div>}
+            <div style={{height:6, background:'#2a2f35', borderRadius:4, marginTop:6}}>
+              <div style={{height:6, width:`${progress.percent}%`, background:'#238636', borderRadius:4, transition:'width .2s ease'}} />
+            </div>
+          </div>
+        )}
         <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', gap:12}}>
           <h2 style={{margin:0}}>Compose Cover Letter</h2>
           <button onClick={()=> setConfirmResetOpen(true)} disabled={busy}>Reset Session</button>
@@ -1224,7 +1465,7 @@ export default function Compose() {
           <label style={{display:'block', fontSize:12, opacity:.8}}>Refine request (minimal changes)</label>
           <div style={{display:'flex', gap:8}}>
             <input style={{flex:1}} value={refineText} onChange={e=>setRefineText(e.target.value)} placeholder="e.g., add a light touch of humor in the opening" />
-            <button onClick={refineNow} disabled={!draft || busy}>
+            <button onClick={refineNow} disabled={!draft || busy || !refineText.trim()}>
               {busyAction==='refine' ? (<span>Generating… <Spinner /></span>) : 'Refine Draft'}
             </button>
           </div>
@@ -1655,6 +1896,44 @@ export default function Compose() {
             </div>
             <div className="row" style={{display:'flex', alignItems:'center', gap:12, marginTop:8}}>
               <label><input type="checkbox" checked={renderPdfResume} onChange={e=> setRenderPdfResume(e.target.checked)} /> Render as PDF (also save HTML)</label>
+            </div>
+            <div style={{marginTop:8}}>
+              <button onClick={()=> setResumeQaOpen(!resumeQaOpen)} style={{background:'#22272e', color:'#e6edf3', border:'1px solid #3a3f45', borderRadius:6, padding:'4px 8px'}}>
+                {resumeQaOpen ? 'Hide Resume QA' : 'Show Resume QA'}
+              </button>
+            </div>
+            {resumeQaOpen && (
+              <div style={{marginTop:8, border:'1px solid #2a2f35', borderRadius:6, padding:8, background:'#0f1214'}}>
+                <div style={{fontWeight:600}}>SKILLS (generated)</div>
+                <pre style={{whiteSpace:'pre-wrap'}}>{JSON.stringify((debug as any)?.skills_raw_generated || [], null, 2)}</pre>
+                <div style={{fontWeight:600}}>STRENGTHS (generated)</div>
+                <pre style={{whiteSpace:'pre-wrap'}}>{JSON.stringify((debug as any)?.strengths_raw_generated || [], null, 2)}</pre>
+                <div style={{fontWeight:600}}>STRENGTHS (validator)</div>
+                <pre style={{whiteSpace:'pre-wrap'}}>{JSON.stringify((debug as any)?.strengths_validator || [], null, 2)}</pre>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+      {exportDigestOpen && (
+        <div style={{position:'fixed', inset:0, background:'rgba(0,0,0,0.5)', display:'flex', alignItems:'center', justifyContent:'center', zIndex:1000}}>
+          <div style={{background:'#141517', color:'#e6edf3', border:'1px solid #2a2f35', borderRadius:8, padding:16, width:640, maxWidth:'95%'}}>
+            <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:8}}>
+              <strong>Resume Export Summary</strong>
+              <button onClick={()=> setExportDigestOpen(false)} style={{background:'#22272e', color:'#e6edf3', border:'1px solid #3a3f45', borderRadius:6, padding:'6px 10px'}}>Close</button>
+            </div>
+            <div style={{whiteSpace:'pre-wrap', fontFamily:'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace', fontSize:13, lineHeight:1.5, border:'1px solid #2a2f35', borderRadius:6, padding:8, background:'#0f1214'}}>
+              {exportDigestText}
+            </div>
+            <div style={{display:'flex', gap:8, justifyContent:'flex-end', marginTop:10}}>
+              <button onClick={async()=>{ try { await navigator.clipboard.writeText(exportDigestText); setDigestCopied(true); setTimeout(()=> setDigestCopied(false), 1200) } catch {} }} style={{background:'#22272e', color:'#e6edf3', border:'1px solid #3a3f45', borderRadius:6, padding:'6px 10px'}}>
+                {digestCopied ? 'Copied!' : 'Copy' }
+              </button>
+              {exportDigestPath && (
+                <button onClick={()=> { if (exportDigestPath) revealInFinder(exportDigestPath) }} style={{background:'#30363d', color:'#e6edf3', border:'1px solid #3a3f45', borderRadius:6, padding:'6px 10px'}}>
+                  Open in Finder
+                </button>
+              )}
             </div>
           </div>
         </div>
