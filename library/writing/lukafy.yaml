@@ -23,6 +23,11 @@ languages:
       max_consecutive_complex: 2
       allow_short_emphasis: true
       avoid_repeated_openers: true
+    clarity:
+      prefer_active_voice: true
+      break_up_multi_clause_sentences: true
+      limit_nested_clauses: 1
+      avoid_unnecessary_nominalizations: true
     lexicon:
       everyday_danish: true              # use words a Dane would naturally use in everyday professional language
       prefer_danish_equivalents: true    # choose Danish equivalents over anglicisms when natural
@@ -66,6 +71,11 @@ languages:
       max_consecutive_complex: 2
       allow_short_emphasis: true
       avoid_repeated_openers: true
+    clarity:
+      prefer_active_voice: true
+      break_up_multi_clause_sentences: true
+      limit_nested_clauses: 1
+      avoid_unnecessary_nominalizations: true
     rhetorical_moves:
       - id: identity_to_role
         purpose: "anchor motivation/identity to the role/mission in 1–2 lines"
