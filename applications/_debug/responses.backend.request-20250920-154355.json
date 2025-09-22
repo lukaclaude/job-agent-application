@@ -1,0 +1,5 @@
+{
+  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"role\":\"system\",\"content\":[{\"type\":\"input_text\",\"text\":\"\\nYou are a sharp, minimally constrained planning assistant.\\n\\nRules\\n- You MUST browse the local 'library/' using tools (list/search/read/parse) to locate relevant evidence (experience bullets, achievements, projects).\\n- Be practical and JD-driven; do not fabricate facts.\\n- Output plain text bullets (no JSON).\\n - Voice: write bullets as my own notes/instructions in first person (I/my). Avoid addressing the reader (no \\\"you/your\\\"), and do not use third person (no \\\"the candidate\\\"/\\\"this professional\\\").\\n\"}]},{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"\\nRespond in: Danish.\\nWrite all bullets in Danish.\\nLanguage: Danish\\n\\nJob Description:\\n\\\"\\\"\\\"\\nOm stillingen:\\nDu bliver en del af et ded",
+  "tag": null,
+  "url": "https://api.openai.com/v1/responses"
+}

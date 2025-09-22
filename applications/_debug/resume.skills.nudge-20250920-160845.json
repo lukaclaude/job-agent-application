@@ -1,0 +1,109 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "system",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "You rewrite and select resume Skills bullets (Traditional). Constraints:\n- Output exactly 7 bullets as a JSON array of strings.\n- Each bullet MUST be a paraphrase of one of the provided candidates. Do NOT introduce new items.\n- Language: Danish.\n- Length: <= 75 characters each; short phrases (no periods).\n- Tone: neutral, resume-style; start with capital letter; avoid first person.\n- JD-aware ordering/emphasis; avoid jargon and buzzwords; keep clear.\n- Novelty: do not copy candidate text verbatim.\n- No em dashes."
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "JD focus (do not copy):\nOm stillingen: Du bliver en del af et dedikeret team af Product Managers (PM), som alle sidder med ansvaret for hver deres produktgruppe. Du får en meget selvstændig stilling, hvor du får gode muligheder for selv at tage initiativ og ansvar. Du kommer til at arbejde med nogle af de mest anerkendte brands på markedet fra producenter som DJI, SONY, Laifen, Shokz , Philips, Ecoflow, Amazfit, Anker, Dreame, Canon m.fl. Du kommer til at arbejde med hele spektret af opgaver inden for Supply Chain Management, og får derfor en bred kontaktflade både internt i organisationen og specielt med Key Account\n\nAngle hint (do not copy):\n\n\nCandidates (paraphrase only from this list; do not add new items):\n[1] Tværfaglig koordinering og samarbejde\n[2] Anvendt brug af AI/LLMs og automationsværktøjer\n[3] SEO‑principper og digital content‑strategi\n[4] Projektplanlægning og leverancesporing\n[5] Struktureret dokumentation og alignment\n[6] Prompt engineering og generative workflows\n[7] Brugercentreret tænkning på tværs af platforme\n\nReturn JSON array of 7 bullets."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 1100,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "low"
+    },
+    "tool_choice": "none",
+    "parallel_tool_calls": false
+  },
+  "response": {
+    "id": "resp_68ceb566664881a3a890b4b517647c5a0feb656526d943c6",
+    "object": "response",
+    "created_at": 1758377318,
+    "status": "completed",
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 1100,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_68ceb566e7fc81a3b8fe4ffe2441ced00feb656526d943c6",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "msg_68ceb56c9f4481a3bc676dcd7893a7940feb656526d943c6",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "[\n  \"Tværgående koordinering og samarbejde\",\n  \"Projektplanlægning og opfølgning på leverancer\",\n  \"Systematisk dokumentation og fælles retning\",\n  \"Brug af AI, LLM'er og automatiseringsværktøjer\",\n  \"Promptdesign og generative arbejdsgange\",\n  \"Brugerfokus på tværs af kanaler og platforme\",\n  \"SEO-indsigt og strategi for digitalt indhold\"\n]"
+          }
+        ],
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "low",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "none",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 417,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 492,
+      "output_tokens_details": {
+        "reasoning_tokens": 384
+      },
+      "total_tokens": 909
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

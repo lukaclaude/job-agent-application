@@ -1,0 +1,109 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "system",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "You write resume Summaries (Traditional). Constraints:\n- Output exactly two paragraphs as JSON array of strings.\n- Each paragraph: 2–3 sentences, Danish.\n- Length per paragraph: aim ~300 characters; do not exceed 360.\n- Resume-neutral: broad arc, not JD-specific; no brand names from JD.\n- Facts-only: derive from provided roles/skills; do not invent tools, employers, or metrics.\n- Perspective: first person (I/my). You may address the reader as “you” sparingly when directly addressing the employer; do NOT refer to me as “the candidate” or “this professional”.\n- No em dashes; avoid buzzwords; keep clear and outcome-oriented.\n- Novelty: do not copy sentences from exemplars or JD or cover-letter angle; paraphrase."
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Cover-letter angle (do not copy):\n\n\nJD (for focus cues; do not copy):\nOm stillingen: Du bliver en del af et dedikeret team af Product Managers (PM), som alle sidder med ansvaret for hver deres produktgruppe. Du får en meget selvstændig stilling, hvor du får gode muligheder for selv at tage initiativ og ansvar. Du kommer til at arbejde med nogle af de mest anerkendte brands på markedet fra producenter som DJI, SONY, Laifen, Shokz , Philips, Ecoflow, Amazfit, Anker, Dreame, Canon m.fl. Du kommer til at arbejde med hele spektret af opgaver inden for Supply Chain Management, og får derfor en bred kontaktflade både internt i organisationen og specielt med Key Account Managers og lagret og til diverse eksterne samarbejdspartnere. Da du bliver bindeled mellem de kinesiske fabrikker og forhandlerne i de Nordiske lande, er du ansvarlig for at levere en topprofessione\n\nTarget company/role (mention one in the second paragraph's final sentence):\nCompany: Boston\nRole: Product Manager\n\nRoles timeline (source of truth):\nCreative — Nord DDB Copenhagen; Quality Coordinator and Customer Service Lead — ADmire ApS; Technical Support Specialist — IBM Dublin; Creative Concept Developer — Pong; Photographer and Creative Consultant — Freelance; Content and web Developer — Café Sofa1; Change Manager — Novo Nordisk IT\n\nTop skills (source of truth):\nBusiness Strategy, Technology Excellence, Creative Direction, The Bridge, Project Management, AI & Automation, Rapid Prototyping, CX/CRM Excellence\n\nStyle exemplars (do not copy — emulate voice/shape/length only):\n[1] Med en baggrund i IT, serviceledelse og kreativ kommunikation arbejder jeg i krydsfeltet mellem teknologi, proces og menneskelig forståelse. Jeg har erfaring med at omsætte komplekse idéer til konkrete løsninger, der skaber værdi – både for brugere og organisation.\n[2] Gennem arbejde med generativ AI og sprogmodeller har jeg oparbejdet praktisk forståelse for automatisering, integration og optimering, og jeg holder mig naturligt opdateret på teknologiske trends. Min erfaring som Service Manager og afdelingsansvarlig har givet mig stærke kompetencer i koordinering, brobygning og implementering.\n\nReturn JSON array of two paragraphs (strings) that satisfy all constraints."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 1400,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "low"
+    },
+    "tool_choice": "none",
+    "parallel_tool_calls": false
+  },
+  "response": {
+    "id": "resp_68ceb4fc840c819783fec7c1bb058dca012c7c3cb1d23bcd",
+    "object": "response",
+    "created_at": 1758377212,
+    "status": "completed",
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 1400,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_68ceb4fd4a9881978837fd940ec651bf012c7c3cb1d23bcd",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "msg_68ceb503991c81979118fc337a5b5d08012c7c3cb1d23bcd",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "[\n  \"Jeg har en bred baggrund fra IT, kundeservice, kvalitetskoordinering og kreativ udvikling, hvor jeg har forbundet teknik, processer og mennesker. Jeg omsætter komplekse behov til klare planer, driver projekter sikkert fra idé til implementering og styrker kundeoplevelsen gennem strukturer og læring. Erfaring som teknisk support og change manager har skærpet min evne til at kommunikere præcist og løse problemer hurtigt.\",\n  \"Jeg arbejder målrettet med forretningsstrategi, projektledelse og brobygning mellem interessenter, understøttet af AI og automatisering samt rapid prototyping. Jeg prioriterer klart, afstemmer forventninger og følger op på resultater, så beslutninger bliver datadrevne og praktiske. Jeg ser frem til at bidrage som Product Manager hos Boston.\"\n]"
+          }
+        ],
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "low",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "none",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 695,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 828,
+      "output_tokens_details": {
+        "reasoning_tokens": 640
+      },
+      "total_tokens": 1523
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

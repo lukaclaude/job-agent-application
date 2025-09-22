@@ -1,0 +1,10 @@
+- Vinklen: Fremhæv NNIT-erfaring med koordinering på tværs af DK/Prag/Kina og min stærke tech/interesse for elektronik og gadgets.
+- JD-prioriteter at adressere: bindeled mellem Kina og nordiske forhandlere; rettidig levering og løbende opfølgning; service og relationer; struktur/analytik og mange parallelle opgaver; rejsevillighed (~20 dage/år).
+- Vis NNIT-case: Strukturerede leverancer, KPI-rapportering og risikoafdækning; reducerede change-implementeringstid med 30%; ramte deadlines på tværs af teams og lande inkl. Kina.
+- Understøt service/relations-siden: ADmire – reducerede svartider med 40%, trænede team og var bindeled mellem kunder, interne teams og eksterne partnere.
+- Understøt international koordinering: IBM – led migration Aarhus→Dublin og opbyggede knowledge base; NNIT – opgavefordeling DK/Prag/Kina og tydelig kommunikation til ikke-tekniske interessenter.
+- Relevans til produkt/brand-miljø: Stor personlig interesse i forbrugerelektronik; som freelance-fotograf arbejder jeg tæt på billedteknologi og kan omsætte produktegenskaber til klar kommunikation.
+- Evidens (ids/files): experience/novo-nordisk-it_change-manager.yaml; achievements/nnit_change_efficiency.yaml; achievements/nnit_rejsekort_integration.yaml; experience/admire_quality-coordinator_customer-service-lead.yaml; achievements/admire_response_time.yaml; achievements/ibm_migration_aarhus_dublin.yaml.
+- Positionér overførbare kompetencer: stakeholder-koordination, planlægning, eksekvering, KPI’er og procesforbedring → konkretiser hvordan det sikrer leveringssikkerhed og forventningsstyring mod både fabrikker og forhandlere.
+- Idea (differentiator): Tilbyd at koble produktlanceringer med hands-on erfaring og uddannelse i kreativ kommunikation, herunder idé generering og konceptudvikling, med erfaring fra kreative bureauer som Nord DDB og Pong
+- Caution: Undgå at påstå direkte supply chain/distributør-PM-ansvar, jeg rammesætter det som nært beslægtet change-/leveranceledelse; undgå at nævne specifikke brands som tidligere leverandør/partner uden eksplicit evidens.

@@ -749,7 +749,16 @@ fn export_html_resume(args: ExportHtmlResumeArgs) -> Result<ExportHtmlResumeResu
         .replace("{{EDUCATION_LIST}}", &education_list)
         .replace("{{SKILLS_LIST}}", &skills_list)
         .replace("{{STRENGTHS_LIST}}", &strengths_list)
-        .replace("{{HEADSHOT}}", &headshot_rel);
+        .replace("{{HEADSHOT}}", &headshot_rel)
+        // Modern QR section localization (placeholders exist only in modern template; harmless for traditional)
+        .replace(
+            "{{QR_TITLE}}",
+            if args.lang == "da" { "Tidligere projekter" } else { "See My Work" }
+        )
+        .replace(
+            "{{QR_TEXT}}",
+            if args.lang == "da" { "Skan koden og gå på opdagelse" } else { "Scan the code to view my online portfolio and projects." }
+        );
 
     // Rewrite asset paths
     rendered = rendered.replace("../assets/", "assets/");

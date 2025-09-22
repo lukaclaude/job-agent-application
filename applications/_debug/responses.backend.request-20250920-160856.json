@@ -1,0 +1,5 @@
+{
+  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"role\":\"system\",\"content\":[{\"type\":\"input_text\",\"text\":\"You write resume Strengths entries (Traditional). Constraints:\\n- Output JSON array of objects: {icon, title, description}. Keep the same order as the provided themes.\\n- Title: 4–6 words; Sentence case.\\n- Description: one sentence; <= 140 characters; Danish.\\n- Icon themes:\\n  i-puzzle = structure, delivery, operations, problem-solving.\\n  i-ai = applied AI/LLMs, automation, rapid prototyping.\\n  i-heart = human-centered clarity, accessibility, communication.\\n- JD-aware emphasis within each theme; resume-neutral wording.\\n- Facts-neutral microcopy (no new metrics/tools/org names).\\n- No first person; no em dashes; avoid buzzwords.\\n- Novelty: do not copy exemplar sentences; paraphrase.\"}]},{\"role\":\"user\",",
+  "tag": null,
+  "url": "https://api.openai.com/v1/responses"
+}
