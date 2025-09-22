@@ -1,0 +1,5 @@
+{
+  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_3tToCNAwZeH4lDL7q3wjVqDo\",\"output\":\"org: \\\"Pong\\\"\\ntitle: \\\"Creative Concept Developer\\\"\\nrole_aliases: [\\\"Junior Creative\\\", \\\"Junior Kreativ\\\"]\\nperiod:\\n  start_year: 2023\\n  end_year: 2024\\nsummary: |\\n  Responsible for generating innovative ideas and concepts for campaigns and branding initiatives. Work included brainstorming, researching market trends, and developing creative strategies tailored to client needs, collaborating closely with designers, strategists, and account managers.\\nfunctions: [creative]\\nbullets:\\n  - id: pong-b1\\n    text: \\\"Developed campaign narratives and brand messaging; assisted in client presentations.\\\"\\n  - id: pong-b2\\n    text: \\\"Blended storytelling, audience engagement, and brand",
+  "tag": null,
+  "url": "https://api.openai.com/v1/responses"
+}

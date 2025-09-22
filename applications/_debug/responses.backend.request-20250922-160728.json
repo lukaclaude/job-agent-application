@@ -1,0 +1,5 @@
+{
+  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_1MdHBHOm0XwcvM2LhNyleNm7\",\"output\":\"[\\\"experience/nord-ddb_creative.yaml\\\",\\\"experience/admire_quality-coordinator_customer-service-lead.yaml\\\",\\\"experience/ibm_technical-support-specialist.yaml\\\",\\\"experience/pong_creative-concept-developer.yaml\\\",\\\"experience/freelance_photographer.yaml\\\",\\\"experience/cafe-sofa1_content-web-developer.yaml\\\",\\\"experience/novo-nordisk-it_change-manager.yaml\\\",\\\".DS_Store\\\",\\\"identity/identity.yaml\\\",\\\"achievements/nnit_rejsekort_integration.yaml\\\",\\\"achievements/ycca_nomination.yaml\\\",\\\"achievements/hoa_ai_responder.yaml\\\",\\\"achievements/gazelle_contribution.yaml\\\",\\\"achievements/admire_response_time.yaml\\\",\\\"achievements/ibm_migration_aarhus_dublin.yaml\\\",\\\"achievements/nnit_change_e",
+  "tag": null,
+  "url": "https://api.openai.com/v1/responses"
+}

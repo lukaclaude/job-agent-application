@@ -20,3 +20,75 @@ files:
   - path: Data-inputs/Luka/Previous-job-applications-and-resumes/**
     type: glob
     description: Prior CVs, cover letters, and job descriptions (EN/DA) for later phrasing extraction
+  - path: lukalike-website/lukalike-public/ai-analyst.html
+    type: html
+    description: Portfolio deep-dive covering AI Analyst pipeline, Score Trinity, and UI/tech notes
+  - path: lukalike-website/lukalike-public/netflix-pause.html
+    type: html
+    description: Concept writeup with energy insight and impact metrics
+  - path: lukalike-website/lukalike-public/aisha.html
+    type: html
+    description: Installation overview detailing insight, solution, and delivery roadmap
+  - path: lukalike-website/lukalike-public/chili-med-ild.html
+    type: html
+    description: Campaign breakdown with interactive elements and deliverables
+  - path: lukalike-website/lukalike-public/damn-good-coffee.html
+    type: html
+    description: Sustainability narrative, headline platform, and deliverables
+  - path: lukalike-website/lukalike-public/pfas.html
+    type: html
+    description: PFAS crowdsource concept, impact, and service design assets
+  - path: lukalike-website/lukalike-public/smag.html
+    type: html
+    description: Product story, interaction design, and branding refresh
+  - path: lukalike-website/lukalike-public/trx-motion.html
+    type: html
+    description: Behavior-change campaign with stats, app, and rollout timeline
+  - path: lukalike-website/lukalike-public/tuborg-copenhell.html
+    type: html
+    description: Merch Merger experience, community touchpoints, and proceeds
+  - path: lukalike-website/lukalike-public/karen-volf.html
+    type: html
+    description: Metasnøfler NFT loyalty programme and packaging refresh
+  - path: lukalike-website/lukalike-public/about.html
+    type: html
+    description: Personal narrative, interests, and opportunity statement
+  - path: lukalike-website/lukalike-public/footer.html
+    type: html
+    description: Contact email and social profiles
+  - path: llm-scoring/redesigned/readme.md
+    type: markdown
+    description: Architecture, prompts, and automation rules for scoring engine
+  - path: llm-scoring/redesigned/scoring.js
+    type: javascript
+    description: Google Apps Script scoring pipeline implementation details
+  - path: llm-scoring/redesigned/firestore.js
+    type: javascript
+    description: Firestore sync logic for AI Analyst outputs
+  - path: stock-dashboard/public/documentation/docs/index.md
+    type: markdown
+    description: Index page behaviour, filters, and data handling for AI Analyst dashboard
+  - path: stock-dashboard/public/documentation/docs/universal-components.md
+    type: markdown
+    description: Shared UI components powering theme, header, sidebar, tooltips
+  - path: stock-dashboard/public/documentation/docs/company.md
+    type: markdown
+    description: Company view visuals and Score Trinity storytelling
+  - path: stock-dashboard/public/js/visualizations/score-visualization-engine.js
+    type: javascript
+    description: Vanilla JS engine for Score Trinity, anti-fragile shield, and sparklines
+  - path: stock-dashboard/functions/index.js
+    type: javascript
+    description: Firebase Functions exposing live price and chart data
+  - path: docs/README.md
+    type: markdown
+    description: Job Agent app overview, architecture, and roadmap
+  - path: docs/LLM_INTEGRATION.md
+    type: markdown
+    description: LLM planning/claims workflow and guardrails for Job Agent
+  - path: docs/EXPORTS.md
+    type: markdown
+    description: Export contract and structure for generated applications
+  - path: app/README.md
+    type: markdown
+    description: Tauri + React scaffold notes for the Job Agent desktop app

@@ -9,6 +9,15 @@ languages:
     name: "English"
 portfolio:
   website: "https://www.lukalike.com"
+contact:
+  email: "luka@claudewitz.dk"
+profiles:
+  - platform: "LinkedIn"
+    url: "https://www.linkedin.com/in/luka-claudewitz/"
+  - platform: "Behance"
+    url: "https://www.behance.net/luka3f06"
+  - platform: "Instagram"
+    url: "https://www.instagram.com/i_luke_A_lot/?hl=en"
 education:
   - institution: "Danish School of Media and Journalism (DMJX)"
     degree: "Bachelor in Visual Communication (Creative Communication)"
@@ -78,3 +87,4 @@ sources:
   - path: Data-inputs/Projects-and-work-experience/about.html
     note: "Confirms name; portfolio mentioned in repo context."
   - note: "Preferred location provided by owner in conversation; recorded here as preference."
+  - path: lukalike-website/lukalike-public/footer.html

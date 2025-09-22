@@ -9,7 +9,11 @@ accent: "#EA4434"
 brief: |
   Develop a campaign for a McDonald's chili sauce created as part of the Kokkekampagne series.
 solution: |
-  Concepted "Sæt ild til dine favoritter" targeting a younger audience; executed primarily via social with fiery visuals reflecting the product’s intensity.
+  Concepted "Sæt ild til dine favoritter" for younger audiences with hand-drawn flame animations, TikTok/Reels-native edits, and fiery art direction that tracked heat intensity across channels.
+experience_notes:
+  - "Interactive 'Set Your Spice Mood' slider and heat particle effects let fans dial their preferred fire level."
+  - "Deliverables spanned TikTok, YouTube, and reaction video formats to extend the launch beyond traditional media."
 sources:
   - path: Data-inputs/Projects-and-work-experience/projects-data.js
   - path: Data-inputs/Projects-and-work-experience/Creative Projects and Campaigns.rtf
+  - path: lukalike-website/lukalike-public/chili-med-ild.html

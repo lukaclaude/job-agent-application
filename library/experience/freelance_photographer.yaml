@@ -4,7 +4,7 @@ period:
   start_year: 2019
   end: 2025
 summary: |
-  Worked as a freelance photographer and creative consultant focusing on portrait, fashion, and street photography. Developed skills in lighting, composition, and post-production using Photoshop and Lightroom; consulted on branding, visual storytelling, and content creation.
+  Worked as a freelance photographer and creative consultant focusing on portrait, fashion, and street photography. Developed skills in lighting, composition, and post-production using Photoshop and Lightroom; consulted on branding, visual storytelling, and content creation for private and commercial clients, especially during the 2020–2021 intensive booking period.
 functions: [creative]
 tools: ["Adobe Photoshop", "Adobe Lightroom"]
 bullets:
@@ -16,9 +16,12 @@ bullets:
     text: "Built portfolio and creative expertise across Adobe suite."
   - id: freelance-b4
     text: "Matched visual identities to purpose and audience across projects."
+  - id: freelance-b5
+    text: "Handled Lightroom and Photoshop post-production end-to-end for private and commercial shoots."
 project_refs: [damn-good-coffee]
 sources:
   - path: Data-inputs/Projects-and-work-experience/Experience skills and interests.rtf
     note: "Freelance entry paragraph."
   - path: Data-inputs/Projects-and-work-experience/about.html
     anchor: "timelineData[Freelance].achievements"
+  - path: Data-inputs/Luka/Previous-job-applications-and-resumes/Dansk/Voice og Chatbot udviklingskonsulent - Københavns Kommune/CV - Voice- og chatbot udviklingskonsulent - Luka Claudewitz.txt

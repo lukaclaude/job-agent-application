@@ -5,13 +5,19 @@ period:
   start_year: 2008
   end_year: 2009
 summary: |
-  Customer-facing technical support for business clients with hands-on experience in enterprise IT infrastructure. Contributed to department migration and knowledge management.
+  Customer-facing technical support for business clients with hands-on experience in enterprise IT infrastructure. Helped relocate operations from Aarhus to Dublin, translating workflows and sustaining service quality while expanding the knowledge base.
 functions: [technology, business]
 bullets:
   - id: ibm-b1
     text: "Led migration of customer-service department from Aarhus to Dublin."
   - id: ibm-b2
     text: "Developed comprehensive knowledge database for the support team."
+  - id: ibm-b3
+    text: "Translated Danish support workflows for the Dublin team to maintain continuity during relocation."
+  - id: ibm-b4
+    text: "Handled enterprise troubleshooting across mixed technical proficiency to keep services stable."
 sources:
   - path: Data-inputs/Projects-and-work-experience/about.html
     anchor: "timelineData[IBM Dublin]"
+  - path: Data-inputs/Luka/Previous-job-applications-and-resumes/Dansk/Voice og Chatbot udviklingskonsulent - Københavns Kommune/CV - Voice- og chatbot udviklingskonsulent - Luka Claudewitz.txt
+  - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Third party content specialist - Saxo Bank/Resume - 3rd Party Content Specialist with Saxo Bank - Luka Claudewitz.txt

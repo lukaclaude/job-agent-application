@@ -1,0 +1,5 @@
+{
+  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_UveauCFzxiT0G6pHswK5iIaU\",\"output\":\"id: hoa_ai_responder\\ntitle: \\\"Automated HOA Knowledge Assistant\\\"\\nyear: 2024\\ncontext: \\\"Developed for a homeowners’ association to keep resident replies accurate and timely.\\\"\\nimpact: \\\"Merged bylaws, decisions, and guidance into GPT-drafted responses that sped up support while keeping tone consistent.\\\"\\nskills: [ai_and_automation, technology_excellence, customer_growth]\\nevidence:\\n  - projects: [hoa-ai-responder]\\n  - experience: [novo-nordisk-it_change-manager.yaml]\\nsources:\\n  - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Junior Project Manager - AKQA/CV and Cover Letter - Junior Project Manager at AKQA - Luka Claudewitz.txt\\n  - path: Data-inputs/",
+  "tag": null,
+  "url": "https://api.openai.com/v1/responses"
+}

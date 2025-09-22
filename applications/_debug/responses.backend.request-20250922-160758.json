@@ -1,0 +1,5 @@
+{
+  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_fxDfiwRjU6uUwMoReTRms6kp\",\"output\":\"[{\\\"path\\\":\\\"experience/nord-ddb_creative.yaml\\\",\\\"line\\\":19,\\\"text\\\":\\\"    text: \\\\\\\"Prepared cross-media pitch materials and presentation decks to support collaborative campaign work.\\\\\\\"\\\"},{\\\"path\\\":\\\"wants/wants.yaml\\\",\\\"line\\\":28,\\\"text\\\":\\\"    - high_pitch_creative_presentations\\\"},{\\\"path\\\":\\\"wants/wants.yaml\\\",\\\"line\\\":34,\\\"text\\\":\\\"  keep_background: [traditional_campaign_pitching]\\\"},{\\\"path\\\":\\\"wants/wants.yaml\\\",\\\"line\\\":48,\\\"text\\\":\\\"  guardrails: limited_high_stakes_pitches\\\"}]\"}],\"tools\":[{\"type\":\"function\",\"name\":\"list_files\",\"description\":\"List files under the library folder, optionally within a subdirectory\",\"parameters\":{\"type\":\"object\",\"properties\":{\"dir\":{\"type",
+  "tag": null,
+  "url": "https://api.openai.com/v1/responses"
+}

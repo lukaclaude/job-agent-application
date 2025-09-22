@@ -2,6 +2,8 @@ summary_en: |
   Strategic, creative, and technologically curious; value-driven with a balance of idealism and pragmatism. Observant and detail-oriented, blending structured execution with creative problem-solving across IT project management and creative roles.
   
   Luka thrives in mission-driven environments where work is about impact. He thinks critically about the "why" behind decisions, ensuring outcomes are intentional and resonant across communication, technology, and branding.
+  
+  Lifelong gamer (modded Diablo II and World of Warcraft, competed in Counter-Strike and Dota) who now experiments with generative AI in both work and play. Proud dad of two boys, channeling curiosity and loyalty into how he learns, builds, and collaborates.
 
 traits:
   - Value-Driven and Purpose-Oriented
@@ -27,6 +29,11 @@ interests:
   - Fashion & Aesthetic Expression
   - Investment & Business Strategy
   - Automation & Workflow Optimization
+  - Creative Exploration
+  - Photography
+  - Music Maker
+  - Football Fan
+  - Family & Fatherhood
 
 interests_detail_en:
   Technology & AI: |
@@ -37,6 +44,16 @@ interests_detail_en:
     Follows economic trends, business models, and strategy; analyzes market dynamics and competitive positioning; applies structured, long-term thinking.
   Automation & Workflow Optimization: |
     Drawn to system efficiency; seeks to streamline processes, reduce redundancy, and create frictionless experiences across content, UX, and operations.
+  Creative Exploration: |
+    Loves following curiosities into new skills; improvised YouTube sketches and SoundCloud experiments reflect a playful approach to learning.
+  Photography: |
+    Enjoys working behind the lens—matching lighting, composition, and post-production to evoke atmosphere.
+  Music Maker: |
+    Dabbles with music production and embraces experimentation as a way to stretch creative muscles.
+  Football Fan: |
+    Lifelong Manchester United supporter; football reflects the loyalty and persistence he values.
+  Family & Fatherhood: |
+    Proud dad of two boys; family shapes his perspective and fuels his desire to build meaningful, human-centered work.
 
 work_preferences:
   - "Blend content, technology, and strategy (e.g., UX writing, content strategy, digital marketing)."
@@ -56,3 +73,4 @@ final_thoughts_en: |
 sources:
   - path: Data-inputs/Personality-and-the-human/Personality and Work Style.rtf
     note: "Descriptors and detailed sections mirrored from the source."
+  - path: lukalike-website/lukalike-public/about.html

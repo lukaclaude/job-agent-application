@@ -1,0 +1,101 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Return only the final JSON object per the contract (keys: \"cover_letter_md\", \"evidence_map\", \"warnings\"). No commentary, no tool mentions."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 3600,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "low"
+    },
+    "tool_choice": "none",
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_68d159eb1f788194ad8c46e14b4f08e70d30a56ea2676cbf"
+  },
+  "response": {
+    "id": "resp_68d15a020fa481949c2b0427d23f7e640d30a56ea2676cbf",
+    "object": "response",
+    "created_at": 1758550530,
+    "status": "completed",
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 3600,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_68d15a02c6108194a203fbd2db603df90d30a56ea2676cbf",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "msg_68d15a126dd8819491e83f79344383b70d30a56ea2676cbf",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"cover_letter_md\": \"PlayPilot’s mission to make film and TV discovery effortless resonates with me, and I’m excited about this role where partner outcomes and product craft meet. I’ve worked on streaming‑focused concepts and enjoy translating goals into clear, testable campaigns and reviews.\\n\\nI developed innovative streaming UX concepts that improved the viewing experience through on‑device detection and clear cross‑endpoint handoffs, demonstrating domain familiarity. This lens helps me think from the audience backward—what reduces friction, what earns a click, and what makes a placement genuinely useful across formats like cards, widgets, or newsletters.\\n\\nI led KPI reporting and stakeholder reviews to keep timelines, approvals, and assets on track, and reduced change implementation time by 30%. At Novo Nordisk IT, I owned weekly and monthly reporting rhythms for leadership—aligning expectations, clarifying next steps, and making progress visible. That discipline maps well to partner kickoffs, steady cadences, and business reviews focused on results and clear recommendations.\\n\\nI created cross‑media proposals and pitch decks and contributed to a national McDonald’s launch, including the tagline \\\"Sæt ild til dine favoritter.\\\" At Nord DDB Copenhagen, I supported collaborative campaign work from concept to deck—shaping narratives that make the case, simplifying choices on formats and placements, and presenting with clarity.\\n\\nI completed formal training in Creative Communication and Digital Marketing, grounding my campaign work in strategy, content, and measurement. If helpful, I’m happy to point to selected work in my portfolio and talk through how I’d structure tracking, reporting cadences, and optimization suggestions for PlayPilot’s partners.\\n\\nI’d love to help PlayPilot expand partner impact—and to build clear, repeatable playbooks that turn good campaigns into great ones. Thanks for your time; I’d welcome a conversation.\\n\\nBest regards,\\nLuka Claudewitz\\n\\nPlease see more selected work at www.lukalike.com\",\n  \"evidence_map\": {\n    \"experience_bullets\": [\n      {\n        \"id\": \"nnit-b9\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"nordddb-b4\",\n        \"file\": \"experience/nord-ddb_creative.yaml\"\n      },\n      {\n        \"id\": \"nordddb-b1\",\n        \"file\": \"experience/nord-ddb_creative.yaml\"\n      }\n    ],\n    \"achievements\": [\n      \"nnit_change_efficiency\"\n    ],\n    \"projects\": [\n      \"netflix-pause\"\n    ],\n    \"phrasing_refs\": []\n  },\n  \"warnings\": [\n    \"Did not claim affiliate, programmatic, or trafficking expertise; positioned as adjacent/learnable.\",\n    \"Omitted unverified claim about being a long-time PlayPilot user.\",\n    \"Analytics/tool-specific experience (e.g., GA4, databases) not asserted due to lack of explicit evidence; referenced only training-level grounding.\"\n  ]\n}"
+          }
+        ],
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_68d159eb1f788194ad8c46e14b4f08e70d30a56ea2676cbf",
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "low",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "none",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 6939,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 1717,
+      "output_tokens_details": {
+        "reasoning_tokens": 1088
+      },
+      "total_tokens": 8656
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

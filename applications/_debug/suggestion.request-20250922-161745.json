@@ -1,0 +1,15 @@
+{
+  "payload_preview": {
+    "model": "gpt-5",
+    "lang": "en",
+    "claims_len": 4,
+    "persona_keys": [
+      "roles",
+      "skills",
+      "allowed_tool_terms",
+      "style",
+      "portfolio_site"
+    ],
+    "jd_chars": 3752
+  }
+}

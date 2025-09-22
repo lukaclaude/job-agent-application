@@ -1,0 +1,290 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "system",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "\nYou are a sharp, minimally constrained planning assistant.\n\nRules\n- You MUST browse the local 'library/' using tools (list/search/read/parse) to locate relevant evidence (experience bullets, achievements, projects).\n- Be practical and JD-driven; do not fabricate facts.\n- Output plain text bullets (no JSON).\n - Voice: write bullets as my own notes/instructions in first person (I/my). Avoid addressing the reader (no \"you/your\"), and do not use third person (no \"the candidate\"/\"this professional\").\n"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "\nRespond in: English.\nWrite all bullets in English.\nLanguage: English\n\nJob Description:\n\"\"\"\nDo you love films and TV—and want to help change how people discover them? At PlayPilot, our mission is to revolutionize content discovery. We believe finding something great to watch should be effortless, no matter which streaming service it’s on. We are now expanding the reach of the original PlayPilot platform with new partner product launches—such as widgets and PlayLink cards embedded in articles—that make it easier than ever for audiences to discover and connect with the shows and movies they love.\n\nWe’re hiring a mid-level Partner Success Manager to join our commercial team. This is a role for someone who is naturally proactive and takes responsibility—both for the success of our partners and for PlayPilot’s growth. You’ll play a key role in shaping the way we work with streaming services, studios, and publishers—helping them reach audiences through innovative advertising, affiliate collaborations, and premium ad solutions.\n\nWhat you’ll do\nManage a portfolio of partners (streamers, distributors, studios, and publishers) as their trusted point of contact.\n\nPlan, launch, and optimize campaigns across PlayPilot placements such as widgets, PlayLink cards, newsletters, and the site.\n\n\n\nCreate attractive proposals and pitch decks for campaigns, and actively reach out to potential customers for premium ad sales.\n\nTranslate partner goals into campaign strategies with the right targeting, creative formats, tracking setups, and testing plans; share clear results and next steps.\n\nLead partner meetings, campaign kickoffs, and regular business reviews; keep timelines, approvals, and assets on track.\n\nWork closely with our product and design teams to deliver creative assets and ensure tracking and measurement are reliable.\n\nIdentify actionable insights (for example: cost per click, cost per acquisition, return on ad spend, view-through performance) and recommend optimizations.\n\nSpot opportunities to expand collaborations and contribute to best-practice playbooks and case studies.\n\nWhat you’ll bring\nAround 5 years of experience in Customer or Partner Success, Account Management, or Advertising Operations within digital media or performance marketing.\n\nA proactive and responsible mindset—you take ownership, follow through, and care about results for both partners and your own team.\n\nHands-on experience running digital campaigns (affiliate, programmatic, paid social or search, newsletters) and confidence working with numbers.\n\nFamiliarity with digital measurement and attribution (such as last-click versus view-through, and post-click conversion windows).\n\nComfortable with analytics tools (like Google Analytics 4) and spreadsheets; bonus if you have experience with databases.\n\nA strong communicator who can brief clearly, challenge ideas constructively, and present results in a simple and engaging way.\n\nBonus experience: working with publishers (inventory, placements, pricing, trafficking) and ideally bringing an existing network of publisher contacts. Knowledge of the streaming and entertainment industry, or affiliate networks such as Impact, Awin, Skimlinks, or Partnerize, are also valuable.\n\nExtra bonus if you have graphical skills—for example, being able to fix and edit creatives for campaigns, polish presentations and proposals, or adapt visual assets when needed.\n\nWhat we offer\nA mission-driven team reinventing how people discover TV shows and films.\nReal ownership and visible impact on the growth of PlayPilot.\nAttractive compensation package.\n\nA friendly office in Copenhagen (Hellerup), supportive colleagues, and a workplace culture where we value being friendly, collaborative, and team-oriented—with plenty of access to screeners, trailers, and passionate debates about what to watch next.\n\"\"\"\n\nExisting Notes (optional):\n\"\"\"\nHighlight that not only am I a pretty big movie/tv-series nerd, I am also a user of Playpilot since they launched in Denmark. I bring insight of my own, as a user on why I keep returning and how it adds value to me personally, and I believe that combined with my experience and insight, I can provide additional value to the role.\n\"\"\"\n\nTask:\n- Your ultimate purpose is to find the absolute most valuable details to highlight so I appear as an attractive candidate for the job description below.\n- Skim the JD.\n- Browse 'library/' to identify strong, role-aligned evidence (experience bullets, achievements, projects).\n- Suggest a short plan with:\n  - The 3–5 most valuable JD details to address\n  - 3–5 suggested evidence references (ids/files) if helpful\n  - One optional differentiator idea if clearly additive\n  - 1–2 cautions (wording, policy)\n\nStructure and count:\n- Bullet 1: Motivation/angle distilled from \"Existing Notes\" (first person; 1 line; keep it concrete and non-generic).\n- Aim for 6–10 concise bullets in total; NEVER fabricate. If fewer are materially supported, return the smaller set.\n\nPerspective and phrasing:\n- Write in first person as my own plan (e.g., \"Showcase my experience …\", not \"Showcase your experience …\").\n- Keep bullets succinct and actionable; these are my internal notes to guide the draft.\n\nEvidence grounding and citations:\n- Use tools to browse the library and prefer citing 3–5 specific ids/files where helpful.\n- Do not invent tools or metrics; stick to facts present in my evidence or explicitly in the JD/Notes.\n\nOptional cross-skill Idea (at most one):\n- If my background includes creative/coding skills that are not explicitly required but plausibly additive, propose a single clearly marked Idea bullet.\n- Keep it small, practical, and user-centric; avoid tool name-drops unless present in evidence or JD; skip the Idea if tenuous.\n\n- 6–10 bullets; include 3–5 evidence ids/files; one optional differentiator; 1–2 cautions.\n- Use tools as needed to find specific ids/files to cite.\n\nOutput only plain text bullets, no JSON, suitable to drop into a Notes field.\nSession memory (optional profile):\n{\n  \"roles\": [\n    {\n      \"org\": \"Nord DDB Copenhagen\",\n      \"title\": \"Creative\",\n      \"start\": 2024,\n      \"end\": 2024,\n      \"is_current\": false\n    },\n    {\n      \"org\": \"ADmire ApS\",\n      \"title\": \"Quality Coordinator and Customer Service Lead\",\n      \"start\": 2009,\n      \"end\": 2013,\n      \"is_current\": false\n    },\n    {\n      \"org\": \"IBM Dublin\",\n      \"title\": \"Technical Support Specialist\",\n      \"start\": 2008,\n      \"end\": 2009,\n      \"is_current\": false\n    },\n    {\n      \"org\": \"Pong\",\n      \"title\": \"Creative Concept Developer\",\n      \"start\": 2023,\n      \"end\": 2024,\n      \"is_current\": false\n    },\n    {\n      \"org\": \"Freelance\",\n      \"title\": \"Photographer and Creative Consultant\",\n      \"start\": 2019,\n      \"is_current\": false\n    },\n    {\n      \"org\": \"Café Sofa1\",\n      \"title\": \"Content and web Developer\",\n      \"start\": 2025,\n      \"is_current\": false\n    },\n    {\n      \"org\": \"Novo Nordisk IT\",\n      \"title\": \"Change Manager\",\n      \"start\": 2013,\n      \"end\": 2019,\n      \"is_current\": false\n    }\n  ],\n  \"skills\": [\n    {\n      \"id\": \"business_strategy\",\n      \"name\": \"Business Strategy\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"technology_excellence\",\n      \"name\": \"Technology Excellence\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"creative_direction\",\n      \"name\": \"Creative Direction\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"the_bridge\",\n      \"name\": \"The Bridge\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"project_management\",\n      \"name\": \"Project Management\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"ai_and_automation\",\n      \"name\": \"AI & Automation\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"prompt_engineering\",\n      \"name\": \"Prompt & Context Design\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"rapid_prototyping\",\n      \"name\": \"Rapid Prototyping\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"data_visualization\",\n      \"name\": \"Data Visualization Systems\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"cx_crm_excellence\",\n      \"name\": \"CX/CRM Excellence\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"ux_ui_design\",\n      \"name\": \"UX/UI Design\",\n      \"provenance\": \"mixed\"\n    },\n    {\n      \"id\": \"audio_editing_production\",\n      \"name\": \"Audio Editing & Production\",\n      \"provenance\": \"mixed\"\n    }\n  ],\n  \"allowed_tool_terms\": [],\n  \"style\": {\n    \"danish_dash\": \" - \"\n  },\n  \"portfolio_site\": \"https://www.lukalike.com\"\n}\n"
+          }
+        ]
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "name": "list_files",
+        "description": "List files under the library folder, optionally within a subdirectory",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "dir": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "required": []
+        }
+      },
+      {
+        "type": "function",
+        "name": "search_library",
+        "description": "Search for a plain-text query across the library files (basic grep-like)",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "globs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      {
+        "type": "function",
+        "name": "read_file",
+        "description": "Read a file by relative path under library, with optional line range",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "start": {
+              "type": "number",
+              "nullable": true
+            },
+            "end": {
+              "type": "number",
+              "nullable": true
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      },
+      {
+        "type": "function",
+        "name": "parse_yaml",
+        "description": "Parse a YAML file and optionally select top-level keys",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      }
+    ],
+    "max_output_tokens": 1200,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "high"
+    },
+    "parallel_tool_calls": false,
+    "tool_choice": "auto"
+  },
+  "response": {
+    "id": "resp_68d1581d484481a0a51d16e92c52b2d70ef49a2cbea6b54a",
+    "object": "response",
+    "created_at": 1758550045,
+    "status": "completed",
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 1200,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_68d1581e9dcc81a092d4256a8dc099550ef49a2cbea6b54a",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "fc_68d15820434881a096b1abb338521ac10ef49a2cbea6b54a",
+        "type": "function_call",
+        "status": "completed",
+        "arguments": "{\"dir\": \"\"}",
+        "call_id": "call_1MdHBHOm0XwcvM2LhNyleNm7",
+        "name": "list_files"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "high",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tools": [
+      {
+        "type": "function",
+        "description": "List files under the library folder, optionally within a subdirectory",
+        "name": "list_files",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "dir": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "required": [
+            "dir"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "description": "Search for a plain-text query across the library files (basic grep-like)",
+        "name": "search_library",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "globs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "query",
+            "globs"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "description": "Read a file by relative path under library, with optional line range",
+        "name": "read_file",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "start": {
+              "type": "number",
+              "nullable": true
+            },
+            "end": {
+              "type": "number",
+              "nullable": true
+            }
+          },
+          "required": [
+            "path",
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "description": "Parse a YAML file and optionally select top-level keys",
+        "name": "parse_yaml",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "path",
+            "keys"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 2279,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 84,
+      "output_tokens_details": {
+        "reasoning_tokens": 64
+      },
+      "total_tokens": 2363
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

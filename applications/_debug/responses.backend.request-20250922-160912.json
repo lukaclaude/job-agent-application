@@ -1,0 +1,5 @@
+{
+  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Write in the same language as earlier (Danish or English) plan bullets now. Aim for 6–10 concise bullets; NEVER fabricate. If fewer are supported, return fewer.\\n- Bullet 1: Motivation/angle distilled from the Notes (first-person, one line).\\n- Keep lines short and concrete.\\n- Plain text bullets only; no JSON; no meta commentary; no tool mentions.\"}]}],\"max_output_tokens\":2000,\"text\":{\"format\":{\"type\":\"text\"},\"verbosity\":\"low\"},\"reasoning\":{\"effort\":\"low\"},\"tool_choice\":\"none\",\"parallel_tool_calls\":false,\"previous_response_id\":\"resp_68d1587b0abc81a0b1afa7d08234fa980ef49a2cbea6b54a\"}",
+  "tag": null,
+  "url": "https://api.openai.com/v1/responses"
+}

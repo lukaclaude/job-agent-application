@@ -1,0 +1,101 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Return only the final JSON object per the contract (keys: \"cover_letter_md\", \"evidence_map\", \"warnings\"). No commentary, no tool mentions."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 3600,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "low"
+    },
+    "tool_choice": "none",
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_68d15a8d2288819781e80438ffdf77040312e76c163d54d4"
+  },
+  "response": {
+    "id": "resp_68d15aa4035c8197af643fbcf9df80fa0312e76c163d54d4",
+    "object": "response",
+    "created_at": 1758550692,
+    "status": "completed",
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 3600,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_68d15aa4f62c8197a7548288d1b4f1cb0312e76c163d54d4",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "msg_68d15ab17c048197aa3a5ce535346dd20312e76c163d54d4",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"cover_letter_md\": \"PlayPilot’s mission resonates with me, and this role sits exactly where I do my best work: owning partner outcomes while shaping campaigns end-to-end. I’m keen to help expand your partner products and premium ad solutions with clear ownership and craft.\\n\\nI led partner-facing coordination—running kickoffs and reviews while keeping timelines, approvals, and assets on track. At Novo Nordisk IT as Change Manager, I ensured timely delivery within constraints and ran regular KPI reviews; and at ADmire ApS, I acted as liaison among customers, internal teams, and external partners—habits that translate directly to reliable campaign delivery and partner success.\\n\\nI reported on KPIs and translated goals into actionable plans and clear results for stakeholders. That discipline helps turn partner goals into pragmatic targeting, creative, and next-step recommendations—ready for business reviews and clear follow‑through.\\n\\nI created cross‑media proposals and pitch decks and developed campaign narratives, including the McDonald’s chili launch tagline “Sæt ild til dine favoritter.” From Nord DDB Copenhagen and Pong, I bring hands‑on concepting and client‑facing presentation experience—useful when shaping proposals, case studies, and premium ad pitches.\\n\\nI polished and adapted creative assets as needed—handling end‑to‑end post‑production and aligning visuals with brand identities. That makes it easy to collaborate with product and design, keep creatives on‑brand, and move quickly when presentations or campaign materials need a clean, on‑brief polish.\\n\\nI’d love to contribute this ownership mindset and campaign craft to PlayPilot’s partner ecosystem. I’m happy to share selected work in my portfolio and discuss how I can help scale best‑practice playbooks, from kickoffs to optimizations and reviews.\\n\\nBest regards,\\nLuka Claudewitz\\n\\nwww.lukalike.com\",\n  \"evidence_map\": {\n    \"experience_bullets\": [\n      {\n        \"id\": \"nnit-b7\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"nnit-b9\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"admire-b4\",\n        \"file\": \"experience/admire_quality-coordinator_customer-service-lead.yaml\"\n      },\n      {\n        \"id\": \"nnit-b3\",\n        \"file\": \"experience/novo-nordisk-it_change-manager.yaml\"\n      },\n      {\n        \"id\": \"nordddb-b4\",\n        \"file\": \"experience/nord-ddb_creative.yaml\"\n      },\n      {\n        \"id\": \"pong-b1\",\n        \"file\": \"experience/pong_creative-concept-developer.yaml\"\n      },\n      {\n        \"id\": \"nordddb-b1\",\n        \"file\": \"experience/nord-ddb_creative.yaml\"\n      },\n      {\n        \"id\": \"freelance-b5\",\n        \"file\": \"experience/freelance_photographer.yaml\"\n      },\n      {\n        \"id\": \"freelance-b4\",\n        \"file\": \"experience/freelance_photographer.yaml\"\n      },\n      {\n        \"id\": \"nordddb-b2\",\n        \"file\": \"experience/nord-ddb_creative.yaml\"\n      }\n    ],\n    \"achievements\": [],\n    \"projects\": [],\n    \"phrasing_refs\": []\n  },\n  \"warnings\": [\n    \"Did not claim affiliate network, programmatic, or trafficking expertise; framed only adjacent capabilities.\",\n    \"Did not claim PlayPilot product usage or personal film/TV fandom due to lack of verifiable evidence.\",\n    \"Avoided tool-specific claims (e.g., GA4, databases) and specific CPC/CPA/ROAS metrics not present in evidence.\"\n  ]\n}"
+          }
+        ],
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_68d15a8d2288819781e80438ffdf77040312e76c163d54d4",
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "low",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "none",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 6239,
+      "input_tokens_details": {
+        "cached_tokens": 2560
+      },
+      "output_tokens": 1641,
+      "output_tokens_details": {
+        "reasoning_tokens": 832
+      },
+      "total_tokens": 7880
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

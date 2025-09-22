@@ -1,7 +1,7 @@
 id: "ai-analyst"
 title: "The AI-Analyst"
 portfolio_link: "lukalike.com/ai-analyst.html"
-description: "Automated, end-to-end financial analysis system using Google Apps Script and AI, with a gamified web UI."
+description: "Automated, end-to-end financial analysis system using Google Apps Script, LLM scoring, and a gamified web UI that eliminates manual reporting handoffs."
 category: "tech"
 image: "/media/ai-analyst/transition-ai-analyst-3.gif"
 tags: ["Full-Stack Dev", "AI/LLM", "Data Viz"]
@@ -9,7 +9,22 @@ accent: "#34A853"
 insight: |
   Stakeholders needed faster, consistent reporting; manual spreadsheet steps created handoffs and delays.
 solution: |
-  Automates data aggregation, AI scoring and narrative synthesis, and dual-writes to Sheets and Firestore;
-  scheduled outputs feed a shareable dashboard to reduce back-and-forth and improve clarity for stakeholders.
+  Built a five-stage automation: Sheets data ingestion → 10k+ line Google Apps Script aggregation engine → two-call Perplexity scoring/synthesis → dual write to LLM Research/LLM_Comments plus Firestore → Firebase-hosted interface with live dashboards on www.AI-analyst.lukalike.com.
+highlights:
+  - "Score Trinity experience scores Enterprise Quality (0–109), Innovation & Disruption tiers, and Anti-Fragile shield with hover/tap reasoning and 100+ contextual metrics."
+  - "Interactive revenue/EPS charts, Piotroski F-Score, Altman Z-Score, and favorites persistence surface investor-ready insights."
+implementation_notes: |
+  Interface delivers list, grid, and table views with sector/industry/market-cap filters, favorites, CSV export, universal header/sidebar/theme services, and a single tooltip system tuned for keyboard support.
+technical_notes: |
+  Wrapper/worker functions guard automation vs. batch runs, Perplexity Sonar prompts generate grouped scorecards, SheetsFinance + Alpha Vantage ingest fundamentals, Firebase Functions fetch live quotes/historical charts, and Firestore sync prunes orphaned docs via manual JWT.
+tools: ["Google Apps Script", "Perplexity Sonar", "SheetsFinance", "Alpha Vantage", "Firebase", "Firestore", "FinancialModelingPrep API", "Firebase Functions"]
 sources:
   - path: Data-inputs/Projects-and-work-experience/projects-data.js
+  - path: lukalike-website/lukalike-public/ai-analyst.html
+  - path: llm-scoring/redesigned/readme.md
+  - path: llm-scoring/redesigned/scoring.js
+  - path: llm-scoring/redesigned/firestore.js
+  - path: stock-dashboard/public/documentation/docs/index.md
+  - path: stock-dashboard/public/documentation/docs/universal-components.md
+  - path: stock-dashboard/public/documentation/docs/company.md
+  - path: stock-dashboard/functions/index.js

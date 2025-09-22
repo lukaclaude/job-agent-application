@@ -12,6 +12,12 @@ insight: |
   Citizens can help surface the scope of contamination if given a simple way to test water and submit geolocated data.
 solution: |
   Designed a smart water bottle with a label that changes color upon detecting PFAS; participants submit geolocation to crowd-map the issue and mobilize action.
+impact:
+  - "Crowdsourced contamination map mobilises citizens and policymakers around real-time PFAS data."
+  - "Responsive bottle UI and stats dashboard keep engagement high while supporting government collaboration."
+experience_notes:
+  - "Interactive Denmark map, bottle status UI, and data dashboard turn citizen science into an accessible service."
 sources:
   - path: Data-inputs/Projects-and-work-experience/projects-data.js
   - path: Data-inputs/Projects-and-work-experience/Creative Projects and Campaigns.rtf
+  - path: lukalike-website/lukalike-public/pfas.html

@@ -1,0 +1,278 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "type": "function_call_output",
+        "call_id": "call_wYLNNtCPA4WWaeJnqz4jGFNU",
+        "output": "[{\"path\":\"experience/novo-nordisk-it_change-manager.yaml\",\"line\":8,\"text\":\"  Planned and implemented changes to clients' IT systems, collaborating with internal teams and external stakeholders to ensure smooth transitions and effective adoption. Managed risk assessments, stakeholder communication, and implementation strategies; translated complex technical updates into clear communication for non-technical stakeholders.\"},{\"path\":\"experience/novo-nordisk-it_change-manager.yaml\",\"line\":28,\"text\":\"    text: \\\"Led weekly and monthly KPI reporting for leadership to track delivery milestones and stakeholder expectations.\\\"\"},{\"path\":\"projects/hoa-ai-responder.yaml\",\"line\":9,\"text\":\"  Requests span multiple topics and stakeholders; consistent, policy‑aligned messaging is essential.\"},{\"path\":\"projects/netflix-pause.yaml\",\"line\":14,\"text\":\"  On-device AI uses the camera plus motion/level sensors to detect snoozing without extra hardware, then dispatches the pause command across phone/TV endpoints with clear handoff requirements for stakeholders.\"}]"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "name": "list_files",
+        "description": "List files under the library folder, optionally within a subdirectory",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "dir": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "required": []
+        }
+      },
+      {
+        "type": "function",
+        "name": "search_library",
+        "description": "Search for a plain-text query across the library files (basic grep-like)",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "globs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      {
+        "type": "function",
+        "name": "read_file",
+        "description": "Read a file by relative path under library, with optional line range",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "start": {
+              "type": "number",
+              "nullable": true
+            },
+            "end": {
+              "type": "number",
+              "nullable": true
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      },
+      {
+        "type": "function",
+        "name": "parse_yaml",
+        "description": "Parse a YAML file and optionally select top-level keys",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      }
+    ],
+    "max_output_tokens": 1200,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "high"
+    },
+    "parallel_tool_calls": false,
+    "tool_choice": "auto",
+    "previous_response_id": "resp_68d15825b53481a0b5ae23431a39f44e0ef49a2cbea6b54a"
+  },
+  "response": {
+    "id": "resp_68d15828d7d881a0b0e9d9ddc0afac230ef49a2cbea6b54a",
+    "object": "response",
+    "created_at": 1758550057,
+    "status": "completed",
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": 1200,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_68d1582a2b8881a09bfb74ce4373c0030ef49a2cbea6b54a",
+        "type": "reasoning",
+        "summary": []
+      },
+      {
+        "id": "fc_68d1582a5ac481a092f678b20c8ba2eb0ef49a2cbea6b54a",
+        "type": "function_call",
+        "status": "completed",
+        "arguments": "{\"query\":\"analytics\",\"globs\":[\"experience/*\",\"projects/*\",\"achievements/*\",\"guides/*\",\"skills/*\"]}",
+        "call_id": "call_ceavroIX955WlEMlTOwTeJy4",
+        "name": "search_library"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "previous_response_id": "resp_68d15825b53481a0b5ae23431a39f44e0ef49a2cbea6b54a",
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "high",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tools": [
+      {
+        "type": "function",
+        "description": "List files under the library folder, optionally within a subdirectory",
+        "name": "list_files",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "dir": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "required": [
+            "dir"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "description": "Search for a plain-text query across the library files (basic grep-like)",
+        "name": "search_library",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "globs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "query",
+            "globs"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "description": "Read a file by relative path under library, with optional line range",
+        "name": "read_file",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "start": {
+              "type": "number",
+              "nullable": true
+            },
+            "end": {
+              "type": "number",
+              "nullable": true
+            }
+          },
+          "required": [
+            "path",
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      },
+      {
+        "type": "function",
+        "description": "Parse a YAML file and optionally select top-level keys",
+        "name": "parse_yaml",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "nullable": true
+            }
+          },
+          "required": [
+            "path",
+            "keys"
+          ],
+          "additionalProperties": false
+        },
+        "strict": true
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 3674,
+      "input_tokens_details": {
+        "cached_tokens": 3456
+      },
+      "output_tokens": 41,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 3715
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

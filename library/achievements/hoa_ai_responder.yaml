@@ -1,0 +1,12 @@
+id: hoa_ai_responder
+title: "Automated HOA Knowledge Assistant"
+year: 2024
+context: "Developed for a homeowners’ association to keep resident replies accurate and timely."
+impact: "Merged bylaws, decisions, and guidance into GPT-drafted responses that sped up support while keeping tone consistent."
+skills: [ai_and_automation, technology_excellence, customer_growth]
+evidence:
+  - projects: [hoa-ai-responder]
+  - experience: [novo-nordisk-it_change-manager.yaml]
+sources:
+  - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Junior Project Manager - AKQA/CV and Cover Letter - Junior Project Manager at AKQA - Luka Claudewitz.txt
+  - path: Data-inputs/Luka/Previous-job-applications-and-resumes/Dansk/AI Product Owner - Københavns Kommune/Ansøgning - AI Product Owner - Luka Claudewitz.rtf

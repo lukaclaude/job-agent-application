@@ -16,6 +16,8 @@ bullets:
     text: "Trained and mentored new team members; optimized support workflows."
   - id: admire-b4
     text: "Acted as liaison among customers, internal teams, and external partners."
+  - id: admire-b5
+    text: "Triaged diverse customer and partner queries quickly to safeguard service levels and satisfaction."
 sources:
   - path: Data-inputs/Projects-and-work-experience/Experience skills and interests.rtf
     note: "ADmire entry paragraph."
@@ -23,3 +25,4 @@ sources:
     anchor: "timelineData[ADmire ApS].achievements"
   - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/AI Superhero - VEO/CV - AI implementation manager - Luka Claudewitz.txt
     anchor: "Quality and Support Coordinator"
+  - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Partner Operations Manager - Unity/Cover Letter - Partner Operations Manager - Luka Claudewitz.txt

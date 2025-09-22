@@ -22,6 +22,12 @@ bullets:
     text: "Developed a change management framework still in use."
   - id: nnit-b7
     text: "Ensured timely delivery within constraints of deadlines, resources, and requirements."
+  - id: nnit-b8
+    text: "Coordinated nationwide change portfolios for DSB and Arla, aligning internal teams and external vendors."
+  - id: nnit-b9
+    text: "Led weekly and monthly KPI reporting for leadership to track delivery milestones and stakeholder expectations."
+  - id: nnit-b10
+    text: "Mapped resources, test windows, and risk mitigations ahead of major infrastructure releases."
 sources:
   - path: Data-inputs/Projects-and-work-experience/Experience skills and interests.rtf
     note: "Novo Nordisk IT entry paragraphs, including DSB/Rejsekort example."
@@ -31,3 +37,5 @@ sources:
     anchor: "Novo Nordisk IT, Service Manager 2013 - 2019"
   - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/AI Superhero - VEO/CV - AI implementation manager - Luka Claudewitz.txt
     anchor: "Ensured timely delivery within deadlines, resources, and requirements."
+  - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Project Manager  - Finyard/CV - Project Manager with Finyard - Luka Claudewitz.txt
+  - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Partner Operations Manager - Unity/Cover Letter - Partner Operations Manager - Luka Claudewitz.txt

@@ -9,10 +9,13 @@ accent: "#E50914"
 problem: |
   Streaming contributes to energy consumption; many users fall asleep while watching, wasting energy.
 insight: |
-  Inactivity during late viewing is common; devices can detect it with built-in sensors and recognition.
+  Inactivity during late viewing is common; devices can detect it with built-in sensors and glance-free recognition to avoid energy waste.
 solution: |
-  Snooze-detection feature integrated into the app using motion sensors and face recognition on phones/TVs to auto-pause when inactivity is detected.
-  Concept aligned with app constraints and stakeholder considerations; framed requirements prior to potential handoff.
+  On-device AI uses the camera plus motion/level sensors to detect snoozing without extra hardware, then dispatches the pause command across phone/TV endpoints with clear handoff requirements for stakeholders.
+impact:
+  - "Per-user savings model: 20.8 kg CO2, one tree equivalent, and 52 driving miles avoided annually."
+  - "If 10% of 238M subscribers adopt, ~495,000 tons CO2 saved—comparable to removing ~107,000 cars from the road."
 sources:
   - path: Data-inputs/Projects-and-work-experience/projects-data.js
   - path: Data-inputs/Projects-and-work-experience/Creative Projects and Campaigns.rtf
+  - path: lukalike-website/lukalike-public/netflix-pause.html

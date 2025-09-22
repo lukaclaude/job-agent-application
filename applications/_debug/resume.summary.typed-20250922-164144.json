@@ -1,0 +1,95 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "system",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "You write resume Summaries (Traditional). Constraints:\n- Output exactly two paragraphs as JSON array of strings.\n- Each paragraph: 2–3 sentences, English.\n- Length per paragraph: aim ~300 characters; do not exceed 360.\n- Resume-neutral: broad arc, not JD-specific; no brand names from JD.\n- Facts-only: derive from provided roles/skills; do not invent tools, employers, or metrics.\n- Perspective: first person (I/my). You may address the reader as “you” sparingly when directly addressing the employer; do NOT refer to me as “the candidate” or “this professional”.\n- No em dashes; avoid buzzwords; keep clear and outcome-oriented.\n- Novelty: do not copy sentences from exemplars or JD or cover-letter angle; paraphrase."
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Cover-letter angle (do not copy):\n\n\nJD (for focus cues; do not copy):\nDo you love films and TV—and want to help change how people discover them? At PlayPilot, our mission is to revolutionize content discovery. We believe finding something great to watch should be effortless, no matter which streaming service it’s on. We are now expanding the reach of the original PlayPilot platform with new partner product launches—such as widgets and PlayLink cards embedded in articles—that make it easier than ever for audiences to discover and connect with the shows and movies they love. We’re hiring a mid-level Partner Success Manager to join our commercial team. This is a role for someone who is naturally proactive and takes responsibility—both for the success of our partners and for PlayPilot’s growth. You’ll play a key role in shaping the way we work with streaming ser\n\nTarget company/role (mention one in the second paragraph's final sentence):\nCompany: Playpilot\nRole: Partner Success Manager / Performance Campaign Manager\n\nRoles timeline (source of truth):\nCreative — Nord DDB Copenhagen; Quality Coordinator and Customer Service Lead — ADmire ApS; Technical Support Specialist — IBM Dublin; Creative Concept Developer — Pong; Photographer and Creative Consultant — Freelance; Content and web Developer — Café Sofa1; Change Manager — Novo Nordisk IT\n\nTop skills (source of truth):\nBusiness Strategy, Technology Excellence, Creative Direction, The Bridge, Project Management, AI & Automation, Prompt & Context Design, Rapid Prototyping\n\nStyle exemplars (do not copy — emulate voice/shape/length only):\n[1] With a background in IT coordination, creative strategy, and content development, I work at the intersection of digital structure and human relevance. My experience managing change projects for large clients like Arla and DSB has honed my ability to align stakeholders, simplify complexity, and drive reliable outcomes across teams and systems.\n[2] Holding a bachelor’s in Creative Communication and trained in SEO and digital marketing, I bring a strong foundation in crafting engaging, high‑quality content that performs. I combine this with practical experience using LLMs, automation tools, and light coding (Python, SQL) to streamline workflows and enhance content value. I’m curious, detail‑oriented, and driven by the belief that great content isn’t just compliant — it connects.\n\nReturn JSON array of two paragraphs (strings) that satisfy all constraints."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 1200,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "medium"
+    }
+  },
+  "response": {
+    "id": "resp_68d1601a9624819facfe9e096c458e20017b99b87d641554",
+    "object": "response",
+    "created_at": 1758552090,
+    "status": "incomplete",
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "error": null,
+    "incomplete_details": {
+      "reason": "max_output_tokens"
+    },
+    "instructions": null,
+    "max_output_tokens": 1200,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_68d1601b1d10819fbb938d81f38ef861017b99b87d641554",
+        "type": "reasoning",
+        "summary": []
+      }
+    ],
+    "parallel_tool_calls": true,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "medium",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 665,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 1152,
+      "output_tokens_details": {
+        "reasoning_tokens": 1152
+      },
+      "total_tokens": 1817
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

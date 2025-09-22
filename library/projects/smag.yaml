@@ -12,6 +12,12 @@ insight: |
   Danish home cooks rely on artificial flavor enhancers; few natural alternatives exist.
 solution: |
   Created SMAG—bouillon cubes made from local, all-natural miso with strong umami; minimal brand identity, sustainable positioning, packaging, and digital rollout.
+product_details:
+  - "Locally grown broad-bean miso bouillon with 100% natural ingredients and two-year fermentation—no additives."
+experience_notes:
+  - "Live fermentation countdown, flavor profile explorer, and process icons explain the craft behind the product."
+  - "Packaging, logo, and typography refresh reinforce the sustainable ethos."
 sources:
   - path: Data-inputs/Projects-and-work-experience/projects-data.js
   - path: Data-inputs/Projects-and-work-experience/Creative Projects and Campaigns.rtf
+  - path: lukalike-website/lukalike-public/smag.html

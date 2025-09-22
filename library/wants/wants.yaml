@@ -1,10 +1,56 @@
 preferred_locations:
   - Copenhagen
   - Greater Copenhagen
+  - Copenhagen suburbs
 languages:
   - da
   - en
-notes: "Recorded from owner conversation; refine with role/language preferences later."
+work_environment:
+  mode: hybrid
+  remote_days: self_planned
+  office_region: [Copenhagen Corridor, Køge]
+  cadence: structured_mornings_with_consistent_rhythm
+
+role_preferences:
+  primary_focus:
+    themes: [ai_automation_ops, knowledge_automation, ai_product_delivery]
+    exemplar_positions:
+      - ai_workflow_architect
+      - knowledge_automation_manager
+      - technical_program_manager_ai_ops
+    guidance: "Treat as soft preference—favour these when evidence fits, but adapt when targeting other roles."
+  secondary_focus:
+    allow_roles:
+      - ai_solutions_consultant
+      - customer_experience_automation_lead
+      - ai_product_operations_manager
+  avoid_characteristics:
+    - high_pitch_creative_presentations
+    - pure_it_maintenance_services
+
+craft_focus:
+  core_skills: [ai_and_automation, prompt_engineering, troubleshooting, technology_excellence]
+  supporting_skills: [creative_direction, data_visualization, business_strategy]
+  keep_background: [traditional_campaign_pitching]
+
+impact_preferences:
+  enjoys: same_week_issue_resolution
+  success_signals:
+    - overdeliver_with_contextual_expertise
+    - rapid_customer_delight
+
+industry_preferences:
+  target_domains: [ai_platforms, finance_markets, sports, media_entertainment]
+  avoid_domains: [pure_service_maintenance]
+
+customer_interaction:
+  preferred_mode: translator_solver
+  guardrails: limited_high_stakes_pitches
+
+notes: |
+  Preferences emphasise AI-enabled, rapid-win problem solving in hybrid Copenhagen-based teams. Use as guidance, not a hard filter—explicit prompts can override.
+
 sources:
   - note: "Owner conversation (preferences stated explicitly)."
-
+  - path: lukalike-website/lukalike-public/about.html
+  - path: Data-inputs/workfiles/Luka/wants-work/objective-role-landscape-v2.md

@@ -11,5 +11,10 @@ insight: |
 solution: |
   Integrated a GPT-based system connected to rules/bylaws to generate draft responses and deep-link to source documents for verification,
   easing handoffs and keeping tone consistent across the board.
+implementation_notes:
+  - "Knowledge base merged bylaws, decisions, and guidance so drafts cite the right clauses automatically."
+  - "Automations logged answers, surfaced follow-ups, and reduced turnaround for resident support."
 sources:
   - path: Data-inputs/Projects-and-work-experience/Creative Projects and Campaigns.rtf
+  - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Junior Project Manager - AKQA/CV and Cover Letter - Junior Project Manager at AKQA - Luka Claudewitz.txt
+  - path: Data-inputs/Luka/Previous-job-applications-and-resumes/Dansk/AI Product Owner - Københavns Kommune/Ansøgning - AI Product Owner - Luka Claudewitz.rtf

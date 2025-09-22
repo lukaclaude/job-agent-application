@@ -9,10 +9,14 @@ accent: "#85CB89"
 brief: |
   Write a full-page editorial-style piece highlighting sustainability and why businesses should choose the supplier—without sounding like an ad.
 insight: |
-  Decision-makers (HR, office managers) follow business news like Børsen.
+  Decision-makers (HR, office managers) follow business news like Børsen and respond to premium storytelling that treats sustainability as a luxury signal.
 solution: |
-  Authored an article tailored to Børsen’s audience, focusing on sustainability, ethical sourcing, and employee well-being; positioned the brand via journalistic tone.
+  Authored Danish + English Børsen spreads, headline platform, and supporting copy that link circular storytelling from coffee grounds to biodiesel, soap, and beer—delivered in a journalistic tone that signals exclusivity.
+deliverables:
+  - "Interactive Headline Lab tool surfaces alternative headlines filtered by language, tone, humor, and focus."
+  - "Packaging, investor decks, and internal assets reinforce the sustainability-to-luxury narrative."
 your_role: "Author"
 sources:
   - path: Data-inputs/Projects-and-work-experience/projects-data.js
   - path: Data-inputs/Projects-and-work-experience/Creative Projects and Campaigns.rtf
+  - path: lukalike-website/lukalike-public/damn-good-coffee.html

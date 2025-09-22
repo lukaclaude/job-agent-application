@@ -1,0 +1,95 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "input": [
+      {
+        "role": "system",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "You write short resume description lines for Experience entries. Constraints:\n- Facts-only: Use only the provided facts per employer. Do not add tools, metrics, or claims not present there.\n- Keep employer, title, and years untouched (omit them). Return only the description line.\n- Language: English.\n- Length: <= 225 characters (target around 225; ok if 210–235). Single line of text.\n- Tone: concise, outcome-oriented, resume-neutral (not JD-specific).\n- No em dashes; use basic punctuation; avoid jargon; no first person.\n- Novelty: Do NOT copy sentences from the facts or from the exemplars. Paraphrase and compress.\n- Use the angle hint only to bias verb choice; do not copy any phrase from it."
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Angle hint (do not copy):\nAngle: JD focus: categories [copy, pm, admin/cs, ux, strategy] invitesInnovation=true. Keywords: love, films, want, help, change, people, discover, them, playpilot, mission, revolutionize, content\n\nStyle exemplars (emulate structure/voice/length; do not copy):\nEmployer: Nord DDB Copenhagen\nExample (style only; do not copy): Developed concepts and campaigns for both existing and new clients. Collaborated closely with creative teams to prepare presentations, focusing on cross-media campaigns, visual identity, and concept development.\nEmployer: PONG\nExample (style only; do not copy): Created campaign concepts rooted in data and audience insight. Collaborated with internal teams and clients to ensure brand-aligned messaging and creative strategy.\nEmployer: Freelance\nExample (style only; do not copy): Portrait, fashion, and street photography with emphasis on lighting, composition, and post-production in Lightroom and Photoshop.\nEmployer: Novo Nordisk IT\nExample (style only; do not copy): Planned and executed complex infrastructure changes for enterprise clients, aligning stakeholders and communicating scope, expectations, and risks.\nEmployer: ADmire ApS\nExample (style only; do not copy): Led service operations with focus on structure, consistency, and user satisfaction. Drove process improvements and documentation quality.\nEmployer: IBM Dublin\nExample (style only; do not copy): Supported operational tech infrastructure across internal and external systems with troubleshooting and technical assistance.\n\nFor each employer below, write exactly one short description line that fits the constraints. Keep entries in the same order. Return JSON array of {\"employer\",\"line\"}.\n\nEmployer: Nord DDB Copenhagen\nFacts:\nWorked on creative campaign development, focusing on storytelling, brand messaging, and visual identity alignment. Collaborated with designers, art directors, and strategists to craft impactful marketing campaigns, including copywriting, content strategy, and concept development. Contributed to a national McDonald's campaign for a chili product launch; tagline 'Sæt ild til dine favoritter' used across media. Collaborated cross-functionally on storytelling, brand messaging, and visual identity alignment. Integrated generative AI tools to enhance ideation and streamline workflows in creative development. Prepared cross-media pitch materials and presentation decks to support collaborative campaign work.\n\nEmployer: PONG\nFacts:\n\n\nEmployer: Freelance\nFacts:\nWorked as a freelance photographer and creative consultant focusing on portrait, fashion, and street photography. Developed skills in lighting, composition, and post-production using Photoshop and Lightroom; consulted on branding, visual storytelling, and content creation for private and commercial clients, especially during the 2020–2021 intensive booking period. Delivered portrait, fashion, and street photography with post-production. Consulted on branding, visual storytelling, and content creation. Built portfolio and creative expertise across Adobe suite. Matched visual identities to purpose and audience across projects. Handled Lightroom and Photoshop post-production end-to-end for private and commercial shoots.\n\nEmployer: Novo Nordisk IT\nFacts:\nPlanned and implemented changes to clients' IT systems, collaborating with internal teams and external stakeholders to ensure smooth transitions and effective adoption. Managed risk assessments, stakeholder communication, and implementation strategies; translated complex technical updates into clear communication for non-technical stakeholders. Aligned business goals with IT infrastructure changes to minimize operational disruption. Coordinated integration of the Rejsekort system for DSB (planning and execution focus). Reported on KPIs related to system performance and change impact; improved efficiency. Structured and coordinated task/responsibility distribution across Denmark, Prague, and China. Reduced change implementation time by 30%. Developed a change management framework still in use. Ensured timely delivery within constraints of deadlines, resources, and requirements. Coordinated nationwide change portfolios for DSB and Arla, aligning internal teams and external vendors. Led weekly and monthly KPI reporting for leadership to track delivery milestones and stakeholder expectations. Mapped resources, test windows, and risk mitigations ahead of major infrastructure releases.\n\nEmployer: ADmire ApS\nFacts:\nLed a team of 2–6 employees overseeing customer support and quality standards. Responsibilities included training staff, optimizing workflows, and maintaining a knowledge database; primary liaison between customers, internal teams, and external partners to resolve inquiries. Implemented quality control processes that reduced response time by 40%. Built and maintained a comprehensive internal knowledge database. Trained and mentored new team members; optimized support workflows. Acted as liaison among customers, internal teams, and external partners. Triaged diverse customer and partner queries quickly to safeguard service levels and satisfaction.\n\nEmployer: IBM Dublin\nFacts:\nCustomer-facing technical support for business clients with hands-on experience in enterprise IT infrastructure. Helped relocate operations from Aarhus to Dublin, translating workflows and sustaining service quality while expanding the knowledge base. Led migration of customer-service department from Aarhus to Dublin. Developed comprehensive knowledge database for the support team. Translated Danish support workflows for the Dublin team to maintain continuity during relocation. Handled enterprise troubleshooting across mixed technical proficiency to keep services stable."
+          }
+        ]
+      }
+    ],
+    "max_output_tokens": 1200,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "reasoning": {
+      "effort": "medium"
+    }
+  },
+  "response": {
+    "id": "resp_68d1608a91dc8191b11fe829a9ddeaaf0712303bd0e2211e",
+    "object": "response",
+    "created_at": 1758552202,
+    "status": "incomplete",
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "error": null,
+    "incomplete_details": {
+      "reason": "max_output_tokens"
+    },
+    "instructions": null,
+    "max_output_tokens": 1200,
+    "max_tool_calls": null,
+    "model": "gpt-5-2025-08-07",
+    "output": [
+      {
+        "id": "rs_68d1608b44688191a51b7a91c49a8a3a0712303bd0e2211e",
+        "type": "reasoning",
+        "summary": []
+      }
+    ],
+    "parallel_tool_calls": true,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "reasoning": {
+      "effort": "medium",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 1194,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 1152,
+      "output_tokens_details": {
+        "reasoning_tokens": 1152
+      },
+      "total_tokens": 2346
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

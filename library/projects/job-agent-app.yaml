@@ -1,0 +1,26 @@
+id: "job-agent-app"
+title: "Job Application Composer"
+description: "Local Tauri + React desktop assistant that drafts grounded cover letters and resumes directly from the canonical Luka dataset."
+category: "tooling"
+tags: ["AI/LLM", "Automation", "Desktop App"]
+insight: |
+  Manual copy/paste between research tools, resumes, and cover letters slowed tailoring work and risked breaking voice or evidence standards.
+solution: |
+  Combines a React renderer and Rust backend (Tauri) to browse the `library/` dataset with guarded commands, generate plans/claims via OpenAI APIs, compose drafts with evidence maps, and export polished HTML/PDF packages to `applications/`.
+features:
+  - "Suggest Plan retrieves relevant bullets, achievements, and projects before drafting."
+  - "Two-stage claims → compose pipeline keeps every statement grounded with citations."
+  - "Lukafy polish and refine loops let Luka steer tone and structure without losing facts."
+safeguards:
+  - "Restricted filesystem commands (`list_files`, `search_library`, `read_file`, `parse_yaml`) scoped to `library/` ensure retrieval stays canonical."
+  - "Validators block unsupported metrics, risky suggestions, and enforce novelty/style rules from `writing/style.yaml`."
+outputs:
+  - "Session export bundles JD, notes, Markdown drafts, evidence_map.json, retrieval_log.json, chat transcripts, and debug snapshots."
+  - "HTML (and planned PDF) exporters for cover letters/resumes respect footer policy and identity settings."
+roadmap:
+  - "Resume data snapshot, strengths editor, export history, theme customization, and voice/tactic tuning hooks in place."
+sources:
+  - path: docs/README.md
+  - path: docs/LLM_INTEGRATION.md
+  - path: docs/EXPORTS.md
+  - path: app/README.md

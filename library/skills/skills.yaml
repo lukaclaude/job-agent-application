@@ -17,7 +17,7 @@ skills:
 
   - id: technology_excellence
     name_en: "Technology Excellence"
-    summary_en: "From enterprise IT infrastructure to cutting-edge AI automation. Broad understanding of system architecture, change management, and making complex tech accessible."
+    summary_en: "From enterprise IT infrastructure rollouts to modern AI dashboards. Designs systems, translates complexity, and keeps technical orchestration accessible for stakeholders."
     proficiency: 5
     aliases_en: ["IT infrastructure", "system orchestration", "technical coordination"]
     aliases_da: ["IT-infrastruktur", "systemorkestrering", "teknisk koordinering"]
@@ -25,15 +25,20 @@ skills:
     facets: [system_orchestration, infra_fluency, integrations]
     evidence_refs:
       experience: [novo-nordisk-it_change-manager.yaml, ibm_technical-support-specialist.yaml]
-    last_used_year: 2019
+      projects: [ai-analyst, job-agent-app, hoa-ai-responder]
+    last_used_year: 2025
     confidence: 5
     sources:
       - path: Data-inputs/Projects-and-work-experience/about.html
         anchor: "skillData.technology"
+      - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Project Manager  - Finyard/Cover Letter - Project Manager with Finyard - Luka Claudewitz.txt
+      - path: stock-dashboard/public/documentation/docs/index.md
+      - path: stock-dashboard/public/documentation/docs/universal-components.md
+      - path: stock-dashboard/functions/index.js
 
   - id: creative_direction
     name_en: "Creative Direction"
-    summary_en: "Visual Communication degree and agency experience at PONG and Nord DDB. Transforming complex ideas into compelling narratives through design and storytelling."
+    summary_en: "Visual Communication degree plus agency experience at PONG and Nord DDB—crafts bilingual (DA/EN) narratives that blend SEO-informed structure, CMS fluency, and photography/Photoshop alignment to keep campaigns coherent."
     proficiency: 4
     aliases_en: ["concept development", "storytelling", "brand messaging", "campaign development"]
     aliases_da: ["kreativ konceptudvikling", "storytelling", "brandidentitet", "kampagneudvikling"]
@@ -47,6 +52,8 @@ skills:
     sources:
       - path: Data-inputs/Projects-and-work-experience/about.html
         anchor: "skillData.creative"
+      - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Third party content specialist - Saxo Bank/Cover Letter - 3rd Party Content Specialist with Saxo Bank - Luka Claudewitz.txt
+      - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Copywriter - Relesys/Cover Letter - Copywriter - Luka Claudewitz.txt
 
   - id: the_bridge
     name_en: "The Bridge"
@@ -82,20 +89,42 @@ skills:
 
   - id: ai_and_automation
     name_en: "AI & Automation"
-    summary_en: "Exploring the space between hype and utility. Building experimental LLM setups with APIs that actually do something useful. This is where my skills are growing most organically."
+    summary_en: "Designs GPT-led workflows that merge bylaws, decisions, and live data—like the HOA responder and AI Analyst score engine—and keeps daily automation habits across Zapier, IFTTT, Shortcuts, and custom scripting."
     proficiency: 4
     aliases_en: ["generative AI", "AI tools", "LLM", "automation"]
     aliases_da: ["generativ AI", "AI-værktøjer", "LLM", "automation"]
     umbrella: automation_systems
     facets: [llm_ai, automation]
     evidence_refs:
-      projects: [ai-analyst, aisha, hoa-ai-responder, netflix-pause]
+      projects: [ai-analyst, hoa-ai-responder, netflix-pause, job-agent-app]
       experience: [cafe-sofa1_content-web-developer.yaml, pong_creative-concept-developer.yaml]
     last_used_year: 2025
     confidence: 4
     sources:
       - path: Data-inputs/Projects-and-work-experience/about.html
         anchor: "skillData.ai"
+      - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/AI Superhero - VEO/Cover Letter - AI implementation manager - Luka Claudewitz.txt
+      - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/AI Product Manager - VML Map/Cover Letter - AI Product Manager with VML MAP - Luka Claudewitz.txt
+      - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Partner Operations Manager - Unity/Cover Letter - Partner Operations Manager - Luka Claudewitz.txt
+      - path: Data-inputs/Luka/Previous-job-applications-and-resumes/Dansk/AI Product Owner - Københavns Kommune/Ansøgning - AI Product Owner - Luka Claudewitz.rtf
+      - path: llm-scoring/redesigned/readme.md
+
+  - id: prompt_engineering
+    name_en: "Prompt & Context Design"
+    summary_en: "Designs structured prompts, guardrails, and context packs so GPT flows (homeowners assistant, Job Agent composer, AI Analyst scoring) stay accurate and on-voice."
+    proficiency: 4
+    aliases_en: ["prompt engineering", "LLM orchestration", "context design"]
+    umbrella: automation_systems
+    facets: [llm_ai]
+    evidence_refs:
+      projects: [hoa-ai-responder, job-agent-app, ai-analyst]
+    last_used_year: 2025
+    confidence: 4
+    sources:
+      - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Third party content specialist - Saxo Bank/Resume - 3rd Party Content Specialist with Saxo Bank - Luka Claudewitz.txt
+      - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/AI Product Manager - VML Map/Cover Letter - AI Product Manager with VML MAP - Luka Claudewitz.txt
+      - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Partner Operations Manager - Unity/Cover Letter - Partner Operations Manager - Luka Claudewitz.txt
+      - path: docs/LLM_INTEGRATION.md
 
   - id: rapid_prototyping
     name_en: "Rapid Prototyping"
@@ -112,6 +141,22 @@ skills:
     sources:
       - path: Data-inputs/Projects-and-work-experience/about.html
         anchor: "skillData.prototype"
+
+  - id: data_visualization
+    name_en: "Data Visualization Systems"
+    summary_en: "Built Score Trinity visuals, anti-fragile shields, and theme-aware dashboards from vanilla JS—turning financial scoring into explainable stories."
+    proficiency: 3
+    aliases_en: ["score visualization", "interactive dashboards", "data storytelling"]
+    umbrella: prototyping_experimentation
+    facets: [rapid_prototyping, vibe_coding]
+    evidence_refs:
+      projects: [ai-analyst]
+    last_used_year: 2025
+    confidence: 3
+    sources:
+      - path: stock-dashboard/public/js/visualizations/score-visualization-engine.js
+      - path: stock-dashboard/public/documentation/docs/company.md
+      - path: stock-dashboard/public/documentation/docs/index.md
 
   - id: cx_crm_excellence
     name_en: "CX/CRM Excellence"

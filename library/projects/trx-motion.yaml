@@ -7,13 +7,19 @@ image: "https://static.wixstatic.com/media/6e2ef2_b2bfb1832a894c90a3869397af113d
 tags: ["Campaign", "Behavioral Design", "Strategy"]
 accent: "#FFE500"
 problem: |
-  58.6% of Danish adults don’t meet WHO activity recommendations; main barriers are time and access.
+  58.6% of Danish adults don’t meet WHO activity recommendations and 36% clock under 30 minutes per week; main barriers are time and access.
 insight: |
   TRX can be used anywhere, leveraging short daily moments.
   Activation needed to meet people where they are; we aligned on short, repeatable behaviors in everyday contexts.
 solution: |
-  Campaign leveraged public spaces (stations, airports, waiting areas) to demonstrate short TRX use; ads and interactive elements encouraged integrating movement into daily routines.
-  Designed field activations with simple participation mechanics (e.g., QR/app) to make engagement measurable and reduce friction for adoption.
+  Campaign reframed excuses by showing TRX anywhere—public spaces, travel hubs, micro-breaks—and paired it with the TRX Finder app that maps nearby users/spots with gamified stats.
+  Designed field activations with QR/app mechanics, interactive billboards, and community events to keep engagement measurable and low-friction.
+timeline:
+  - "April launch with hero film and TRX Finder preview."
+  - "May interactive billboards and pop-up installations."
+  - "July paid reach boost and social proof from early adopters."
+  - "September friend-finder rollout to sustain the habit loop."
 sources:
   - path: Data-inputs/Projects-and-work-experience/projects-data.js
   - path: Data-inputs/Projects-and-work-experience/Creative Projects and Campaigns.rtf
+  - path: lukalike-website/lukalike-public/trx-motion.html

@@ -1,0 +1,5 @@
+{
+  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_0EkXI2Z8E2yTSOCCN4HPkNSi\",\"output\":\"id: \\\"ai-analyst\\\"\\ntitle: \\\"The AI-Analyst\\\"\\nportfolio_link: \\\"lukalike.com/ai-analyst.html\\\"\\ndescription: \\\"Automated, end-to-end financial analysis system using Google Apps Script, LLM scoring, and a gamified web UI that eliminates manual reporting handoffs.\\\"\\ncategory: \\\"tech\\\"\\nimage: \\\"/media/ai-analyst/transition-ai-analyst-3.gif\\\"\\ntags: [\\\"Full-Stack Dev\\\", \\\"AI/LLM\\\", \\\"Data Viz\\\"]\\naccent: \\\"#34A853\\\"\\ninsight: |\\n  Stakeholders needed faster, consistent reporting; manual spreadsheet steps created handoffs and delays.\\nsolution: |\\n  Built a five-stage automation: Sheets data ingestion → 10k+ line Google Apps Script aggregation engine → two-call Perplexity scoring/synt",
+  "tag": null,
+  "url": "https://api.openai.com/v1/responses"
+}

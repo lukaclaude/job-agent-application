@@ -1,0 +1,5 @@
+{
+  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_uTAJTMfdRN0U7HfgQlZCoTWc\",\"output\":\"[{\\\"path\\\":\\\"experience/novo-nordisk-it_change-manager.yaml\\\",\\\"line\\\":28,\\\"text\\\":\\\"    text: \\\\\\\"Led weekly and monthly KPI reporting for leadership to track delivery milestones and stakeholder expectations.\\\\\\\"\\\"},{\\\"path\\\":\\\"projects/ai-analyst.yaml\\\",\\\"line\\\":4,\\\"text\\\":\\\"description: \\\\\\\"Automated, end-to-end financial analysis system using Google Apps Script, LLM scoring, and a gamified web UI that eliminates manual reporting handoffs.\\\\\\\"\\\"},{\\\"path\\\":\\\"projects/ai-analyst.yaml\\\",\\\"line\\\":10,\\\"text\\\":\\\"  Stakeholders needed faster, consistent reporting; manual spreadsheet steps created handoffs and delays.\\\"}]\"}],\"tools\":[{\"type\":\"function\",\"name\":\"list_files\",\"description\":",
+  "tag": null,
+  "url": "https://api.openai.com/v1/responses"
+}
