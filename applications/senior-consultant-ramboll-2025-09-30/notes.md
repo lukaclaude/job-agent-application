@@ -1,0 +1,10 @@
+- Lean into a Copenhagen-based role where I shape PM processes and enable AI-powered delivery across global teams.
+- Prioritize: process and product optimization—show how I streamline and clarify PM workflows and supporting systems.
+- Prioritize: AI enablement—position practical AI integrations that remove handoffs, add consistency, and speed decisions.
+- Prioritize: governance and risk—evidence of KPI reporting, risk mapping, and decision cadence that keeps delivery on track.
+- Prioritize: upskilling/adoption—training, knowledge bases, and clear comms that make processes stick across regions.
+- Pull evidence: experience/novo-nordisk-it_change-manager.yaml; achievements/nnit_change_efficiency.yaml; achievements/nnit_rejsekort_integration.yaml; achievements/admire_response_time.yaml; achievements/hoa_ai_responder.yaml.
+- Showcase stakeholder orchestration across Denmark/Prague/China and vendor alignment to mirror Ramboll’s cross-area collaboration.
+- Optional differentiator idea: apply my UX/communication background to design PM tool UX and bite-size training that drive adoption.
+- Caution: don’t imply AEC sector experience—frame as consulting/professional services with transport (DSB) relevance. Do not overstate previous experience, but focus on interests and skills.
+- Caution: avoid overclaiming enterprise AI deployments—present as pragmatic pilots and workflow augmentations, but with great interest in developing AI/LLM/automation skillset.

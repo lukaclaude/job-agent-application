@@ -1,0 +1,28 @@
+The opportunity
+EY-Parthenon Corporate Finance is looking for a part-time AI Analyst to join our offices in Copenhagen for 15-20 hours/week.
+
+We are modernizing the sell-side toolkit with natural language processing, machine learning and general data management and processing. Your focus will be to translate your toolbox to high impact automation and content used daily in Investment Banking.
+
+Your key responsibilities
+Your work will cover optimizing most of our value chain – from lead identification & qualification to project execution and closing, including:
+
+Continuously develop,implement,and update Prompts and AI/LLM Agents with the latest available technology, tools, and information
+Automate document and research drafts
+Automate data gathering, cleanup and analysis
+Participate and influence Global and Cross-Nordic Corporate Finance AI efforts, including which (potentiallythirdparty) tools to apply
+We are committed to helping you achieve your full potential, and you will be assigned a counsellor and a buddy to support your professional and personal development.
+
+What we look for
+We are looking for candidates who are willing to apply their technical and practical data management, machine learning and natural language processing skills within the context of sell-side Investment Banking operations.
+
+Qualifications
+More than one year left of your master’sdegree or one year left of your bachelor’sdegree with focus on Data Science, Business Analytics and/or Economics
+Strong numerical and technical skills coupled with a commercial and financial interest/mindset
+High ownership of tasks andeffective communication skills
+Practical experience with/understanding of natural language processing and LLM architectures
+Familiarity with relational database systems and platforms – experience in Capital IQ or Refinitiv Workspace is a plus
+Motivation tomodernizeand automateestablishedmanual workflows with NLP, ML, and data processing
+What’s in it for you
+Influence onhow a full sell-side process runs end-to-end and create direct dealimpact
+Apply stakeholder management with deal teams as well as Global and Nordic AIleads
+Opportunities to develop new skills and progress your career while havingfun

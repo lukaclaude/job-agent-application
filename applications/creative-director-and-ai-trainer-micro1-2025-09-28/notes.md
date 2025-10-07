@@ -1,0 +1,9 @@
+- Angle: Lead with DMJX-trained creative technologist profile blending art direction, photography, and AI-driven storytelling and AI-integrated workflows.
+- Priorities to hit: creative strategy/art direction; AI-trained visual storytelling; photography/video/editing craft; brand development consistency; clear cross‑functional documentation.
+- Cite the AI storytelling installation: trained an LLM on interview data and embodied it in an interactive museum piece—proof of guiding AI with creative direction and narrative rigor (projects/aisha.yaml).
+- Show internet‑native video and art direction: McDonald’s “Chili med ild” concept with TikTok/Reels‑native edits, hand‑drawn flame animations, and cross‑channel visual system (experience/nord-ddb_creative.yaml; projects/chili-med-ild.yaml).
+- Prove picture editing and photography depth: end‑to‑end shoots with Photoshop/Lightroom post‑production; branding and visual storytelling consulting (experience/freelance_photographer.yaml).
+- Confirm degree + region: Bachelor in Visual Communication (Creative Communication), DMJX (EU), with strong creative/brand curriculum (identity/identity.yaml).
+- Bridge creative + technical communication: translated complex systems into clear plans and updates across mixed audiences in a change‑management context—relevant to documenting AI concepts/processes (experience/novo-nordisk-it_change-manager.yaml).
+- Optional Idea: Propose an internal “Visual Story Lab” that pairs storyboard/mood‑board templates with a prompt/rating workflow to create high‑quality training sets for image models (small, iterative sprints).
+- Cautions: Avoid implying sole ownership of brand IP or final production unless specified; frame AI work accurately (training/fine‑tuning vs. prompt/knowledge design).

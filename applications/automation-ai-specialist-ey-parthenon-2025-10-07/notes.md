@@ -1,0 +1,10 @@
+- I’ve finished a Bachelor in Visual Communication; not currently enrolled, but this AI Analyst role aligns tightly with my LLM automation, data workflows, and finance‑oriented prototyping.
+- Top JD targets to hit: prompt/agent design; automated research/document drafting; data gathering/cleanup/analysis; finance‑oriented scoring/dashboards; cross‑team influence and ownership.
+- Evidence refs: projects/ai-analyst.yaml; projects/job-agent-app.yaml; projects/hoa-ai-responder.yaml; projects/aisha.yaml; experience/novo-nordisk-it_change-manager.yaml.
+- Showcase my AI‑Analyst project: end‑to‑end financial pipeline (ingestion → aggregation → LLM scoring/synthesis → database sync → live dashboards) with investor‑grade metrics and explainable visuals. [ai-analyst]
+- Highlight prompt/agent work: local desktop assistant that plans, cites, and drafts grounded applications with guardrails and two‑stage claims→compose flows. [job-agent-app]
+- Prove automated drafting on knowledge bases: source‑linked response drafts grounded in bylaws to speed turnaround and keep tone consistent. [hoa-ai-responder]
+- Underscore practical NLP/LLM chops: trained LLM on interviews for live multilingual conversations with sub‑2s responses; shows architecture and latency trade‑offs. [aisha]
+- Bring stakeholder and delivery proof: coordinated change portfolios across DK/Prague/China; KPI reporting; 30% faster implementations; high ownership and clear comms. [novo-nordisk-it_change-manager.yaml]
+- Idea (differentiator): propose a rapid pilot adapting my AI‑Analyst scoring to sell‑side screens/comps and sector research packs for daily deal‑team use. [ai-analyst]
+- Cautions: avoid claiming Capital IQ/Refinitiv experience—position finance APIs used and readiness to learn; be upfront on non‑student status and focus on strong portfolio fit.
