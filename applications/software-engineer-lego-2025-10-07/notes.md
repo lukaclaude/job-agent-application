@@ -1,0 +1,10 @@
+- I want to help the LEGO GenAI Enablement team ship developer-facing AI tools and playful, reusable front-ends that teams adopt.
+- JD focus: GenAI app integration (prompt/context design, grounded outputs, RAG-like KB workflows).
+- JD focus: Full‑stack with front-end strength (React UI patterns, reusable components, rapid prototyping).
+- JD focus: Cloud-backed services and automation (Firebase/Functions/Firestore patterns; logging, guardrails).
+- JD focus: Quality, security, and compliance mindset (risk/KPI rigor, documented workflows, knowledge bases).
+- JD focus: Collaboration and enablement (docs, examples, advocacy, community sharing).
+- Evidence to cite: projects/job-agent-app.yaml; projects/ai-analyst.yaml; projects/hoa-ai-responder.yaml; experience/novo-nordisk-it_change-manager.yaml; experience/ibm_technical-support-specialist.yaml.
+- Idea (differentiator): Propose an internal GenAI “starter kit” with React demo components, prompt/context templates, and a small KB-grounded responder example to accelerate adoption.
+- Caution: Avoid naming specific frameworks (LangChain/LangGraph/Terraform) unless directly evidenced; frame as LLM orchestration, grounded retrieval, and IaC interest.
+- Caution: Don’t claim Python/TypeScript production depth; lean on JS/React, Firebase, automation, and documented delivery discipline.

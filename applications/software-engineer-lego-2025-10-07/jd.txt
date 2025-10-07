@@ -1,0 +1,41 @@
+Job Description
+
+Working at the LEGO Group Generative AI Tech Enablement team is a hugely exciting experience. And a superb opportunity to work with innovative front-end technology in a diverse and upbeat engineering team. We are passionate about empowering developers with the vital resources, tools, and mentorship they need to harness the full potential of Gen AI technologies.
+
+Join our team at the forefront of Gen AI revolution and help us build playful, innovative solutions for the LEGO Group - while having fun along the way!
+
+Core Responsibilities
+Come participate in building and maintain high-quality, scalable software solutions that meet business and user needs. Integrate and extend GenAI capabilities using frameworks like Langchain, LangGraph, or similar, and implement and handle infrastructure using Infrastructure as Code (IaC) frameworks such as Bicep and Terraform.
+
+Ensures code quality and maintainability detailed code reviews, automated testing, and align to standard methodologies.
+Champions security, data privacy, and compliance in all engineering activities, ensuring solutions adhere to organizational and regulatory requirements.
+Documents technical build and implementation details and actively contribute to team sharing insights.
+Actively participates in agile ceremonies, encouraging a culture of transparency, continuous improvement, and collaboration.
+Play your part in our team succeeding
+At The LEGO Group, our GenAI Tech Enablement Team is at the forefront of crafting and deploying scalable GenAI solutions, tailored to address company needs. With a vision anchored in innovation and scalability, we design service offerings. That empower departments across the enterprise to harness the potential of GenAI.
+
+Our goal is to equip developers with crucial resources, tools, and guidance to fully use the capabilities of our products, technologies, and platforms. This translates into a multitude of responsibilities, ranging from technical advocacy, where we champion the merits and intricacies of our technological offerings, to content creation, ensuring developers have access to top-tier, educational materials.
+
+We also pride ourselves on our community building, establishing a vibrant ecosystem of developers, and forging strategic partnerships that drive mutual growth. Our collaborative approach ensures that every solution is not only technically sound but also aligns seamlessly with business objectives.
+
+The team is based in the new LEGO® Digital Office in Copenhagen, offering an exciting, inspiring, and flexible work environment.
+
+Do you have what it takes?
+The preferred candidate has some experience as an agile software developer with full-stack experience, including some front-end skills. They should possess experience with GenAI frameworks such as Langchain, LangGraph, or similar tools for building AI-powered applications, RAG (Retrieval-Augmented Generation) pipelines, prompt engineering, or related use cases. Additionally, they bring solid understanding of software engineering principles and hands-on experience with modern programming languages (e.g., Python, typescript), along with good experience using modern cloud-based services from major providers like GCP, AWS or Azure.
+
+They have demonstrable ability to break down technical tasks into logical, iterative steps and analyses the wider impact of changes. Beyond their technical skills, the candidate demonstrates good interpersonal and communication abilities.
+
+Nice-to-Have Competencies:
+Hands-on experience with modern front-end frameworks (e.g., React, Vue, Angular) and building reusable UI components.
+Solid knowledge of Infrastructure as Code (IaC) concepts and practical experience with frameworks such as Bicep and Terraform.
+Familiarity with deploying infrastructure using IaC standard methodologies.
+Strong interest in staying up to date with emerging technologies in AI, cloud, and front-end development.
+Advanced English at a professional level both written and verbally are needed since we are an international gathered team.
+
+Please note: If you require any reasonable accommodation or adjustments throughout the application process, please let us know. We will work with you to meet your needs.
+
+This position is in Lead Professional Skyline. Relocation support is not offered.
+
+#LI-JT1
+
+Applications are reviewed on an ongoing basis. However, please note we do amend or withdraw our jobs and reserve the right to do so at any time, including prior to any advertised closing date. So, if you're interested in this role we encourage you to apply as soon as possible.

@@ -4,6 +4,8 @@ import { revealInFinder, renderPdf } from '@/services/tauri'
 
 type Session = { folder: string; path: string; cover_letter: string[]; resume: string[] }
 
+const LINK_STYLE = 'color: var(--accent-color, var(--accent, #1b6dff)); text-decoration: underline; text-decoration-color: var(--accent-color, var(--accent, #1b6dff));'
+
 export default function History() {
   const [sessions, setSessions] = useState<Session[]>([])
   const [selected, setSelected] = useState<Session|null>(null)
@@ -19,6 +21,11 @@ export default function History() {
   const viewerWrapRef = useRef<HTMLDivElement>(null)
   const dragState = useRef<{ kind: 'sidebar'|'viewer'|null; startX: number; startVal: number }>({ kind: null, startX: 0, startVal: 0 })
   const [search, setSearch] = useState('')
+  const [linkDialogOpen, setLinkDialogOpen] = useState(false)
+  const [linkUrlInput, setLinkUrlInput] = useState('https://')
+  const lastSelectionRef = useRef<Range | null>(null)
+  const linkContextRef = useRef<{ range: Range; existingAnchor: HTMLAnchorElement | null; anchorStart: HTMLAnchorElement | null; anchorEnd: HTMLAnchorElement | null; collapsed: boolean } | null>(null)
+  const linkInputRef = useRef<HTMLInputElement | null>(null)
 
   // Load persisted layout on mount
   useEffect(() => {
@@ -46,6 +53,9 @@ export default function History() {
   async function openFile(file: string) {
     try {
       setSelectedFile(file)
+      setLinkDialogOpen(false)
+      linkContextRef.current = null
+      lastSelectionRef.current = null
       const content = await invoke('read_repo_file', { path: file }) as string
       // Inline critical CSS for preview and add base href so assets resolve
       const inlined = await inlineAssets(file, content)
@@ -134,11 +144,24 @@ export default function History() {
         }
       } catch {}
     }
-    iframe.onload = () => { apply() }
-    setTimeout(() => { try { apply() } catch {} }, 0)
+    const handleSelection = () => {
+      try {
+        const sel = iframe.contentWindow?.getSelection()
+        if (sel && sel.rangeCount > 0) {
+          const r = sel.getRangeAt(0)
+          lastSelectionRef.current = r.collapsed ? lastSelectionRef.current : r.cloneRange()
+        }
+      } catch {}
+    }
+    iframe.onload = () => { apply(); handleSelection() }
+    setTimeout(() => { try { apply(); handleSelection() } catch {} }, 0)
     const onResize = () => { try { apply() } catch {} }
     window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
+    doc.addEventListener('selectionchange', handleSelection)
+    return () => {
+      window.removeEventListener('resize', onResize)
+      doc.removeEventListener('selectionchange', handleSelection)
+    }
   }, [tab, selectedFile, html, fitWidth, zoom])
 
   async function saveNow() {
@@ -198,6 +221,163 @@ export default function History() {
   // saveDebug removed per request
 
   const srcDoc = html
+
+  const anchorFromNode = (node: Node | null): HTMLAnchorElement | null => {
+    if (!node) return null
+    if (node.nodeType === Node.ELEMENT_NODE) {
+      return (node as Element).closest('a') as HTMLAnchorElement | null
+    }
+    return node.parentElement ? node.parentElement.closest('a') : null
+  }
+
+  const applyAccentStyle = (el: HTMLAnchorElement) => {
+    const prev = el.getAttribute('style') || ''
+    const styles = prev.split(';').map(s => s.trim()).filter(Boolean)
+    const filtered = styles.filter(s => !/^color:/i.test(s) && !/^text-decoration:/i.test(s))
+    filtered.push(LINK_STYLE)
+    el.setAttribute('style', filtered.join('; '))
+  }
+
+  function closeLinkDialog() {
+    setLinkDialogOpen(false)
+    setLinkUrlInput('https://')
+    linkContextRef.current = null
+  }
+
+  function normalizeUrl(raw: string) {
+    let url = raw.trim()
+    if (!url) return ''
+    if (!/^[a-zA-Z][a-zA-Z0-9+\-.]*:/.test(url)) {
+      url = `https://${url}`
+    }
+    return url
+  }
+
+  function promptForLink() {
+    if (tab !== 'rendered') {
+      alert('Switch to the rendered view to add a link.')
+      return
+    }
+    const iframe = iframeRef.current
+    const doc = iframe?.contentDocument
+    const win = iframe?.contentWindow
+    if (!iframe || !doc || !win) {
+      alert('Preview not ready yet. Try again in a moment.')
+      return
+    }
+    win.focus()
+    const selection = win.getSelection()
+    if (!selection) {
+      alert('Unable to access the current selection.')
+      return
+    }
+    if (!selection.rangeCount || selection.isCollapsed) {
+      const stored = lastSelectionRef.current
+      if (stored) {
+        try {
+          selection.removeAllRanges()
+          selection.addRange(stored.cloneRange())
+        } catch {}
+      }
+    }
+    if (!selection.rangeCount) {
+      alert('Select the text you want to turn into a link first.')
+      return
+    }
+    const range = selection.getRangeAt(0)
+    const anchorStart = anchorFromNode(range.startContainer)
+    const anchorEnd = anchorFromNode(range.endContainer)
+    const primaryAnchor = anchorFromNode(selection.anchorNode) || anchorFromNode(selection.focusNode) || anchorStart
+    const sameAnchor = anchorStart && anchorStart === anchorEnd ? anchorStart : null
+    const existingAnchor: HTMLAnchorElement | null = (sameAnchor || primaryAnchor || null)
+    if (range.collapsed && !existingAnchor) {
+      alert('Select the text you want to turn into a link first.')
+      return
+    }
+    linkContextRef.current = {
+      range: range.cloneRange(),
+      existingAnchor,
+      anchorStart: anchorStart || null,
+      anchorEnd: anchorEnd || null,
+      collapsed: range.collapsed,
+    }
+    lastSelectionRef.current = range.cloneRange()
+    setLinkUrlInput(existingAnchor?.getAttribute('href') || 'https://')
+    setLinkDialogOpen(true)
+    setTimeout(() => {
+      if (linkInputRef.current) {
+        linkInputRef.current.focus()
+        linkInputRef.current.select()
+      }
+    }, 16)
+  }
+
+  function confirmLink(e?: { preventDefault(): void }) {
+    e?.preventDefault()
+    const ctx = linkContextRef.current
+    const iframe = iframeRef.current
+    const doc = iframe?.contentDocument
+    const win = iframe?.contentWindow
+    if (!ctx || !iframe || !doc || !win) {
+      closeLinkDialog()
+      return
+    }
+    const normalized = normalizeUrl(linkUrlInput)
+    if (!normalized) {
+      alert('Enter a link URL.')
+      return
+    }
+    const selection = win.getSelection()
+    try {
+      selection?.removeAllRanges()
+      selection?.addRange(ctx.range.cloneRange())
+    } catch {}
+    const workingRange = ctx.range.cloneRange()
+    const existing = ctx.existingAnchor && doc.contains(ctx.existingAnchor) ? ctx.existingAnchor : null
+    const anchorStart = ctx.anchorStart && doc.contains(ctx.anchorStart) ? ctx.anchorStart : anchorFromNode(workingRange.startContainer)
+    const anchorEnd = ctx.anchorEnd && doc.contains(ctx.anchorEnd) ? ctx.anchorEnd : anchorFromNode(workingRange.endContainer)
+    const sameAnchor = existing && anchorStart && anchorStart === anchorEnd && existing === anchorStart
+    if (existing && (ctx.collapsed || sameAnchor)) {
+      existing.setAttribute('href', normalized)
+      applyAccentStyle(existing)
+      if (selection) {
+        selection.removeAllRanges()
+        const newRange = doc.createRange()
+        newRange.selectNodeContents(existing)
+        selection.addRange(newRange)
+        lastSelectionRef.current = newRange.cloneRange()
+      }
+      closeLinkDialog()
+      return
+    }
+    if (workingRange.collapsed) {
+      closeLinkDialog()
+      return
+    }
+    const fragment = workingRange.extractContents()
+    if (!fragment.textContent?.trim()) {
+      workingRange.insertNode(fragment)
+      closeLinkDialog()
+      return
+    }
+    const linkEl = doc.createElement('a')
+    linkEl.setAttribute('href', normalized)
+    linkEl.appendChild(fragment)
+    applyAccentStyle(linkEl)
+    workingRange.insertNode(linkEl)
+    if (selection) {
+      selection.removeAllRanges()
+      const newRange = doc.createRange()
+      newRange.selectNodeContents(linkEl)
+      selection.addRange(newRange)
+      lastSelectionRef.current = newRange.cloneRange()
+    }
+    closeLinkDialog()
+  }
+
+  function cancelLink() {
+    closeLinkDialog()
+  }
 
   function resolvePath(baseDir: string, rel: string): string {
     try { const u = new URL(rel, 'file://' + (baseDir.endsWith('/')?baseDir:baseDir+'/')); return decodeURI(u.pathname) } catch { return baseDir + rel }
@@ -280,7 +460,49 @@ export default function History() {
   }
 
   return (
-    <div className="history" style={{display:'grid', gridTemplateColumns: `${sidebarWidth}px 8px 1fr`, gap:12}}>
+    <>
+      {linkDialogOpen && (
+        <div
+          style={{
+            position:'fixed', inset:0, zIndex:2000,
+            display:'flex', alignItems:'center', justifyContent:'center',
+            background:'rgba(15,18,20,0.55)'
+          }}
+          onMouseDown={cancelLink}
+        >
+          <div
+            style={{
+              background:'#141517', color:'#e6edf3',
+              border:'1px solid #2a2f35', borderRadius:8,
+              padding:16, minWidth:320, maxWidth:'90%'
+            }}
+            onMouseDown={e=> e.stopPropagation()}
+          >
+            <div style={{fontWeight:600, marginBottom:8}}>Add Link</div>
+            <form onSubmit={confirmLink} style={{display:'flex', flexDirection:'column', gap:12}}>
+              <input
+                ref={linkInputRef}
+                value={linkUrlInput}
+                onChange={e=> setLinkUrlInput(e.target.value)}
+                onKeyDown={e=> {
+                  if (e.key === 'Escape') { e.preventDefault(); cancelLink() }
+                }}
+                placeholder="https://example.com"
+                style={{
+                  background:'#0f1214', color:'#e6edf3',
+                  border:'1px solid #2a2f35', borderRadius:6,
+                  padding:'6px 8px'
+                }}
+              />
+              <div style={{display:'flex', justifyContent:'flex-end', gap:8}}>
+                <button type="button" onClick={cancelLink} style={{background:'#22272e', color:'#e6edf3', border:'1px solid #3a3f45', borderRadius:6, padding:'6px 10px'}}>Cancel</button>
+                <button type="submit" style={{background:'#238636', color:'#fff', border:'none', borderRadius:6, padding:'6px 12px'}}>Apply</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+      <div className="history" style={{display:'grid', gridTemplateColumns: `${sidebarWidth}px 8px 1fr`, gap:12}}>
       <div className="left" style={{minWidth:0, gridColumn:'1'}}>
         <div style={{display:'flex', alignItems:'center', justifyContent:'space-between', gap:8}}>
           <h3 style={{margin:0}}>History</h3>
@@ -360,6 +582,7 @@ export default function History() {
                 </div>
               )}
               <div style={{marginLeft:'auto', display:'flex', gap:8}}>
+                <button onMouseDown={e=> e.preventDefault()} onClick={promptForLink} disabled={busy || tab!=='rendered' || linkDialogOpen} title="Add hyperlink to selected text">Add Link</button>
                 <button onClick={saveNow} disabled={busy}>Save</button>
                 {/* Debug copy removed per request */}
                 <button onClick={()=> revealInFinder(selectedFile)} disabled={busy}>Open in Finder</button>
@@ -379,6 +602,7 @@ export default function History() {
           </>
         )}
       </div>
-    </div>
+      </div>
+    </>
   )
 }
