@@ -56,15 +56,6 @@ files:
   - path: lukalike-website/lukalike-public/footer.html
     type: html
     description: Contact email and social profiles
-  - path: llm-scoring/redesigned/readme.md
-    type: markdown
-    description: Architecture, prompts, and automation rules for scoring engine
-  - path: llm-scoring/redesigned/scoring.js
-    type: javascript
-    description: Google Apps Script scoring pipeline implementation details
-  - path: llm-scoring/redesigned/firestore.js
-    type: javascript
-    description: Firestore sync logic for AI Analyst outputs
   - path: stock-dashboard/public/documentation/docs/index.md
     type: markdown
     description: Index page behaviour, filters, and data handling for AI Analyst dashboard

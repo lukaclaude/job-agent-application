@@ -17,13 +17,11 @@ implementation_notes: |
   Interface delivers list, grid, and table views with sector/industry/market-cap filters, favorites, CSV export, universal header/sidebar/theme services, and a single tooltip system tuned for keyboard support.
 technical_notes: |
   Wrapper/worker functions guard automation vs. batch runs, Perplexity Sonar prompts generate grouped scorecards, SheetsFinance + Alpha Vantage ingest fundamentals, Firebase Functions fetch live quotes/historical charts, and Firestore sync prunes orphaned docs via manual JWT.
+  Multi-sheet governance keeps Portfolio → API_Financials → LLM Research/Comments/Reports aligned, with batch/headless toggles enforcing silent execution and dual-write checkpoints before automation proceeds.
 tools: ["Google Apps Script", "Perplexity Sonar", "SheetsFinance", "Alpha Vantage", "Firebase", "Firestore", "FinancialModelingPrep API", "Firebase Functions"]
 sources:
   - path: Data-inputs/Projects-and-work-experience/projects-data.js
   - path: lukalike-website/lukalike-public/ai-analyst.html
-  - path: llm-scoring/redesigned/readme.md
-  - path: llm-scoring/redesigned/scoring.js
-  - path: llm-scoring/redesigned/firestore.js
   - path: stock-dashboard/public/documentation/docs/index.md
   - path: stock-dashboard/public/documentation/docs/universal-components.md
   - path: stock-dashboard/public/documentation/docs/company.md

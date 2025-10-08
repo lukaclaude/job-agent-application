@@ -107,7 +107,6 @@ skills:
       - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/AI Product Manager - VML Map/Cover Letter - AI Product Manager with VML MAP - Luka Claudewitz.txt
       - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Partner Operations Manager - Unity/Cover Letter - Partner Operations Manager - Luka Claudewitz.txt
       - path: Data-inputs/Luka/Previous-job-applications-and-resumes/Dansk/AI Product Owner - Københavns Kommune/Ansøgning - AI Product Owner - Luka Claudewitz.rtf
-      - path: llm-scoring/redesigned/readme.md
 
   - id: prompt_engineering
     name_en: "Prompt & Context Design"

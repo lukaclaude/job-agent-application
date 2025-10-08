@@ -1,0 +1,9 @@
+- Angle: I want to help build “self‑driving” bookkeeping in Copenhagen—combining my AI workflow builds and finance‑facing automation work.
+- JD priorities to hit: AI core for bookkeeping (extraction, categorization, reconciliation) • LLM + RAG techniques • Own AI infra (serving, vectors, monitoring) • Tight TS/Node integration • Evaluation and iteration.
+- Evidence refs: projects/ai-analyst.yaml • projects/hoa-ai-responder.yaml • projects/job-agent-app.yaml • projects/aisha.yaml • experience/novo-nordisk-it_change-manager.yaml.
+- Map to RAG/LLM: Showcase HOA responder (grounded drafts with source deep‑links and logging) and Job Agent (retrieval/guardrails, claims→compose pipeline).
+- Map to infra/integration: Highlight AI‑Analyst’s end‑to‑end pipeline (ingest→LLM scoring→Firestore/Firebase UI) and Job Agent’s Tauri+React app structure.
+- Map to evaluation/ops: Call out validators/guardrails (Job Agent), logging/turnaround improvements (HOA), and dashboard instrumentation (AI‑Analyst).
+- Domain resonance: Emphasize finance/analysis build (AI‑Analyst), knowledge automation background (IBM/ADmire knowledge bases), and Copenhagen fit (identity/wants).
+- Idea (small, additive): Ship an “accountant‑in‑the‑loop” feedback UI to capture corrections and auto‑tune prompts/categorization heuristics across clients.
+- Cautions: Avoid claiming Python/PyTorch fine‑tuning—position as LLM orchestration/RAG and JS/TS delivery; don’t overstate accounting domain—anchor to finance automation + rapid iteration.
