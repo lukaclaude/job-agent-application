@@ -8,6 +8,16 @@ firebase-debug.log*
 firebase-debug.*.log*
 applications/_debug/
 
+# Personal data and generated artifacts
+Data-inputs/
+applications/
+tmp-test/
+
+# IDE / workspace settings (if you use them)
+.vscode/
+*.code-workspace
+.idea/
+
 # Firebase cache
 .firebase/
 
