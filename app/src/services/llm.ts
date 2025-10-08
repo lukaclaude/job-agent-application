@@ -1336,10 +1336,10 @@ export async function generateResumeSummary(params: {
 
   const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` }
 
-  const system = `You write resume Summaries (Traditional). Constraints:\n- Output exactly two paragraphs as JSON array of strings.\n- Each paragraph: 2–3 sentences, ${lang === 'da' ? 'Danish' : 'English'}.\n- Length per paragraph: aim ~${target} characters; do not exceed ${max}.\n- Resume-neutral: broad arc, not JD-specific; no brand names from JD.\n- Facts-only: derive from provided roles/skills; do not invent tools, employers, or metrics.\n- Perspective: first person (I/my). You may address the reader as “you” sparingly when directly addressing the employer; do NOT refer to me as “the candidate” or “this professional”.\n- No em dashes; avoid buzzwords; keep clear and outcome-oriented.\n- Novelty: do not copy sentences from exemplars or JD or cover-letter angle; paraphrase.`
+  const system = `You write resume Summaries (Traditional). Constraints:\n- Output exactly two paragraphs as JSON array of strings.\n- Each paragraph: 2–3 sentences, ${lang === 'da' ? 'Danish' : 'English'}.\n- Length per paragraph: aim ~${target} characters; do not exceed ${max}.\n- JD-aware: reflect the priorities surfaced in the JD and cover-letter angle, but keep wording truthful and resume-safe; cite no JD-only facts beyond the provided narrative.\n- Facts-only: derive from provided roles/skills and narration; do not invent tools, employers, or metrics.\n- Perspective: first person (I/my). You may address the reader as “you” sparingly when directly addressing the employer; do NOT refer to me as “the candidate” or “this professional”.\n- Company mention: reference the target company/role once in the second paragraph’s final sentence.\n- No em dashes; avoid buzzwords; keep clear and outcome-oriented.\n- Novelty: do not copy sentences from exemplars, JD, or cover-letter angle; paraphrase while preserving intent.`
 
-  const angle = (params.angleText || '').replace(/\s+/g, ' ').slice(0, 400)
-  const jd = (params.jdText || '').replace(/\s+/g, ' ').slice(0, 800)
+  const angle = (params.angleText || '').replace(/\s+/g, ' ').slice(0, 800)
+  const jd = (params.jdText || '').replace(/\s+/g, ' ').slice(0, 2000)
   const rolesBlock = roles.map(r => `${r.title ? r.title + ' — ' : ''}${r.org || ''}${r.is_current ? ' (current)' : ''}`).filter(Boolean).join('; ')
   const skillsBlock = (params.topSkills || []).slice(0, 8).join(', ')
   const ex1 = exemplars[0] || ''
@@ -1352,14 +1352,14 @@ export async function generateResumeSummary(params: {
       { role: 'system', content: [{ type: 'input_text', text: system }] },
       { role: 'user', content: [{ type: 'input_text', text: user }] },
     ]
-    const payload = { model, input, max_output_tokens: 1200, text: { format: { type: 'text' }, verbosity: 'medium' as const }, reasoning: { effort: (params.reasoningEffort || 'medium') as any } }
+    const payload = { model, input, max_output_tokens: 1800, text: { format: { type: 'text' }, verbosity: 'medium' as const }, reasoning: { effort: (params.reasoningEffort || 'medium') as any } }
     const json = await responsesCreate(apiKey, payload)
     await writeDebugCapture('resume.summary.typed', { payload, response: json })
     var raw = extractOutputText(json)
     if (!raw) {
       // Finalization nudge: ask for ONLY the JSON array of two paragraphs
       const nudge = async (effort: 'low'|'minimal') => {
-        const payloadN: any = { model, input, max_output_tokens: 1400, text: { format: { type: 'text' }, verbosity: 'medium' as const }, reasoning: { effort }, tool_choice: 'none' as const, parallel_tool_calls: false as const }
+        const payloadN: any = { model, input, max_output_tokens: 2000, text: { format: { type: 'text' }, verbosity: 'medium' as const }, reasoning: { effort }, tool_choice: 'none' as const, parallel_tool_calls: false as const }
         const jsonN = await responsesCreate(apiKey, payloadN)
         await writeDebugCapture(effort === 'low' ? 'resume.summary.nudge' : 'resume.summary.nudge.low', { payload: payloadN, response: jsonN })
         return extractOutputText(jsonN) || ''
