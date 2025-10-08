@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"role\":\"system\",\"content\":[{\"type\":\"input_text\",\"text\":\"You write short resume description lines for Experience entries. Constraints:\\n- Facts-only: Use only the provided facts per employer. Do not add tools, metrics, or claims not present there.\\n- Keep employer, title, and years untouched (omit them). Return only the description line.\\n- Language: Danish.\\n- Length: <= 225 characters (target around 225; ok if 210–235). Single line of text.\\n- Tone: concise, outcome-oriented, resume-neutral (not JD-specific).\\n- No em dashes; use basic punctuation; avoid jargon; no first person.\\n- Novelty: Do NOT copy sentences from the facts or from the exemplars. Paraphrase and compress.\\n- Use the angle hint only to bias verb choice; do not copy any phrase from it.\"}]},{\"rol",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_wYLNNtCPA4WWaeJnqz4jGFNU\",\"output\":\"[{\\\"path\\\":\\\"experience/novo-nordisk-it_change-manager.yaml\\\",\\\"line\\\":8,\\\"text\\\":\\\"  Planned and implemented changes to clients' IT systems, collaborating with internal teams and external stakeholders to ensure smooth transitions and effective adoption. Managed risk assessments, stakeholder communication, and implementation strategies; translated complex technical updates into clear communication for non-technical stakeholders.\\\"},{\\\"path\\\":\\\"experience/novo-nordisk-it_change-manager.yaml\\\",\\\"line\\\":28,\\\"text\\\":\\\"    text: \\\\\\\"Led weekly and monthly KPI reporting for leadership to track delivery milestones and stakeholder expectations.\\\\\\\"\\\"},{\\\"path\\\":\\\"projects/hoa-ai-responder.y",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

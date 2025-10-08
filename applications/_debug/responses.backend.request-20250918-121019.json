@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_OJr1DXuw0kSXdppMAMyMNb13\",\"output\":\"AI / Automation — Quick Assembly Guide\\n\\nUse-cases\\n- AI product specialist, automation consultant, technical PM, partner ops with AI\\n\\nEvidence to pull\\n- Roles: NNIT (change), PONG/Nord DDB (AI-assisted ideation), Café Sofa1 (AI content strategy)\\n- Projects: ai-analyst, hoa-ai-responder, netflix-pause, aisha\\n- Achievements: nnit_change_efficiency, nnit_rejsekort_integration\\n\\nPhrasing to skim (rephrase, don’t reuse)\\n- phrasing/ai_and_automation.yaml (EN/DA, claim + proof)\\n- phrasing/technology_excellence.yaml (infra/orchestration)\\n- phrasing/project_management.yaml (delivery proof)\\n\\nSkeleton (cover letter)\\n- Hook: problem/mission alignment (1–2 lines)\\n- Claim: where AI",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

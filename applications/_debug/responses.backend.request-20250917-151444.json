@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_oxPjJzDQmCS4ggOyXV7ZpJK1\",\"output\":\"id: \\\"pfas\\\"\\ntitle: \\\"PFAS Crowd Source\\\"\\nportfolio_link: \\\"lukalike.com/pfas.html\\\"\\ndescription: \\\"Environmental awareness campaign combining product design with social impact.\\\"\\ncategory: \\\"creative\\\"\\nimage: \\\"https://static.wixstatic.com/media/6e2ef2_4634c802118e4f10aba0c07976874933~mv2.gif\\\"\\ntags: [\\\"Social Impact\\\", \\\"Product Design\\\", \\\"Campaign\\\"]\\naccent: \\\"#BAE255\\\"\\nproblem: |\\n  Denmark faces severe PFAS contamination with complex, costly remediation; decades of unrestricted PFAS use have left drinking water contaminated.\\ninsight: |\\n  Citizens can help surface the scope of contamination if given a simple way to test water and submit geolocated data.\\nsolution: |\\n",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

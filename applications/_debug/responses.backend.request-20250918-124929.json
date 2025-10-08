@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"role\":\"system\",\"content\":[{\"type\":\"input_text\",\"text\":\"You write resume Summaries (Traditional). Constraints:\\n- Output exactly two paragraphs as JSON array of strings.\\n- Each paragraph: 2–3 sentences, Danish.\\n- Length per paragraph: aim ~300 characters; do not exceed 360.\\n- Resume-neutral: broad arc, not JD-specific; no brand names from JD.\\n- Facts-only: derive from provided roles/skills; do not invent tools, employers, or metrics.\\n- Perspective: first person (I/my). You may address the reader as “you” sparingly when directly addressing the employer; do NOT refer to me as “the candidate” or “this professional”.\\n- No em dashes; avoid buzzwords; keep clear and outcome-oriented.\\n- Novelty: do not copy sentences from exemplars or JD or cover-letter angle; pa",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

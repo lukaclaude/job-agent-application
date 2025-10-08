@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_BTXBcCqMnJv5zIW4AjS3hRp9\",\"output\":\"id: \\\"job-agent-app\\\"\\ntitle: \\\"Job Application Composer\\\"\\ndescription: \\\"Local Tauri + React desktop assistant that drafts grounded cover letters and resumes directly from the canonical Luka dataset.\\\"\\ncategory: \\\"tooling\\\"\\ntags: [\\\"AI/LLM\\\", \\\"Automation\\\", \\\"Desktop App\\\"]\\ninsight: |\\n  Manual copy/paste between research tools, resumes, and cover letters slowed tailoring work and risked breaking voice or evidence standards.\\nsolution: |\\n  Combines a React renderer and Rust backend (Tauri) to browse the `library/` dataset with guarded commands, generate plans/claims via OpenAI APIs, compose drafts with evidence maps, and export polished HTML/PDF packages to `applications/`.\\n",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

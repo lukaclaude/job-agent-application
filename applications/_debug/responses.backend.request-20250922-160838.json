@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_t1AqlSNjIQJBvBA5jHRJJcWx\",\"output\":\"id: ycca_nomination\\ntitle: \\\"YCCA Award Nomination\\\"\\nyear: 2024\\ncontext: \\\"Creative concept addressing the PFAS challenge in Denmark\\\"\\nimpact: \\\"Recognized by YCCA jury; external validation of creativity and social relevance\\\"\\nskills: [creative_direction, ai_and_automation, strategy]\\nproof_refs:\\n  - projects: [pfas]\\nsources:\\n  - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Copywriter - Relesys/CV - Copywriter - Luka Claudewitz.txt\\n    anchor: \\\"Nominated for an YCCA Award\\\"\\n  - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Creative Copywriter - Bang og Olufsen/CV - Creative Copywriter - Luka Claudewitz.txt\\n    anchor: \\\"Nomi",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

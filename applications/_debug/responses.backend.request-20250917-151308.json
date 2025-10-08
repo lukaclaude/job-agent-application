@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_tAvTyRnyrQqezvup6Ujvrtbe\",\"output\":\"capability: ai_and_automation\\numbrella: automation_systems\\nvariants:\\n  - context_role: \\\"Associate Technical Program Manager (LEGO)\\\"\\n    lang: en\\n    doc_type: cover_letter\\n    rhetorical_move: claim\\n    register: balanced\\n    facets: [llm_ai, automation, system_orchestration]\\n    text: |\\n      My technical foundation spans multiple levels of IT - from hardware and software to the orchestration of system transitions and, more recently, to experimenting with small-scale LLM and automation projects. I take great interest in how emerging technologies can be applied practically and meaningfully - not just to optimise workflows, but to enhance clarity, collaboration, and value",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

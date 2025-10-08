@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_vRvChjkyO2FeyHgr238ywQiq\",\"output\":\"[{\\\"path\\\":\\\"projects/job-agent-app.yaml\\\",\\\"line\\\":21,\\\"text\\\":\\\"  - \\\\\\\"Resume data snapshot, strengths editor, export history, theme customization, and voice/tactic tuning hooks in place.\\\\\\\"\\\"},{\\\"path\\\":\\\"projects/damn-good-coffee.yaml\\\",\\\"line\\\":10,\\\"text\\\":\\\"  Write a full-page editorial-style piece highlighting sustainability and why businesses should choose the supplier—without sounding like an ad.\\\"},{\\\"path\\\":\\\"projects/chili-med-ild.yaml\\\",\\\"line\\\":12,\\\"text\\\":\\\"  Concepted \\\\\\\"Sæt ild til dine favoritter\\\\\\\" for younger audiences with hand-drawn flame animations, TikTok/Reels-native edits, and fiery art direction that tracked heat intensity across channels.\\\"},{\\\"path\\\"",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

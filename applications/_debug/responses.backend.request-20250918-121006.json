@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_ysOh5cu7hBipTCqewwSjBwuY\",\"output\":\"id: admire_response_time_reduction\\ntitle: \\\"Reduced support response time by 40%\\\"\\nperiod:\\n  start_year: 2009\\n  end_year: 2013\\ncontext: \\\"Quality control processes at ADmire\\\"\\nimpact: \\\"Faster customer response times; improved service quality\\\"\\nskills: [cx_crm_excellence, project_management]\\nevidence:\\n  - experience: admire_quality-coordinator_customer-service-lead.yaml\\nsources:\\n  - path: Data-inputs/Projects-and-work-experience/about.html\\n    anchor: \\\"timelineData[ADmire ApS].achievements\\\"\"}],\"tools\":[{\"type\":\"function\",\"name\":\"list_files\",\"description\":\"List files under the library folder, optionally within a subdirectory\",\"parameters\":{\"type\":\"object\",\"properties\":{",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

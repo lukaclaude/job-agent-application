@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_vx337Pa7Ef4oydZsSdgThiC8\",\"output\":\"[{\\\"path\\\":\\\"experience/nord-ddb_creative.yaml\\\",\\\"line\\\":17,\\\"text\\\":\\\"    text: \\\\\\\"Integrated generative AI tools to enhance ideation and streamline workflows in creative development.\\\\\\\"\\\"},{\\\"path\\\":\\\"experience/nord-ddb_creative.yaml\\\",\\\"line\\\":24,\\\"text\\\":\\\"  - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/AI Superhero - VEO/CV - AI implementation manager - Luka Claudewitz.txt\\\"},{\\\"path\\\":\\\"experience/nord-ddb_creative.yaml\\\",\\\"line\\\":25,\\\"text\\\":\\\"    anchor: \\\\\\\"Integrated generative AI tools to enhance ideation\\\\\\\"\\\"},{\\\"path\\\":\\\"experience/admire_quality-coordinator_customer-service-lead.yaml\\\",\\\"line\\\":24,\\\"text\\\":\\\"  - path: Data-inputs/Luka/Prev",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

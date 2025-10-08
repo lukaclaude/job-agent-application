@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_39b53vgEGlcmsHoagRQ2iTGd\",\"output\":\"id: nnit_change_efficiency\\ntitle: \\\"Reduced change implementation time by 30%\\\"\\nperiod:\\n  start_year: 2013\\n  end_year: 2019\\ncontext: \\\"Change Manager at Novo Nordisk IT (NNIT)\\\"\\nimpact: \\\"Accelerated change implementation; improved delivery performance\\\"\\nskills: [project_management, technology_excellence, business_strategy]\\nevidence:\\n  - experience: novo-nordisk-it_change-manager.yaml\\nsources:\\n  - path: Data-inputs/Projects-and-work-experience/about.html\\n    anchor: \\\"timelineData[Change Manager].achievements\\\"\"}],\"tools\":[{\"type\":\"function\",\"name\":\"list_files\",\"description\":\"List files under the library folder, optionally within a subdirectory\",\"parameters\":{\"type\":\"obj",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

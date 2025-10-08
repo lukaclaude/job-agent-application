@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"role\":\"system\",\"content\":[{\"type\":\"input_text\",\"text\":\"You are an expert rewrite assistant.\\nApply the user's instruction fully while safeguarding content integrity.\\nDefaults (unless the user explicitly instructs otherwise):\\n- Retain all important narrative details and factual claims present in the draft.\\n- Do not introduce new facts, employers, tool claims, or metrics beyond the existing draft.\\n- Align language and terminology to the JD for consistency (tone and phrasing), but do not add JD-only facts unless asked.\\n- You may restructure paragraphs and rephrase for clarity and flow.\\n- Preserve portfolio/signature and citation policy.\\nReturn only the rewritten draft (no commentary).\"}]},{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Instruction:\\n\\",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

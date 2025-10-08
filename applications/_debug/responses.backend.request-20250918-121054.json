@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_5JxdaZoZYo1J1E8Szliw5MBD\",\"output\":\"[{\\\"path\\\":\\\"skills/skills.yaml\\\",\\\"line\\\":85,\\\"text\\\":\\\"    summary_en: \\\\\\\"Exploring the space between hype and utility. Building experimental LLM setups with APIs that actually do something useful. This is where my skills are growing most organically.\\\\\\\"\\\"}]\"}],\"tools\":[{\"type\":\"function\",\"name\":\"list_files\",\"description\":\"List files under the library folder, optionally within a subdirectory\",\"parameters\":{\"type\":\"object\",\"properties\":{\"dir\":{\"type\":\"string\",\"nullable\":true}},\"required\":[]}},{\"type\":\"function\",\"name\":\"search_library\",\"description\":\"Search for a plain-text query across the library files (basic grep-like)\",\"parameters\":{\"type\":\"object\",\"properties\":{\"query\":{\"type",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

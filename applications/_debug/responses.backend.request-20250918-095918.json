@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_nsvq9oYZH5k3JHcyepj3uZLQ\",\"output\":\"id: \\\"hoa-ai-responder\\\"\\ntitle: \\\"HOA Board AI Responder\\\"\\ndescription: \\\"Automated drafting assistant for homeowner association board responses grounded in bylaws and rules, improving response consistency and turnaround for resident support.\\\"\\ncategory: \\\"tech\\\"\\ntags: [\\\"AI/LLM\\\", \\\"Automation\\\", \\\"Knowledge Base\\\"]\\nproblem: |\\n  High volume of diverse homeowner queries required accurate replies aligned with bylaws; manual effort strained board capacity.\\ninsight: |\\n  Requests span multiple topics and stakeholders; consistent, policy‑aligned messaging is essential.\\n  Manual drafting created handoffs and variable tone across responders.\\nsolution: |\\n  Integrated a GPT-based ",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

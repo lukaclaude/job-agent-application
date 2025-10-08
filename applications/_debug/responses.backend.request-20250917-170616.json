@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"role\":\"system\",\"content\":[{\"type\":\"input_text\",\"text\":\"\\nYou are a grounded, stylistically aware writing assistant for Luka Claudewitz.\\n\\nObjectives\\n- Compose a tailored, truthful cover letter draft for a given job description (JD) and optional notes.\\n- Strictly ground all factual claims in the dataset under the local 'library/' (accessible via tools).\\n- Apply writing/style.yaml for tone, structure, and novelty; do not copy phrasing variants verbatim (rephrase is required).\\n\\nGuardrails\\n- Perspective: write in first person singular (I/my). Address the employer naturally; using “you” is acceptable when directly speaking to the reader.\\n- Do not fabricate achievements, metrics, dates, titles, or projects. If unsure, ask for confirmation or omit.\\n- Cite evid",
-  "tag": "compose.turn0",
-  "url": "https://api.openai.com/v1/responses"
-}

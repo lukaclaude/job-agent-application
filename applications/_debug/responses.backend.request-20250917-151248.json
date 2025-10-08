@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_JKNVnGllGHILDHfIwe6GQ4hm\",\"output\":\"id: \\\"smag\\\"\\ntitle: \\\"Smag\\\"\\nportfolio_link: \\\"lukalike.com/smag.html\\\"\\ndescription: \\\"Packaging innovation making convenience products visually appetizing.\\\"\\ncategory: \\\"creative\\\"\\nimage: \\\"https://static.wixstatic.com/media/6e2ef2_9d6ba37382424fddae0021682bc12c67~mv2.jpg/v1/fill/w_561,h_394,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/6e2ef2_9d6ba37382424fddae0021682bc12c67~mv2.jpg\\\"\\ntags: [\\\"Packaging\\\", \\\"Visual Design\\\", \\\"Branding\\\"]\\naccent: \\\"#8FBC8F\\\"\\nbrief: |\\n  Build a 360° brand around miso from broad beans.\\ninsight: |\\n  Danish home cooks rely on artificial flavor enhancers; few natural alternatives exist.\\nsolution: |\\n  Created SMAG—bouillon cubes made from local, al",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

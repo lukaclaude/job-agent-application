@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_Y2luob6eabcjvAQMLQqeJbEq\",\"output\":\"name: \\\"Luka Claudewitz\\\"\\npreferred_locations:\\n  - \\\"Copenhagen\\\"\\n  - \\\"Greater Copenhagen\\\"\\nlanguages:\\n  - code: da\\n    name: \\\"Danish\\\"\\n  - code: en\\n    name: \\\"English\\\"\\nportfolio:\\n  website: \\\"https://www.lukalike.com\\\"\\neducation:\\n  - institution: \\\"Danish School of Media and Journalism (DMJX)\\\"\\n    degree: \\\"Bachelor in Visual Communication (Creative Communication)\\\"\\n    period:\\n      start_year: 2021\\n      end_year: 2024\\n    notes: \\\"Graduated with distinction (A/12).\\\"\\n    description_en: |\\n      I completed a Bachelor's degree in Visual Communication with a specialization in Creative Communication at DMJX. This program emphasized a dynamic fusion of strate",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

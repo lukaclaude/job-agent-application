@@ -1,6 +1,0 @@
-- Fremhæv mit arbejde med "The AI-Analyst" projektet; det viser min evne til at bygge automatiserede, AI-drevne systemer, der forbedrer datahåndtering og rapportering (projects/ai-analyst.yaml). Bygget med an Javascript- og LLM-api backend, der skriver til en FireStore-database og præsenteres i min frontend på www.al-analyst.lukalike.com
-- Understreg min passion for teknologiudvikling og min proaktive tilgang til at følge med i de nyeste teknologiske fremskridt.
-- Nævne min brug af GitHub, som viser min evne til at integrere moderne værktøjer i min arbejdsproces.
-- Være opmærksom på at forklare, at jeg ikke har manuel kodeerfaring, men min unikke baggrund og evne til at anvende AI-assisteret kode kan kompensere for dette.
-- Sikre, at jeg er klar over, at jeg skal forklare min manglende erfaring med n8n, men fremhæve min evne til hurtigt at lære nye teknologier og systemer, samt eksplosive udvikling på området med fuld tillid til, at hvis det kan læres, så lærer jeg det hurtigt.
-- Fremhæve mit portfolio lukalike.com, som noget jeg også selv har bygget fra bunden.

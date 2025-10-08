@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"role\":\"system\",\"content\":[{\"type\":\"input_text\",\"text\":\"You are a precise editor. You must only rewrite text to comply with the constraints without adding new facts.\"}]},{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Rewrite the draft to comply with:\\n- Preserve only these claims (no new facts):\\n[\\n  {\\n    \\\"claim_text\\\": \\\"I led partner-facing coordination—running kickoffs and reviews while keeping timelines, approvals, and assets on track.\\\",\\n    \\\"training\\\": false,\\n    \\\"tense\\\": \\\"past\\\",\\n    \\\"refs\\\": [\\n      {\\n        \\\"type\\\": \\\"experience_bullet\\\",\\n        \\\"id\\\": \\\"nnit-b7\\\",\\n        \\\"org\\\": \\\"Novo Nordisk IT\\\",\\n        \\\"title\\\": \\\"Change Manager\\\",\\n        \\\"file\\\": \\\"experience/novo-nordisk-it_change-manager.yaml\\\"\\n      },\\n    ",
-  "tag": "claims.response.typed",
-  "url": "https://api.openai.com/v1/responses"
-}

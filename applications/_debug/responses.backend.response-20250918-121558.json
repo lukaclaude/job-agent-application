@@ -1,7 +1,0 @@
-{
-  "attempt": 1,
-  "elapsed_ms": 39175,
-  "ok": true,
-  "tag": "claims.response.nudge",
-  "url": "https://api.openai.com/v1/responses"
-}

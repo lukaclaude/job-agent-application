@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_Itz3Yai5VYciUX8wYM4AQ9vF\",\"output\":\"id: admire_gazelle_contribution\\ntitle: \\\"Contribution to Gazelle-awarded growth (ADmire)\\\"\\nperiod:\\n  start_year: 2009\\n  end_year: 2013\\ncontext: \\\"Customer and partner relations; quality and support coordination\\\"\\nimpact: \\\"Contributed to company’s repeated Gazelle awards\\\"\\nskills: [cx_crm_excellence, project_management, business_strategy]\\nevidence:\\n  - experience: admire_quality-coordinator_customer-service-lead.yaml\\nsources:\\n  - path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Unsolicited application - VML Map/CV - Out-of-nowhere(unsolicited) application - Luka Claudewitz.txt\\n    anchor: \\\"contributing to its multi-time recipient of the ‘Gazelle’ awa",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

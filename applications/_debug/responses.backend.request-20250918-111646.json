@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_VgvYgZhi1kGN4oH5cauPfGxE\",\"output\":\"capability: technology_excellence\\numbrella: automation_systems\\nvariants:\\n  - context_role: \\\"Associate Technical Program Manager (LEGO)\\\"\\n    lang: en\\n    doc_type: resume\\n    rhetorical_move: proof\\n    register: formal\\n    facets: [system_orchestration, infra_fluency]\\n    text: |\\n      Worked across internal and external systems, supporting operational tech infrastructure. Developed strong troubleshooting and communication skills, and delivered technical assistance to a broad user base with varying technical knowledge.\\n    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Associate Technical Program Manager - Lego/Resume - Associate Technical Pr",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

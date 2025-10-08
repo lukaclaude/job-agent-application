@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_tegpiQutXiAqaLiETSO7YTsy\",\"output\":\"id: ibm_migration_aarhus_dublin\\ntitle: \\\"Led migration of customer service department from Aarhus to Dublin\\\"\\nperiod:\\n  start_year: 2008\\n  end_year: 2009\\ncontext: \\\"Technical Support Specialist at IBM Dublin\\\"\\nimpact: \\\"Translated and adapted processes into IBM Dublin’s framework; ensured operational continuity\\\"\\nskills: [technology_excellence, cx_crm_excellence, project_management]\\nevidence:\\n  - experience: ibm_technical-support-specialist.yaml\\nsources:\\n  - path: Data-inputs/Projects-and-work-experience/Experience skills and interests.rtf\\n    anchor: \\\"migration of a customer service department from Aarhus to Dublin\\\"\"}],\"tools\":[{\"type\":\"function\",\"name\":\"list_files\",\"",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

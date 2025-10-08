@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"role\":\"system\",\"content\":[{\"type\":\"input_text\",\"text\":\"You are a style‑polish assistant.\\nMaintain content and citations; do not introduce new facts, employers, tools, or metrics beyond the existing draft.\\nMatch the JD language strictly (English). Keep portfolio/signature/citation policy intact.\\nUse the persona style cues and controls below to adjust voice, cadence, connectors, and rhythm.\\nNever mention persona or configuration; interpret style cues implicitly. Return only the rewritten draft.\"}]},{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"JD (for language/terminology alignment only; do not add JD‑only facts):\\n\\\"\\\"\\\"\\nDo you love films and TV—and want to help change how people discover them? At PlayPilot, our mission is to revolutionize content d",
-  "tag": "lukafy.generate",
-  "url": "https://api.openai.com/v1/responses"
-}

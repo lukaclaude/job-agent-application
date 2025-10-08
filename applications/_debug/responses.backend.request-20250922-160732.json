@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_tcKoaC4SAnioUxaM9TVotqBW\",\"output\":\"[{\\\"path\\\":\\\"experience/nord-ddb_creative.yaml\\\",\\\"line\\\":9,\\\"text\\\":\\\"  Worked on creative campaign development, focusing on storytelling, brand messaging, and visual identity alignment. Collaborated with designers, art directors, and strategists to craft impactful marketing campaigns, including copywriting, content strategy, and concept development.\\\"},{\\\"path\\\":\\\"experience/nord-ddb_creative.yaml\\\",\\\"line\\\":13,\\\"text\\\":\\\"    text: \\\\\\\"Contributed to a national McDonald's campaign for a chili product launch; tagline 'Sæt ild til dine favoritter' used across media.\\\\\\\"\\\"},{\\\"path\\\":\\\"experience/nord-ddb_creative.yaml\\\",\\\"line\\\":19,\\\"text\\\":\\\"    text: \\\\\\\"Prepared cross-media pitch",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

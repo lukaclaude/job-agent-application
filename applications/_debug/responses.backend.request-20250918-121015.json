@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_jia8DA06rIbrYp0lTaIGP8dR\",\"output\":\"[{\\\"path\\\":\\\"projects/hoa-ai-responder.yaml\\\",\\\"line\\\":5,\\\"text\\\":\\\"tags: [\\\\\\\"AI/LLM\\\\\\\", \\\\\\\"Automation\\\\\\\", \\\\\\\"Knowledge Base\\\\\\\"]\\\"},{\\\"path\\\":\\\"projects/aisha.yaml\\\",\\\"line\\\":4,\\\"text\\\":\\\"description: \\\\\\\"An AI to tell the story of thousands - using language models to create personalized narratives and an interactive museum installation at Louisiana using LLMs and MetaHuman to embody a virtual SOS mother and spark engagement.\\\\\\\"\\\"},{\\\"path\\\":\\\"projects/aisha.yaml\\\",\\\"line\\\":7,\\\"text\\\":\\\"tags: [\\\\\\\"Artificial Intelligence\\\\\\\", \\\\\\\"AI/LLM\\\\\\\", \\\\\\\"NLP\\\\\\\", \\\\\\\"Installation\\\\\\\", \\\\\\\"Storytelling\\\\\\\"]\\\"},{\\\"path\\\":\\\"projects/aisha.yaml\\\",\\\"line\\\":11,\\\"text\\\":\\\"  Built an AI-drive",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

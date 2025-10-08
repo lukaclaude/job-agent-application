@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_Bck1ldQysQzYaLbLK1bjIaGW\",\"output\":\"id: \\\"chili-med-ild\\\"\\ntitle: \\\"Chili Med Ild i\\\"\\nportfolio_link: \\\"lukalike.com/chili-med-ild.html\\\"\\ndescription: \\\"Multi-sensory brand experience for McDonald's spiciest product launch.\\\"\\ncategory: \\\"creative\\\"\\nimage: \\\"https://static.wixstatic.com/media/6e2ef2_59d3ad7e15b24d1d8e7b20f2a0bbd499~mv2.gif\\\"\\ntags: [\\\"Branding\\\", \\\"Experience Design\\\", \\\"Campaign\\\"]\\naccent: \\\"#EA4434\\\"\\nbrief: |\\n  Develop a campaign for a McDonald's chili sauce created as part of the Kokkekampagne series.\\nsolution: |\\n  Concepted \\\"Sæt ild til dine favoritter\\\" for younger audiences with hand-drawn flame animations, TikTok/Reels-native edits, and fiery art direction that tracked heat intensity a",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

@@ -1,7 +1,0 @@
-{
-  "attempt": 1,
-  "elapsed_ms": 3225,
-  "ok": true,
-  "tag": "compose.turn0",
-  "url": "https://api.openai.com/v1/responses"
-}

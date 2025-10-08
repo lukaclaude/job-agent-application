@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_Xas7iw0fGzTa84DhwLRpZo4v\",\"output\":\"org: \\\"ADmire ApS\\\"\\ntitle: \\\"Quality Coordinator and Customer Service Lead\\\"\\nrole_aliases: [\\\"Quality and Support Coordinator\\\"]\\nperiod:\\n  start_year: 2009\\n  end_year: 2013\\nsummary: |\\n  Led a team of 2–6 employees overseeing customer support and quality standards. Responsibilities included training staff, optimizing workflows, and maintaining a knowledge database; primary liaison between customers, internal teams, and external partners to resolve inquiries.\\nfunctions: [business, pm, cxcrm]\\nbullets:\\n  - id: admire-b1\\n    text: \\\"Implemented quality control processes that reduced response time by 40%.\\\"\\n  - id: admire-b2\\n    text: \\\"Built and maintained a comprehensive in",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

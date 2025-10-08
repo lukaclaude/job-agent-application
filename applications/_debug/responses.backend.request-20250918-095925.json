@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_YcEuSxFCumKv9HQf5vfdI7pk\",\"output\":\"id: \\\"netflix-pause\\\"\\ntitle: \\\"Netflix Pause\\\"\\nportfolio_link: \\\"lukalike.com/netflix-pause.html\\\"\\ndescription: \\\"Reimagining the streaming experience with innovative UX concepts and AI-driven features.\\\"\\ncategory: \\\"tech\\\"\\nimage: \\\"https://static.wixstatic.com/media/6e2ef2_76433730a46b470cbe81d324f76e25ed~mv2.gif\\\"\\ntags: [\\\"Product Design\\\", \\\"UX\\\", \\\"Innovation\\\"]\\naccent: \\\"#E50914\\\"\\nproblem: |\\n  Streaming contributes to energy consumption; many users fall asleep while watching, wasting energy.\\ninsight: |\\n  Inactivity during late viewing is common; devices can detect it with built-in sensors and recognition.\\nsolution: |\\n  Snooze-detection feature integrated into the a",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"role\":\"system\",\"content\":[{\"type\":\"input_text\",\"text\":\"You rewrite and select resume Skills bullets (Traditional). Constraints:\\n- Output exactly 7 bullets as a JSON array of strings.\\n- Each bullet MUST be a paraphrase of one of the provided candidates. Do NOT introduce new items.\\n- Language: Danish.\\n- Length: <= 75 characters each; short phrases (no periods).\\n- Tone: neutral, resume-style; start with capital letter; avoid first person.\\n- JD-aware ordering/emphasis; avoid jargon and buzzwords; keep clear.\\n- Novelty: do not copy candidate text verbatim.\\n- No em dashes.\"}]},{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"JD focus (do not copy):\\nVil du være med til at udvikle AI løsninger og bygge agenter? Finder du kombinationen af at bygge egne pro",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

@@ -1,9 +1,0 @@
-- Jeg vil bruge min change- og procesbaggrund til at gøre AI/ML nyttigt og compliant i driften – i tæt samspil mellem forretning og data science.
-- Sætte fokus på at omsætte forretningsbehov til klare backlog‑items og procesforbedringer i agile teams (evidens: experience/novo-nordisk-it_change-manager.yaml; achievements/nnit_change_efficiency.yaml).
-- Understrege min rolle som bindeled og facilitator på tværs af interessenter – fra krav til levering (evidens: achievements/nnit_rejsekort_integration.yaml; experience/ibm_technical-support-specialist.yaml).
-- Vise AI/ML‑fortrolighed og governance: kildesporing, kvalitet og driftsegnethed fra konkrete løsninger (evidens: projects/hoa-ai-responder.yaml; projects/ai-analyst.yaml).
-- Fremhæve end‑to‑end procesanalyse, dokumentation og KPI‑opfølgning som løftestang for stabil drift (evidens: experience/novo-nordisk-it_change-manager.yaml; achievements/admire_response_time.yaml).
-- Konkret bidrag i AI‑teamet: strukturere krav/acceptkriterier, risikovurdering og compliance checks samt sikre klare handoffs til drift (evidens: experience/novo-nordisk-it_change-manager.yaml).
-- Idé (differentiator): Indføre en letvægts “AI evidence & guardrails” tjekliste (kildesporing, modelgrænser, fallback, logning) baseret på HOA/AI‑Analyst og min desktop‑assistent (evidens: projects/job-agent-app.yaml; projects/hoa-ai-responder.yaml).
-- Pas på ikke at oversælge ML‑modeludvikling – jeg positionerer mig som business analyst/PM med teknisk forståelse, men stor praktisk erfaring  og forståelse for arbejdet med AI.
-- Undgå at antyde skattefaglig ekspertise – hold eksemplerne på overførbare principper (compliance, datagrundlag, sagsunderstøttelse).

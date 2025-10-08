@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_AA1qghYEhO3DnfgHkx8ZGLWo\",\"output\":\"capability: business_strategy\\numbrella: strategy_analysis\\nvariants:\\n  - context_role: \\\"Copywriter (Relesys)\\\"\\n    lang: en\\n    doc_type: resume\\n    rhetorical_move: claim\\n    register: balanced\\n    facets: [business_strategy, research_insight]\\n    text: |\\n      Focused on merging data-driven insights with creative storytelling to align with strategic goals and deliver cohesive brand narratives.\\n    source_path: Data-inputs/Luka/Previous-job-applications-and-resumes/English/Copywriter - Relesys/CV - Copywriter - Luka Claudewitz.txt\\n\\n  - context_role: \\\"Unsolicited (VML MAP)\\\"\\n    lang: en\\n    doc_type: resume\\n    rhetorical_move: claim\\n    register: balanced\\n    fa",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

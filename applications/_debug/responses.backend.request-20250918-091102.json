@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_j3qv7K1gOnThWKLsTrWRgd4J\",\"output\":\"id: \\\"aisha\\\"\\ntitle: \\\"A.I.SHA\\\"\\nportfolio_link: \\\"lukalike.com/aisha.html\\\"\\ndescription: \\\"An AI to tell the story of thousands - using language models to create personalized narratives and an interactive museum installation at Louisiana using LLMs and MetaHuman to embody a virtual SOS mother and spark engagement.\\\"\\ncategory: \\\"tech\\\"\\nimage: \\\"https://static.wixstatic.com/media/6e2ef2_cf94b23bdddc4603a605d2d2ad0d2223~mv2.gif\\\"\\ntags: [\\\"Artificial Intelligence\\\", \\\"AI/LLM\\\", \\\"NLP\\\", \\\"Installation\\\", \\\"Storytelling\\\"]\\ninsight: |\\n  Young adults (18–30) are at a life stage of reflecting on parental sacrifices—an opportunity to connect with SOS Børnebyerne’s mission.\\nsolution",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

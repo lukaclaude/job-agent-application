@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"role\":\"system\",\"content\":[{\"type\":\"input_text\",\"text\":\"You are a precise editor. Apply the user's small request with the lightest possible touch.\"}]},{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Edit the draft minimally to satisfy this request:\\n\\\"\\\"\\\"\\nSkriv denne ansøgning, så den er mere uformel og afslappet i tonen, med udgangspunkt i samme indhold. \\n\\\"\\\"\\\"\\n\\nConstraints:\\n- Preserve existing content and structure as much as possible.\\n- Do not add new facts. Only rephrase or insert short bridging language where necessary.\\n- Enforce claim.tense exactly; do not change tenses.\\n- Do not change the signature or the portfolio footer line(s).\\n- Keep URLs out of paragraphs per policy.\\n- Preserve only these claims (no new facts):\\n[\\n  {\\n    \\\"claim",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_dKsiHPJiNA7UV8OeEFMEGr15\",\"output\":\"id: \\\"tuborg-copenhell\\\"\\ntitle: \\\"Tuborg x Copenhell\\\"\\nportfolio_link: \\\"lukalike.com/tuborg-copenhell.html\\\"\\ndescription: \\\"Sustainable festival experience design merging brand activation with environmental consciousness.\\\"\\ncategory: \\\"creative\\\"\\nimage: \\\"https://static.wixstatic.com/media/6e2ef2_9de5a6df9fa84bc7bc5b158bf741fdb5~mv2.gif\\\"\\ntags: [\\\"Sustainability\\\", \\\"Strategy\\\", \\\"Experience\\\"]\\naccent: \\\"#FFFFFF\\\"\\nbrief: |\\n  Strengthen a sense of community among heavy metal fans pre-, during, and post-Copenhell festival.\\ninsight: |\\n  Fans are attached to old band t-shirts but don't want them leaving the culture.\\nsolution: |\\n  Invited fans to donate retired shirts which",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

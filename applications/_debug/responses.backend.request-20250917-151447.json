@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_wxsg7aOAEejZOhuBk7GnoCfK\",\"output\":\"id: \\\"damn-good-coffee\\\"\\ntitle: \\\"Damn Good Coffee\\\"\\nportfolio_link: \\\"lukalike.com/damn-good-coffee.html\\\"\\ndescription: \\\"Content strategy and brand storytelling for premium coffee company.\\\"\\ncategory: \\\"creative\\\"\\nimage: \\\"https://static.wixstatic.com/media/6e2ef2_40062bc7da9d4eb184389191e3a25845~mv2.gif\\\"\\ntags: [\\\"Content Strategy\\\", \\\"Copywriting\\\", \\\"Branding\\\"]\\naccent: \\\"#85CB89\\\"\\nbrief: |\\n  Write a full-page editorial-style piece highlighting sustainability and why businesses should choose the supplier—without sounding like an ad.\\ninsight: |\\n  Decision-makers (HR, office managers) follow business news like Børsen.\\nsolution: |\\n  Authored an article tailored to Bør",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"role\":\"system\",\"content\":[{\"type\":\"input_text\",\"text\":\"You are a style‑polish assistant.\\nMaintain content and citations; do not introduce new facts, employers, tools, or metrics beyond the existing draft.\\nMatch the JD language strictly (Danish). Keep portfolio/signature/citation policy intact.\\nUse the persona style cues and controls below to adjust voice, cadence, connectors, and rhythm.\\nNever mention persona or configuration; interpret style cues implicitly. Return only the rewritten draft.\"}]},{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"JD (for language/terminology alignment only; do not add JD‑only facts):\\n\\\"\\\"\\\"\\nOm stillingen:\\nDu bliver en del af et dedikeret team af Product Managers (PM), som alle sidder med ansvaret for hver deres produkt",
-  "tag": "lukafy.generate",
-  "url": "https://api.openai.com/v1/responses"
-}

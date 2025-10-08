@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_dK4evKyN1A1tJIbGh3eHzAg6\",\"output\":\"org: \\\"Freelance\\\"\\ntitle: \\\"Photographer and Creative Consultant\\\"\\nperiod:\\n  start_year: 2019\\n  end: 2025\\nsummary: |\\n  Worked as a freelance photographer and creative consultant focusing on portrait, fashion, and street photography. Developed skills in lighting, composition, and post-production using Photoshop and Lightroom; consulted on branding, visual storytelling, and content creation.\\nfunctions: [creative]\\ntools: [\\\"Adobe Photoshop\\\", \\\"Adobe Lightroom\\\"]\\nbullets:\\n  - id: freelance-b1\\n    text: \\\"Delivered portrait, fashion, and street photography with post-production.\\\"\\n  - id: freelance-b2\\n    text: \\\"Consulted on branding, visual storytelling, and content creati",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}

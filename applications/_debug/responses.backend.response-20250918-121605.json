@@ -1,7 +1,0 @@
-{
-  "attempt": 1,
-  "elapsed_ms": 7378,
-  "ok": true,
-  "tag": "suggestion.generate",
-  "url": "https://api.openai.com/v1/responses"
-}

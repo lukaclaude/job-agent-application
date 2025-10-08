@@ -1,5 +1,0 @@
-{
-  "payload_preview": "{\"model\":\"gpt-5\",\"input\":[{\"type\":\"function_call_output\",\"call_id\":\"call_fQvy1ErsR3wNiACH6sfEsqBr\",\"output\":\"org: \\\"IBM Dublin\\\"\\ntitle: \\\"Technical Support Specialist\\\"\\nlocation: \\\"Dublin, Ireland\\\"\\nperiod:\\n  start_year: 2008\\n  end_year: 2009\\nsummary: |\\n  Customer-facing technical support for business clients with hands-on experience in enterprise IT infrastructure. Helped relocate operations from Aarhus to Dublin, translating workflows and sustaining service quality while expanding the knowledge base.\\nfunctions: [technology, business]\\nbullets:\\n  - id: ibm-b1\\n    text: \\\"Led migration of customer-service department from Aarhus to Dublin.\\\"\\n  - id: ibm-b2\\n    text: \\\"Developed comprehensive knowledge database for the support team.\\\"\\n  - id: ibm-b3\\n    text: \\\"Translated Danis",
-  "tag": null,
-  "url": "https://api.openai.com/v1/responses"
-}
